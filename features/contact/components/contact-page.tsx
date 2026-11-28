@@ -47,7 +47,7 @@ export async function ContactPage({ locale, dictionary }: ContactPageProps) {
       <ul className="mk-status-row mk-glass mt-8" aria-label={copy.status}>
         <li className="mk-status-row-lead">
           <span className="mk-dot" />
-          {copy.openTo.replace("{work}", contact.openTo)}
+          {copy.openTo}
         </li>
         <li>
           <span className="mk-status-row-label">{copy.timeZone}</span> {offset}

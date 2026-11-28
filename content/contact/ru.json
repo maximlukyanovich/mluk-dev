@@ -1,6 +1,5 @@
 {
   "timeZone": "Asia/Tbilisi",
-  "openTo": "[виду работы]",
   "replies": "[2 дней]",
   "channels": [
     { "id": "email", "purpose": "Быстрее всего", "action": "Написать" },

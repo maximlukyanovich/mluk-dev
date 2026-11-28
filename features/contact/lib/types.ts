@@ -13,8 +13,6 @@ export type ChannelSource = {
 export type ContactContent = {
   /** The owner's IANA time zone — the status row's offset and local time. */
   timeZone: string;
-  /** What the owner is open to: "Open to {work}". */
-  openTo: string;
   /** How soon a reply comes: "within {replies}". */
   replies: string;
   /** The tiles in the page's order. */

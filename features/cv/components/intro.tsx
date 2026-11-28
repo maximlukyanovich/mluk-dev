@@ -6,15 +6,22 @@ import { buttonVariants } from "@/shared/ui/button";
 
 import { cvPdfPath } from "../lib/pdf";
 import type { Profile } from "../lib/types";
+import { ProfileLinks } from "./profile-links";
 
 type IntroProps = {
   locale: Locale;
   profile: Profile;
   copy: Dictionary["home"];
+  /** `site.newTab`. */
+  newTab: string;
 };
 
-/** The home page's first screen, left side: eyebrow, name, lead, actions. */
-export function Intro({ locale, profile, copy }: IntroProps) {
+/**
+ * The home page's first screen, left side: eyebrow, name, lead, actions and
+ * the profiles — at the row's right end from `sm`, under the buttons on a
+ * phone.
+ */
+export function Intro({ locale, profile, copy, newTab }: IntroProps) {
   return (
     <div>
       <p className="mk-eyebrow">
@@ -29,20 +36,23 @@ export function Intro({ locale, profile, copy }: IntroProps) {
       <p className="mt-5.5 max-w-[540px] text-lead-hero text-muted">
         {profile.lead}
       </p>
-      <div className="mt-7 flex flex-wrap gap-2.5">
-        <Link
-          className={buttonVariants({ variant: "primary" })}
-          href={localePath(locale, "/writing")}
-        >
-          {copy.readBlog} <span aria-hidden="true">↗</span>
-        </Link>
-        <a
-          className={buttonVariants({ variant: "secondary" })}
-          href={cvPdfPath(locale)}
-          download
-        >
-          {copy.cvPdf}
-        </a>
+      <div className="mt-7 flex flex-col gap-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <div className="flex flex-wrap gap-2.5">
+          <Link
+            className={buttonVariants({ variant: "primary" })}
+            href={localePath(locale, "/writing")}
+          >
+            {copy.readBlog} <span aria-hidden="true">↗</span>
+          </Link>
+          <a
+            className={buttonVariants({ variant: "secondary" })}
+            href={cvPdfPath(locale)}
+            download
+          >
+            {copy.cvPdf}
+          </a>
+        </div>
+        <ProfileLinks label={copy.profiles} newTab={newTab} />
       </div>
     </div>
   );

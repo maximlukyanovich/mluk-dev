@@ -10,6 +10,7 @@ import { availability } from "../lib/availability";
 import { cvPdfPath } from "../lib/pdf";
 import type { CvContent } from "../lib/types";
 import { Photo } from "./photo";
+import { ProfileLinks } from "./profile-links";
 
 type CvIntroProps = {
   locale: Locale;
@@ -20,7 +21,8 @@ type CvIntroProps = {
 /**
  * The CV page's header (canvas, CV-A and M-CV): the photo left of the name —
  * above it on a phone, where Unbounded leaves no room beside it — the status
- * and city, the headline — its opening role in bold — the PDF and Contact.
+ * and city, the headline — its opening role in bold — with the profiles
+ * under it, the PDF and Contact.
  */
 export function CvIntro({ locale, cv, dictionary }: CvIntroProps) {
   const { profile } = cv;
@@ -59,6 +61,11 @@ export function CvIntro({ locale, cv, dictionary }: CvIntroProps) {
             )}
             {role ? cv.headline.slice(profile.role.length) : cv.headline}
           </p>
+          <ProfileLinks
+            className="mt-4"
+            label={dictionary.home.profiles}
+            newTab={dictionary.site.newTab}
+          />
         </div>
       </div>
       <div className="flex flex-wrap gap-2.5">

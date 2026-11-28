@@ -9,17 +9,11 @@ import { ExternalLink } from "@/shared/ui/external-link";
 import { Feat } from "@/shared/ui/feat";
 
 import type { Collaborator, Project } from "../lib/types";
+import { CoverScheme } from "./cover-scheme";
 
 export type ProjectCardCopy = Pick<
   Dictionary["projects"],
-  | "featured"
-  | "screenshot"
-  | "role"
-  | "stack"
-  | "when"
-  | "live"
-  | "code"
-  | "feat"
+  "featured" | "role" | "stack" | "when" | "live" | "code" | "feat"
 > & { newTab: string };
 
 type ProjectCardProps = {
@@ -77,14 +71,15 @@ function CoAuthor({
 
 /**
  * A project in the kit's Card (canvas, Work-D, M-Work and Main): the number
- * with the featured star, the meta, the screenshot placeholder, the title,
+ * with the featured star, the meta, the picture, the title,
  * the description, the stack and the co-author. The rows view adds the
  * facts and the Live / Code buttons, and on a phone becomes the kit's
  * compact row. With a case page the title is the kit's stretched link over
  * the whole card — the co-author and the buttons stay links of their own
  * above it; without one the title is text and the kit keeps the hover marks
- * off the card. The cover replaces the placeholder; its `alt` is empty, as
- * the title beside it names the project.
+ * off the card. The picture is the cover, its `alt` empty as the title
+ * beside it names the project; without one, the scheme of the project's
+ * type, hidden from a screen reader as the meta row names the type.
  */
 export function ProjectCard({
   project,
@@ -128,8 +123,8 @@ export function ProjectCard({
       />
     </span>
   ) : (
-    <span className="mk-card-media text-center" aria-hidden="true">
-      {copy.screenshot}
+    <span className="mk-card-media" aria-hidden="true">
+      <CoverScheme type={project.type} />
     </span>
   );
   const title = (

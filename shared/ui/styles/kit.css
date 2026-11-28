@@ -1,6 +1,6 @@
 /*
  * kit.css — the kit's project/components/bundle.css, verbatim from its line 2
- * on (version 1795869945-bad2, 2026-11-28). Line 1, the Google Fonts @import,
+ * on (version 1795900975-771a, 2026-11-29). Line 1, the Google Fonts @import,
  * is dropped: next/font serves the same families (shared/ui/fonts.ts).
  * Prettier skips this file so it stays diffable against the kit:
  *   diff <(tail -n +2 bundle.css) <(tail -n +9 kit.css)
@@ -350,6 +350,23 @@ html:has(dialog.mk-lightbox[open]) { overflow: hidden; scrollbar-gutter: stable;
 /* A screenshot or cover in the media (owner, 2026-11-25): the picture fills the 16:10 box, cropped, never letterboxed; the box clips it to its radius. */
 .mk-card-media:has(img) { position: relative; overflow: hidden; }
 .mk-card-media img { width: 100%; height: 100%; object-fit: cover; }
+/* No cover (owner, 2026-11-29 · pages canvas, Projects · 1 · Б): a scheme of the project's type in its place — product: an app window with a menu, tiles and a chart; site: a browser with a first screen and cards; oss: an editor and a commit graph. line strokes, one peri accent, one lime detail; the 320×200 drawing is sliced to the 16:10 box at every size, the compact row's 104px included. */
+.mk-card-media:has(.mk-scheme) { position: relative; overflow: hidden; }
+.mk-scheme { display: block; width: 100%; height: 100%; }
+.mk-scheme-panel { fill: var(--bg); stroke: var(--line); stroke-width: 1; }
+.mk-scheme-line { stroke: var(--line); stroke-width: 1; }
+.mk-scheme-tile { fill: var(--ph); stroke: var(--line); stroke-width: 1; }
+.mk-scheme-bar { fill: var(--line-field); opacity: 0.55; }
+.mk-scheme-faint { fill: var(--line-field); opacity: 0.3; }
+.mk-scheme-peri { fill: var(--peri); }
+.mk-scheme-lime { fill: var(--lime); }
+.mk-scheme-tint { fill: var(--tint); }
+.mk-scheme-outline { fill: none; stroke: var(--line-field); stroke-width: 1.5; }
+.mk-scheme-chart { fill: none; stroke: var(--peri); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.mk-scheme-graph { fill: none; stroke: var(--line-field); stroke-width: 2; }
+.mk-scheme-branch { fill: none; stroke: var(--peri); stroke-width: 2; }
+.mk-scheme-node { fill: var(--bg); stroke: var(--line-field); stroke-width: 2; }
+.mk-scheme-node-peri { fill: var(--bg); stroke: var(--peri); stroke-width: 2; }
 .mk-card-title { padding: 0 4px; font-family: var(--font-display); font-size: 21px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
 .mk-card-text { padding: 0 4px; color: var(--muted); }
 .mk-card-stack { padding: 0 4px; font-family: var(--font-mono); font-size: 12px; color: var(--peri); }

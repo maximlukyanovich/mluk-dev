@@ -30,7 +30,7 @@ export async function ContactPage({ locale, dictionary }: ContactPageProps) {
       <JsonLd data={contactPageJsonLd(locale)} />
       <header className="max-w-[860px] pt-9 sm:pt-14">
         <p className="mk-eyebrow">
-          <span className="mk-dot" />
+          <span className="mk-dot is-busy" />
           {copy.eyebrow.replace("{replies}", contact.replies)}
         </p>
         <h1 className="mt-4 font-display text-display-title text-balance">

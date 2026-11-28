@@ -1,5 +1,5 @@
 /*
- * mluk.dev tokens — the kit's project/tokens.json (version 4), one custom
+ * mluk.dev tokens — the kit's project/tokens.json (version 6), one custom
  * property per token under the kit's own name, which is what kit.css reads.
  * Radii, fonts and blur sit in Tailwind's namespaces and live in theme.css.
  *
@@ -49,6 +49,7 @@
   --tint: light-dark(rgba(61, 79, 214, 0.08), rgba(142, 162, 255, 0.12));
   --code: light-dark(#ffffff, #0c0e18);
   --danger: light-dark(#b4232f, #ff8f8f);
+  --amber: light-dark(#9a6200, #f5b83d);
   --syntax-keyword: light-dark(#6b3fd4, #c4a7ff);
   --syntax-string: var(--lime);
   --syntax-function: light-dark(#1f5fbf, #8ec5ff);

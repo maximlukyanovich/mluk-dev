@@ -1,5 +1,5 @@
 import type { Dictionary } from "@/shared/i18n/dictionaries";
-import type { Locale } from "@/shared/i18n/locales";
+import { localePath, type Locale } from "@/shared/i18n/locales";
 import { JsonLd } from "@/shared/ui/json-ld";
 
 import { getCv } from "../lib/content";
@@ -17,8 +17,8 @@ type CvPageProps = {
 
 /**
  * The CV page (canvas, CV-A and M-CV) in the order of the PDF: header,
- * about, experience, skills, education and languages; the ProfilePage for
- * search engines.
+ * about, experience, skills, education with certificates and languages;
+ * the ProfilePage for search engines.
  */
 export function CvPage({ locale, dictionary }: CvPageProps) {
   const cv = getCv(locale);
@@ -31,13 +31,20 @@ export function CvPage({ locale, dictionary }: CvPageProps) {
       <About paragraphs={cv.about} title={copy.about} />
       <ExperienceTimeline
         experience={cv.experience}
-        copy={{ title: copy.experience, now: copy.now }}
+        projectsHref={localePath(locale, "/projects")}
+        copy={{
+          title: copy.experience,
+          now: copy.now,
+          projects: copy.projects,
+          newTab: dictionary.site.newTab,
+        }}
       />
       <Skills skills={cv.skills} title={copy.skills} />
       <EducationLanguages
         education={cv.education}
+        certificates={cv.certificates}
         languages={cv.languages}
-        copy={copy}
+        copy={{ ...copy, newTab: dictionary.site.newTab }}
       />
     </>
   );

@@ -30,10 +30,10 @@ export function ProfileCard({ profile, copy }: ProfileCardProps) {
           sizes="196px"
           preload
         />
-        {profile.openToWork && (
+        {profile.showStatus && (
           <span className="mk-status">
-            <span className="mk-dot" aria-hidden="true" />
-            {copy.openToWork}
+            <span className="mk-dot is-busy" aria-hidden="true" />
+            {copy.status}
           </span>
         )}
       </div>

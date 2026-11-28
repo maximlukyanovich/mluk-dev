@@ -3,6 +3,7 @@ import { Fragment, type ReactNode } from "react";
 
 import type { Dictionary } from "@/shared/i18n/dictionaries";
 import { localePath, type Locale } from "@/shared/i18n/locales";
+import { cn } from "@/shared/lib/cn";
 import type { ChannelId } from "@/shared/lib/site";
 import { buttonVariants } from "@/shared/ui/button";
 import { JsonLd } from "@/shared/ui/json-ld";
@@ -21,8 +22,11 @@ import { StepIcon } from "./step-icon";
  * imports no other feature. Functions pass between server components only.
  */
 export type HowIWorkSlots = {
-  /** The hero's status line — the CV's availability. */
-  eyebrow: string;
+  /**
+   * The hero's status line — the CV's availability; `busy` turns its dot
+   * amber (kit, Photo).
+   */
+  eyebrow: { label: string; busy: boolean };
   /** The projects done this way, as a ribbon of small cards. */
   ribbon: (slugs: readonly string[]) => ReactNode;
   /** A project named inside a sentence. */
@@ -53,15 +57,18 @@ function Hero({
   copy,
 }: {
   locale: Locale;
-  eyebrow: string;
+  eyebrow: HowIWorkSlots["eyebrow"];
   lead: string;
   copy: Dictionary["howIWork"];
 }) {
   return (
     <header className="pt-9 sm:pt-16">
       <p className="mk-eyebrow">
-        <span className="mk-dot" aria-hidden="true" />
-        {eyebrow}
+        <span
+          className={cn("mk-dot", eyebrow.busy && "is-busy")}
+          aria-hidden="true"
+        />
+        {eyebrow.label}
       </p>
       <h1 className="mt-4.5 max-w-[980px] font-display text-display-title text-balance">
         {copy.title}

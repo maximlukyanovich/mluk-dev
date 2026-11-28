@@ -7,7 +7,7 @@ import { getHowIWork } from "../lib/content";
 import { HowIWorkPage, type HowIWorkSlots } from "./how-i-work-page";
 
 const slots = (overrides: Partial<HowIWorkSlots> = {}): HowIWorkSlots => ({
-  eyebrow: "Open to work · Minsk",
+  eyebrow: { label: "On a project · Minsk", busy: true },
   ribbon: () => <ul data-slot="ribbon" />,
   projectBadge: (slug) => <a data-slot="project">{slug}</a>,
   post: (slug) => <a data-slot="post">{slug}</a>,

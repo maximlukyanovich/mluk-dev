@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import type { Dictionary } from "@/shared/i18n/dictionaries";
 import { localePath, type Locale } from "@/shared/i18n/locales";
+import { cn } from "@/shared/lib/cn";
 import { buttonVariants } from "@/shared/ui/button";
 
 import { availability } from "../lib/availability";
@@ -25,6 +26,7 @@ export function CvIntro({ locale, cv, dictionary }: CvIntroProps) {
   const { profile } = cv;
   const name = `${profile.name.first} ${profile.name.last}`;
   const copy = dictionary.cv;
+  const status = availability(profile, dictionary.home);
 
   return (
     <header className="flex flex-wrap items-center justify-between gap-6 pt-9 sm:pt-14">
@@ -40,8 +42,11 @@ export function CvIntro({ locale, cv, dictionary }: CvIntroProps) {
         />
         <div className="min-w-0 flex-[1_1_320px]">
           <p className="mk-eyebrow">
-            <span className="mk-dot" aria-hidden="true" />
-            {availability(profile, dictionary.home)}
+            <span
+              className={cn("mk-dot", status.busy && "is-busy")}
+              aria-hidden="true"
+            />
+            {status.label}
           </p>
           <h1 className="mt-3.5 max-w-[980px] font-display text-display-title text-balance">
             {name}

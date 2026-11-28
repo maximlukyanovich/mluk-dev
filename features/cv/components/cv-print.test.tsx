@@ -21,7 +21,11 @@ const cv: CvContent = {
       start: 2021,
       end: null,
       role: "Инженер",
-      company: "Компания",
+      company: {
+        name: "Компания",
+        href: "https://company.example",
+        logo: null,
+      },
       summary: "Итог",
       stack: [],
     },
@@ -50,11 +54,11 @@ describe("CvPrint", () => {
     },
   );
 
-  it("shows the status only when open to work", () => {
-    const open = { ...cv, profile: { ...cv.profile, openToWork: true } };
-    const closed = { ...cv, profile: { ...cv.profile, openToWork: false } };
-    expect(sheet(open)).toContain(ru.home.openToWork);
-    expect(sheet(closed)).not.toContain(ru.home.openToWork);
+  it("shows the status only when it is on", () => {
+    const open = { ...cv, profile: { ...cv.profile, showStatus: true } };
+    const closed = { ...cv, profile: { ...cv.profile, showStatus: false } };
+    expect(sheet(open)).toContain(ru.home.status);
+    expect(sheet(closed)).not.toContain(ru.home.status);
   });
 
   it("leaves out empty sections", () => {
@@ -63,18 +67,49 @@ describe("CvPrint", () => {
       experience: [],
       skills: [{ group: "Empty", items: [] }],
       education: [],
+      certificates: [],
       languages: [],
     });
     for (const title of [
       ru.cv.experience,
       ru.cv.skills,
       ru.cv.education,
+      ru.cv.certificates,
       ru.cv.languages,
     ])
       expect(html).not.toContain(`>${title}</h2>`);
     expect(html).not.toContain("Empty");
     // Nor the rule above a section: education and languages share one frame.
     expect(html).not.toContain("border-t");
+  });
+
+  it("prints the company as text after the role", () => {
+    const html = sheet(cv);
+    expect(html).toContain("<strong>Инженер</strong>, Компания");
+    expect(html).not.toContain("company.example");
+  });
+
+  it("prints the certificates under education, without links", () => {
+    const html = sheet({
+      ...cv,
+      certificates: [
+        { name: "Курс", issuer: "Udemy", year: 2026, url: "https://ude.my/1" },
+      ],
+    });
+    expect(html).toContain(`>${ru.cv.certificates}</h2>`);
+    expect(html).toContain("<strong>Курс</strong>");
+    expect(html).not.toContain("ude.my");
+    const education = html.indexOf(`>${ru.cv.education}</h2>`);
+    expect(education).toBeGreaterThan(-1);
+    expect(html.indexOf(`>${ru.cv.certificates}</h2>`)).toBeGreaterThan(
+      education,
+    );
+  });
+
+  it("links the projects page in the header", () => {
+    expect(sheet(cv)).toContain(
+      '<a class="text-peri" href="https://mluk.dev/projects">mluk.dev/projects</a>',
+    );
   });
 
   it("labels the current job and dates the sheet", () => {

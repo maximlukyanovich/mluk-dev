@@ -1,6 +1,6 @@
 /*
  * kit.css — the kit's project/components/bundle.css, verbatim from its line 2
- * on (version 1795869219-730b, 2026-11-28). Line 1, the Google Fonts @import,
+ * on (version 1795869945-bad2, 2026-11-28). Line 1, the Google Fonts @import,
  * is dropped: next/font serves the same families (shared/ui/fonts.ts).
  * Prettier skips this file so it stays diffable against the kit:
  *   diff <(tail -n +2 bundle.css) <(tail -n +9 kit.css)
@@ -19,6 +19,8 @@ body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--fo
 .mk-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .mk-eyebrow { display: flex; align-items: center; gap: 10px; margin: 0; font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .mk-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); flex-shrink: 0; }
+/* The busy status ("On a project"): the dot in amber (owner, 2026-11-28). */
+.mk-dot.is-busy { background: var(--amber); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
 /* Scrollbar (owner, 2026-11-21 · А): a 4px thumb in line-field inside a 12px gutter, muted on hover and drag, no track. Phones draw their own overlay bar. */
 ::-webkit-scrollbar { width: 12px; height: 12px; }

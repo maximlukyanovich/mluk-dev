@@ -58,6 +58,7 @@ export default async function Home() {
         locale={locale}
         experience={cv.experience}
         copy={dictionary.cv}
+        newTab={dictionary.site.newTab}
       />
       <ContactStrip locale={locale} dictionary={dictionary} />
     </>

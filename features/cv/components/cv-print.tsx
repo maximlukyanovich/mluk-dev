@@ -14,6 +14,8 @@ type CvPrintProps = {
 
 const github = profileLinks[0];
 const bare = (url: string) => url.replace(/^https:\/\//, "");
+/** The work behind the CV, under the site in the header (kit, Experience). */
+const projectsUrl = `${siteUrl}/projects`;
 
 /**
  * The CV as one A4 sheet (canvas, CV-PDF) — what `pnpm cv:pdf` prints. Light
@@ -53,15 +55,21 @@ export function CvPrint({ cv, dictionary }: CvPrintProps) {
               {bare(siteUrl)}
             </a>
             <br />
+            <a className="text-peri" href={projectsUrl}>
+              {bare(projectsUrl)}
+            </a>
+            <br />
             <a className="text-peri" href={github}>
               {bare(github)}
             </a>
-            {profile.openToWork && (
+            {profile.showStatus && (
               <>
                 <br />
-                <span className="text-lime">
-                  <span aria-hidden="true">● </span>
-                  {dictionary.home.openToWork}
+                <span className="text-fg">
+                  <span className="text-amber" aria-hidden="true">
+                    ●{" "}
+                  </span>
+                  {dictionary.home.status}
                 </span>
               </>
             )}
@@ -74,10 +82,10 @@ export function CvPrint({ cv, dictionary }: CvPrintProps) {
           <Section title={copy.experience}>
             {cv.experience.map((job) => (
               <Row
-                key={`${job.start}-${job.company}-${job.role}`}
+                key={`${job.start}-${job.company.name}-${job.role}`}
                 label={yearsLabel(job, copy.now)}
               >
-                <strong>{job.role}</strong>, {job.company}
+                <strong>{job.role}</strong>, {job.company.name}
                 <p>{job.summary}</p>
               </Row>
             ))}
@@ -94,22 +102,43 @@ export function CvPrint({ cv, dictionary }: CvPrintProps) {
           </Section>
         )}
 
-        {(cv.education.length > 0 || cv.languages.length > 0) && (
+        {(cv.education.length > 0 ||
+          cv.certificates.length > 0 ||
+          cv.languages.length > 0) && (
           <div className="grid grid-cols-2 gap-6 border-t border-line pt-4.5">
-            {cv.education.length > 0 && (
-              <section>
-                <SectionTitle>{copy.education}</SectionTitle>
-                <ul className="flex flex-col gap-2">
-                  {cv.education.map(({ degree, school, years }) => (
-                    <li key={`${degree}-${school}-${years}`}>
-                      <strong>{degree}</strong>
-                      <p className="text-muted">
-                        {school}, {years}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </section>
+            {(cv.education.length > 0 || cv.certificates.length > 0) && (
+              <div className="flex flex-col gap-4">
+                {cv.education.length > 0 && (
+                  <section>
+                    <SectionTitle>{copy.education}</SectionTitle>
+                    <ul className="flex flex-col gap-2">
+                      {cv.education.map(({ degree, school, years }) => (
+                        <li key={`${degree}-${school}-${years}`}>
+                          <strong>{degree}</strong>
+                          <p className="text-muted">
+                            {school}, {years}
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+                {cv.certificates.length > 0 && (
+                  <section>
+                    <SectionTitle>{copy.certificates}</SectionTitle>
+                    <ul className="flex flex-col gap-1">
+                      {cv.certificates.map(({ name, issuer, year }) => (
+                        <li key={`${name}-${issuer}-${year}`}>
+                          <strong>{name}</strong>
+                          <span className="text-muted">
+                            , {issuer}, {year}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+              </div>
             )}
             {cv.languages.length > 0 && (
               <section>

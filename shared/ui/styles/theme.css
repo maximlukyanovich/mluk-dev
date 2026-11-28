@@ -26,6 +26,7 @@
   --color-tint: var(--tint);
   --color-code: var(--code);
   --color-danger: var(--danger);
+  --color-amber: var(--amber);
 
   /* shadcn/ui semantic names */
   --color-background: var(--bg);

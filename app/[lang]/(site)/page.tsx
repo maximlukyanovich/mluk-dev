@@ -46,7 +46,12 @@ export default async function Home() {
       <JsonLd data={jsonLd} />
       <section className="flex flex-wrap items-center gap-8 pt-16 pb-10">
         <div className="min-w-0 flex-[3_1_520px]">
-          <Intro locale={locale} profile={profile} copy={dictionary.home} />
+          <Intro
+            locale={locale}
+            profile={profile}
+            copy={dictionary.home}
+            newTab={dictionary.site.newTab}
+          />
         </div>
         <div className="min-w-0 flex-[2_1_340px]">
           <ProfileCard profile={profile} copy={dictionary.home} />

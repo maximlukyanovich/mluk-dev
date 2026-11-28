@@ -58,7 +58,8 @@
     "cvPdf": "CV",
     "profile": "Profile",
     "status": "On a project",
-    "photoPlaceholder": "[Photo 1:1]"
+    "photoPlaceholder": "[Photo 1:1]",
+    "profiles": "Profiles"
   },
   "cv": {
     "title": "CV",

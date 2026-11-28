@@ -28,14 +28,19 @@ const job = (start: number, end: number | null): Experience => ({
   start,
   end,
   role: `Role ${start}`,
-  company: `Company ${start}`,
+  company: { name: `Company ${start}`, href: null, logo: null },
   summary: "Summary",
   stack: ["css"],
 });
 
 const strip = (experience: Experience[]) =>
   renderToStaticMarkup(
-    <ExperienceStrip locale="ru" experience={experience} copy={ru.cv} />,
+    <ExperienceStrip
+      locale="ru"
+      experience={experience}
+      copy={ru.cv}
+      newTab={ru.site.newTab}
+    />,
   );
 
 describe("ExperienceStrip", () => {
@@ -59,6 +64,18 @@ describe("ExperienceStrip", () => {
     expect(html.match(/ data-now="true"/g)).toHaveLength(1);
     expect(html).toMatch(
       /<li data-now="true"[^>]*><span class="[^"]*text-lime[^"]*">2023 — н\. в\.</,
+    );
+  });
+
+  it("shows the company as the kit's Feat, linked to its site", () => {
+    const html = strip([
+      {
+        ...job(2023, null),
+        company: { name: "Acme", href: "https://acme.example", logo: null },
+      },
+    ]);
+    expect(html).toMatch(
+      /<span class="mk-feat mk-feat-flush[^"]*"><a href="https:\/\/acme\.example" target="_blank"/,
     );
   });
 

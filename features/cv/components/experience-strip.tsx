@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Dictionary } from "@/shared/i18n/dictionaries";
 import { localePath, type Locale } from "@/shared/i18n/locales";
 import { cn } from "@/shared/lib/cn";
+import { Feat } from "@/shared/ui/feat";
 
 import { cvPdfPath } from "../lib/pdf";
 import type { Experience } from "../lib/types";
@@ -15,19 +16,23 @@ type ExperienceStripProps = {
   locale: Locale;
   experience: readonly Experience[];
   copy: Dictionary["cv"];
+  /** `site.newTab`, for the company's link. */
+  newTab: string;
 };
 
 /**
  * Experience on the home page (canvas, Main and M-Home): the section title
  * with "Full CV →" and "PDF ↓", then the first jobs on a lime line — across
  * the page from `sm` up, one column per job, down the left edge below it,
- * as on the CV. A dot per job, filled with lime years for the one that goes
- * on. No jobs, no section.
+ * as on the CV; the company under the role as the kit's Feat. A dot per
+ * job, filled with lime years for the one that goes on. No jobs, no
+ * section.
  */
 export function ExperienceStrip({
   locale,
   experience,
   copy,
+  newTab,
 }: ExperienceStripProps) {
   const jobs = experience.slice(0, stripCount);
   if (!jobs.length) return null;
@@ -61,7 +66,7 @@ export function ExperienceStrip({
           const now = job.end === null;
           return (
             <li
-              key={`${job.start}-${job.company}-${job.role}`}
+              key={`${job.start}-${job.company.name}-${job.role}`}
               data-now={now || undefined}
               className="relative pl-6 before:absolute before:top-1.25 before:-left-1.75 before:size-3 before:rounded-full before:border-[1.5px] before:border-lime before:bg-bg data-now:before:bg-lime sm:pt-5.5 sm:pr-4 sm:pl-0 sm:before:-top-1.75 sm:before:left-0"
             >
@@ -76,7 +81,14 @@ export function ExperienceStrip({
               <h3 className="mt-1.5 font-display text-display-card">
                 {job.role}
               </h3>
-              <p className="text-muted">{job.company}</p>
+              <Feat
+                className="mt-1.5"
+                name={job.company.name}
+                href={job.company.href}
+                image={job.company.logo}
+                newTab={newTab}
+                flush
+              />
             </li>
           );
         })}

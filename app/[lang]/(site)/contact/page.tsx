@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { ContactPage } from "@/features/contact";
+import { availability, getProfile } from "@/features/cv";
 import { alternates } from "@/shared/i18n/alternates";
 import { getDictionary, getLocale } from "@/shared/i18n/get-dictionary";
 
@@ -21,5 +22,11 @@ export default async function ContactRoute() {
     getLocale(),
     getDictionary(),
   ]);
-  return <ContactPage locale={locale} dictionary={dictionary} />;
+  return (
+    <ContactPage
+      locale={locale}
+      dictionary={dictionary}
+      status={availability(getProfile(locale), dictionary.home)}
+    />
+  );
 }

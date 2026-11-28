@@ -4,79 +4,165 @@
       "first": "Maxim",
       "last": "Lukyanovich"
     },
-    "role": "[Role]",
-    "city": "[City]",
-    "lead": "I build interfaces for the web and write down what I learn on the way.",
-    "openToWork": true,
+    "role": "Senior Full-Stack Engineer",
+    "city": "Batumi, Georgia",
+    "lead": "I take web products from requirements to release: frontend, backend, and the AI agents I build them with.",
+    "showStatus": true,
     "photo": null,
     "languages": "EN · RU",
     "facts": [
       {
         "term": "Based in",
-        "value": "[City]"
+        "value": "Batumi, Georgia"
       },
       {
         "term": "Focus",
-        "value": "[topics]"
+        "value": "React/Next.js · Vue/Nuxt · AI-native engineering"
       },
       {
-        "term": "Open to",
-        "value": "[kind of work]"
+        "term": "Experience",
+        "value": "7+ years"
       }
     ]
   },
-  "headline": "[Role] — [one line on what you do and for whom].",
-  "summary": "[Two sentences: what you build, for whom, and what you are looking for next.]",
+  "headline": "Senior Full-Stack Engineer — TypeScript with React/Next.js and Vue/Nuxt, Node.js, Python/Django. From architecture to release, with AI agents in the process.",
+  "summary": "Full-stack engineer with 7+ years of commercial experience. I take products from requirements to production, with AI agents and independent review.",
   "about": [
-    "[Who you are and what you build — the work you are best at, in two or three sentences.]",
-    "[How you work: what you care about in a project, how you talk to the people you build for.]",
-    "[What you are looking for next, and what to write to you about.]"
+    "I'm a full-stack engineer with more than seven years of commercial experience: TypeScript with React/Next.js, Vue/Nuxt and Node.js, and Python with Django.",
+    "I take products from requirements to production: product logic, UI design, frontend, backend and infrastructure. What I care about most is coherence as a product grows: an architecture that tooling enforces rather than agreements, a design system where every screen is built from the same components, requirements settled before the code. On my own products this extends to the business model, payments and legal texts.",
+    "AI agents are now a core part of how I work, in code and in design. I treat them as part of the engineering process, with clear requirements, phases, independent review and verification, and I've brought this way of working into several teams. Part of the method is published as open-source plugins for Claude Code."
   ],
   "experience": [
     {
-      "start": 2023,
+      "start": 2024,
       "end": null,
-      "role": "[Role]",
-      "company": "[Company]",
-      "summary": "[What you did there and what changed because of it — two or three lines.]",
-      "stack": ["[stack]", "[stack]", "[stack]"]
+      "role": "Lead Frontend Developer",
+      "company": {
+        "name": "SECL Group",
+        "href": "https://seclgroup.com/",
+        "logo": null
+      },
+      "summary": "Frontend lead on client projects: architecture, estimates, requirements. Built React/Next.js and Vue/Nuxt apps from scratch — AI chat, orders, messaging, payments — and brought Claude Code into four projects.",
+      "stack": [
+        "React/Next.js",
+        "Vue/Nuxt",
+        "TypeScript",
+        "Tailwind CSS",
+        "Claude Code",
+        "Claude Design"
+      ]
     },
     {
-      "start": 2020,
-      "end": 2023,
-      "role": "[Role]",
-      "company": "[Company]",
-      "summary": "[What you did there and what changed because of it — two or three lines.]",
-      "stack": ["[stack]", "[stack]", "[stack]"]
+      "start": 2024,
+      "end": null,
+      "role": "Founder & Full-Stack Engineer",
+      "company": {
+        "name": "Own products",
+        "href": null,
+        "logo": null
+      },
+      "summary": "Web products from idea to launch: product logic, UI design, frontend, backend, infrastructure, payments and legal texts. Built with Claude Code by my own open-source agent workflow.",
+      "stack": [
+        "React/Next.js",
+        "Vue/Nuxt",
+        "Django/DRF",
+        "PostgreSQL",
+        "Redis/Celery",
+        "Docker",
+        "GitHub Actions",
+        "Hetzner",
+        "Vercel",
+        "Claude Code"
+      ]
     },
     {
-      "start": 2017,
-      "end": 2020,
-      "role": "[Role]",
-      "company": "[Company]",
-      "summary": "[What you did there and what changed because of it — two or three lines.]",
-      "stack": ["[stack]", "[stack]", "[stack]"]
+      "start": 2019,
+      "end": 2024,
+      "role": "Frontend Developer",
+      "company": {
+        "name": "SECL Group",
+        "href": "https://seclgroup.com/",
+        "logo": null
+      },
+      "summary": "B2B portals, marketplaces and internal tools on Vue and React. Led a team of 5+ frontend developers and Vue major-version migrations.",
+      "stack": ["Vue/Nuxt", "Vuex/Pinia", "React", "Jest"]
     }
   ],
   "skills": [
     {
       "group": "Frontend",
-      "items": ["[skill]", "[skill]", "[skill]", "[skill]"]
+      "items": [
+        "TypeScript",
+        "React/Next.js",
+        "Vue/Nuxt",
+        "Tailwind CSS",
+        "shadcn/ui"
+      ]
     },
     {
-      "group": "Tooling",
-      "items": ["[skill]", "[skill]", "[skill]"]
+      "group": "Backend",
+      "items": [
+        "Node.js",
+        "NestJS",
+        "Python",
+        "Django/DRF",
+        "PostgreSQL",
+        "Redis",
+        "Prisma"
+      ]
     },
     {
-      "group": "Practice",
-      "items": ["[skill]", "[skill]", "[skill]"]
+      "group": "Infrastructure",
+      "items": [
+        "Docker",
+        "GitHub Actions",
+        "GitLab CI",
+        "Vercel",
+        "Hetzner",
+        "Nginx/Caddy",
+        "Cloudflare"
+      ]
+    },
+    {
+      "group": "AI engineering",
+      "items": [
+        "Claude Code",
+        "Claude Design",
+        "MCP",
+        "GitHub Copilot",
+        "spec-first"
+      ]
+    },
+    {
+      "group": "Quality",
+      "items": ["Vitest", "Jest", "Playwright", "Lighthouse CI", "ESLint"]
     }
   ],
   "education": [
     {
-      "degree": "[Degree]",
-      "school": "[University]",
-      "years": "[years]"
+      "degree": "BSc in Economics of Enterprise, with honours",
+      "school": "Lviv Polytechnic National University",
+      "years": "2012 — 2016"
+    }
+  ],
+  "certificates": [
+    {
+      "name": "Next.js & React — The Complete Guide",
+      "issuer": "Udemy",
+      "year": 2026,
+      "url": "https://ude.my/UC-0b377ac8-fcc7-4762-acea-2a0bca3b3830"
+    },
+    {
+      "name": "Claude Code — The Practical Guide",
+      "issuer": "Udemy",
+      "year": 2026,
+      "url": "https://ude.my/UC-d05d2905-375e-4113-b5b9-7f41344e56e4"
+    },
+    {
+      "name": "Web Development and Promotion",
+      "issuer": "IT Step Academy",
+      "year": 2018,
+      "url": null
     }
   ],
   "languages": [
@@ -85,9 +171,13 @@
       "level": "Native"
     },
     {
+      "name": "Ukrainian",
+      "level": "Fluent"
+    },
+    {
       "name": "English",
-      "level": "[Level]"
+      "level": "Upper-intermediate (B2)"
     }
   ],
-  "updated": "2026-11-22"
+  "updated": "2026-11-28"
 }

@@ -6,6 +6,7 @@ import type { CSSProperties } from "react";
 import type { Dictionary } from "@/shared/i18n/dictionaries";
 import { buttonVariants } from "@/shared/ui/button";
 import { ExternalLink } from "@/shared/ui/external-link";
+import { Feat } from "@/shared/ui/feat";
 
 import type { Collaborator, Project } from "../lib/types";
 
@@ -56,32 +57,21 @@ const coverSizes = {
 /** A project's position as the card shows it: "01". */
 export const projectNumber = (n: number) => String(n).padStart(2, "0");
 
-function Feat({ feat, copy }: { feat: Collaborator; copy: ProjectCardCopy }) {
-  const person = (
-    <>
-      {feat.avatar && (
-        <Image
-          className="mk-avatar"
-          src={feat.avatar}
-          alt=""
-          width={20}
-          height={20}
-        />
-      )}
-      {feat.name}
-    </>
-  );
+function CoAuthor({
+  feat,
+  copy,
+}: {
+  feat: Collaborator;
+  copy: ProjectCardCopy;
+}) {
   return (
-    <span className="mk-feat">
-      {copy.feat}{" "}
-      {feat.href ? (
-        <ExternalLink href={feat.href} newTab={copy.newTab}>
-          {person}
-        </ExternalLink>
-      ) : (
-        <span className="inline-flex items-center gap-1.5">{person}</span>
-      )}
-    </span>
+    <Feat
+      name={feat.name}
+      href={feat.href}
+      image={feat.avatar}
+      prefix={copy.feat}
+      newTab={copy.newTab}
+    />
   );
 }
 
@@ -165,7 +155,7 @@ export function ProjectCard({
         {title}
         {text}
         <span className="mk-card-stack">{stack}</span>
-        {project.feat && <Feat feat={project.feat} copy={copy} />}
+        {project.feat && <CoAuthor feat={project.feat} copy={copy} />}
       </article>
     );
   }
@@ -187,7 +177,7 @@ export function ProjectCard({
         </dl>
         {/* The compact row on a phone shows the stack instead of the facts. */}
         <span className="mk-card-stack sm:hidden">{stack}</span>
-        {project.feat && <Feat feat={project.feat} copy={copy} />}
+        {project.feat && <CoAuthor feat={project.feat} copy={copy} />}
         {links.length > 0 && (
           // The kit hides `.mk-card-above` in the compact row: a display
           // utility on it would bring the buttons back, so the row is inside.

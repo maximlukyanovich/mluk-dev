@@ -1,5 +1,6 @@
 import type { Dictionary } from "@/shared/i18n/dictionaries";
 import type { Locale } from "@/shared/i18n/locales";
+import { cn } from "@/shared/lib/cn";
 import { JsonLd } from "@/shared/ui/json-ld";
 
 import { visibleChannels } from "../lib/channels";
@@ -12,26 +13,41 @@ import { LocalTime } from "./local-time";
 type ContactPageProps = {
   locale: Locale;
   dictionary: Dictionary;
+  /** Whether the profile shows its status — the route fills it from the CV. */
+  status: { busy: boolean };
 };
 
 /**
- * The contact page (canvas, Contact-C and M-Contact): the status eyebrow,
- * the title and lead, a tile per channel that has an address, and the
- * status row — a pill on a wide screen, a panel on a phone.
+ * The contact page (canvas, Contact-C and M-Contact): the status eyebrow —
+ * "On a project" with the amber dot while the profile shows its status, the
+ * reply time alone otherwise — the title and lead, a tile per channel that
+ * has an address, and the status row — a pill on a wide screen, a panel on a
+ * phone.
  */
-export async function ContactPage({ locale, dictionary }: ContactPageProps) {
+export async function ContactPage({
+  locale,
+  dictionary,
+  status,
+}: ContactPageProps) {
   const contact = getContact(locale);
   const copy = dictionary.contact;
   const offset = await utcOffsetNow(contact.timeZone);
   const within = copy.repliesWithin.replace("{replies}", contact.replies);
+  const eyebrow = (status.busy ? copy.eyebrow : copy.eyebrowNoStatus).replace(
+    "{replies}",
+    contact.replies,
+  );
 
   return (
     <>
       <JsonLd data={contactPageJsonLd(locale)} />
       <header className="max-w-[860px] pt-9 sm:pt-14">
         <p className="mk-eyebrow">
-          <span className="mk-dot" />
-          {copy.eyebrow.replace("{replies}", contact.replies)}
+          <span
+            className={cn("mk-dot", status.busy && "is-busy")}
+            aria-hidden="true"
+          />
+          {eyebrow}
         </p>
         <h1 className="mt-4 font-display text-display-title text-balance">
           {copy.title}
@@ -46,8 +62,8 @@ export async function ContactPage({ locale, dictionary }: ContactPageProps) {
       />
       <ul className="mk-status-row mk-glass mt-8" aria-label={copy.status}>
         <li className="mk-status-row-lead">
-          <span className="mk-dot" />
-          {copy.openTo.replace("{work}", contact.openTo)}
+          <span className="mk-dot" aria-hidden="true" />
+          {copy.openTo}
         </li>
         <li>
           <span className="mk-status-row-label">{copy.timeZone}</span> {offset}

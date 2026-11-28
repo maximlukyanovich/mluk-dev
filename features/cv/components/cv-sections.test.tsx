@@ -7,6 +7,7 @@ import { dictionaryFor } from "@/shared/i18n/dictionaries";
 import { cvContent } from "../lib/content";
 import type { CvContent, Experience } from "../lib/types";
 import { About } from "./about";
+import { Certificates } from "./certificates";
 import { CvIntro } from "./cv-intro";
 import { EducationLanguages } from "./education-languages";
 import { ExperienceTimeline } from "./experience-timeline";
@@ -37,7 +38,7 @@ const job = (
   start,
   end,
   role: "Role",
-  company: `Company ${start}`,
+  company: { name: `Company ${start}`, href: null, logo: null },
   summary: "Summary",
   stack,
 });
@@ -46,7 +47,13 @@ const timeline = (experience: Experience[]) =>
   renderToStaticMarkup(
     <ExperienceTimeline
       experience={experience}
-      copy={{ title: ru.cv.experience, now: ru.cv.now }}
+      projectsHref="/ru/projects"
+      copy={{
+        title: ru.cv.experience,
+        now: ru.cv.now,
+        projects: ru.cv.projects,
+        newTab: ru.site.newTab,
+      }}
     />,
   );
 
@@ -95,6 +102,28 @@ describe("ExperienceTimeline", () => {
     expect(html.match(/class="mk-tags/g)).toHaveLength(1);
     expect(html.match(/class="mk-tag"/g)).toHaveLength(2);
   });
+
+  it("links the projects page from the title", () => {
+    expect(timeline([job(2023, null)])).toContain(
+      `href="/ru/projects" class="mk-link">${ru.cv.projects} `,
+    );
+  });
+
+  it("shows the company under the role: a link to its site, or text", () => {
+    const html = timeline([
+      {
+        ...job(2023, null),
+        company: { name: "Acme", href: "https://acme.example", logo: null },
+      },
+      job(2020, 2023),
+    ]);
+    expect(html).toMatch(
+      /<span class="mk-feat mk-feat-flush[^"]*"><a href="https:\/\/acme\.example" target="_blank" rel="noopener noreferrer">Acme/,
+    );
+    expect(html).toContain(`${ru.site.newTab}</span></a></span>`);
+    expect(html).toContain('<span class="mk-feat-name">Company 2020</span>');
+    expect(html).not.toContain("mk-avatar");
+  });
 });
 
 describe("Skills", () => {
@@ -119,29 +148,113 @@ describe("Skills", () => {
 });
 
 describe("EducationLanguages", () => {
-  const copy = { education: "Education", languages: "Languages" };
+  const copy = {
+    education: "Education",
+    certificates: "Certificates",
+    languages: "Languages",
+    newTab: "(new tab)",
+  };
+  const certificate = {
+    name: "Course",
+    issuer: "School",
+    year: 2026,
+    url: null,
+  };
   const education = [{ degree: "BSc", school: "University", years: "2012" }];
   const languages = [{ name: "English", level: "C1" }];
 
-  it("renders nothing when both are empty", () => {
+  it("renders nothing when all are empty", () => {
     expect(
       renderToStaticMarkup(
-        <EducationLanguages education={[]} languages={[]} copy={copy} />,
+        <EducationLanguages
+          education={[]}
+          certificates={[]}
+          languages={[]}
+          copy={copy}
+        />,
       ),
     ).toBe("");
   });
 
+  it("puts the certificates under education, in its column", () => {
+    const html = renderToStaticMarkup(
+      <EducationLanguages
+        education={education}
+        certificates={[certificate]}
+        languages={languages}
+        copy={copy}
+      />,
+    );
+    expect(html).toMatch(
+      /<div class="flex flex-col gap-8"><section aria-labelledby="education-h">.*<\/section><section aria-labelledby="certificates-h">.*<\/section><\/div><section aria-labelledby="languages-h">/,
+    );
+    const alone = renderToStaticMarkup(
+      <EducationLanguages
+        education={[]}
+        certificates={[certificate]}
+        languages={[]}
+        copy={copy}
+      />,
+    );
+    expect(alone).toContain('id="certificates-h"');
+    expect(alone).not.toContain('id="education-h"');
+  });
+
   it("leaves out the empty one", () => {
     const html = renderToStaticMarkup(
-      <EducationLanguages education={education} languages={[]} copy={copy} />,
+      <EducationLanguages
+        education={education}
+        certificates={[]}
+        languages={[]}
+        copy={copy}
+      />,
     );
     expect(html).toContain('id="education-h"');
     expect(html).not.toContain('id="languages-h"');
     const other = renderToStaticMarkup(
-      <EducationLanguages education={[]} languages={languages} copy={copy} />,
+      <EducationLanguages
+        education={[]}
+        certificates={[]}
+        languages={languages}
+        copy={copy}
+      />,
     );
     expect(other).not.toContain('id="education-h"');
     expect(other).toContain("<dt>English</dt><dd>C1</dd>");
+    expect(other).not.toContain('id="certificates-h"');
+  });
+});
+
+describe("Certificates", () => {
+  const copy = { title: "Certificates", newTab: "(new tab)" };
+
+  it("renders nothing without certificates", () => {
+    expect(
+      renderToStaticMarkup(<Certificates certificates={[]} copy={copy} />),
+    ).toBe("");
+  });
+
+  it("links a certificate to its check page, and shows one without as text", () => {
+    const html = renderToStaticMarkup(
+      <Certificates
+        certificates={[
+          {
+            name: "Checked",
+            issuer: "Udemy",
+            year: 2026,
+            url: "https://ude.my/UC-1",
+          },
+          { name: "Paper", issuer: "School", year: 2018, url: null },
+        ]}
+        copy={copy}
+      />,
+    );
+    expect(html).toContain(
+      '<a class="mk-link" href="https://ude.my/UC-1" target="_blank" rel="noopener noreferrer">Checked',
+    );
+    expect(html).toContain('<span class="text-muted">Udemy, 2026</span>');
+    expect(html).toContain("<strong>Paper</strong>");
+    expect(html.match(/<a /g)).toHaveLength(1);
   });
 });
 
@@ -150,18 +263,38 @@ describe("CvIntro", () => {
     renderToStaticMarkup(<CvIntro locale="ru" cv={cv} dictionary={ru} />);
   const cv = cvContent.ru;
 
-  it("shows the status before the city when open to work", () => {
-    const html = intro({ ...cv, profile: { ...cv.profile, openToWork: true } });
-    expect(html).toContain(`${ru.home.openToWork} · ${cv.profile.city}`);
+  it("shows the status before the city when it is on", () => {
+    const html = intro({ ...cv, profile: { ...cv.profile, showStatus: true } });
+    expect(html).toContain(`${ru.home.status} · ${cv.profile.city}`);
   });
 
   it("shows only the city otherwise", () => {
     const html = intro({
       ...cv,
-      profile: { ...cv.profile, openToWork: false },
+      profile: { ...cv.profile, showStatus: false },
     });
-    expect(html).not.toContain(ru.home.openToWork);
+    expect(html).not.toContain(ru.home.status);
     expect(html).toContain(`</span>${cv.profile.city}</p>`);
+  });
+
+  it("sets the role in bold when the headline opens with it", () => {
+    const html = intro({
+      ...cv,
+      profile: { ...cv.profile, role: "Engineer" },
+      headline: "Engineer — builds sites.",
+    });
+    expect(html).toContain("<strong");
+    expect(html).toMatch(/>Engineer<\/strong> — builds sites\.<\/p>/);
+  });
+
+  it("leaves a headline without the role as it is", () => {
+    const html = intro({
+      ...cv,
+      profile: { ...cv.profile, role: "Engineer" },
+      headline: "Builds sites.",
+    });
+    expect(html).not.toContain("<strong");
+    expect(html).toContain(">Builds sites.</p>");
   });
 
   it("downloads the locale's PDF and links the locale's contact page", () => {

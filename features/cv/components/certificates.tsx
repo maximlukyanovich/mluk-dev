@@ -9,8 +9,8 @@ type CertificatesProps = {
 
 /**
  * Certificates on the CV (kit, Education): under Education in its column,
- * a row each — the name in bold, a link to its check page when it has one,
- * then the issuer and the year. No certificates, no section.
+ * a row each — the name, a link to its check page when it has one and bold
+ * text otherwise, then the issuer and the year. No certificates, no section.
  */
 export function Certificates({ certificates, copy }: CertificatesProps) {
   if (!certificates.length) return null;

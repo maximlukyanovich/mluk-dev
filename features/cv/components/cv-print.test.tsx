@@ -33,7 +33,7 @@ const cv: CvContent = {
   updated: "2026-12-01",
 };
 const sheet = (content: CvContent) =>
-  renderToStaticMarkup(<CvPrint cv={content} dictionary={ru} />);
+  renderToStaticMarkup(<CvPrint cv={content} dictionary={ru} locale="ru" />);
 
 describe("CvPrint", () => {
   it("pins the light theme on the sheet", () => {
@@ -48,7 +48,11 @@ describe("CvPrint", () => {
     "names the data it was rendered from, as cv:pdf hashes it (%s)",
     (locale) => {
       const html = renderToStaticMarkup(
-        <CvPrint cv={cvContent[locale]} dictionary={dictionaryFor(locale)} />,
+        <CvPrint
+          cv={cvContent[locale]}
+          dictionary={dictionaryFor(locale)}
+          locale={locale}
+        />,
       );
       expect(html).toContain(`data-cv-source="${dataHash(root, locale)}"`);
     },
@@ -104,9 +108,18 @@ describe("CvPrint", () => {
     );
   });
 
-  it("links the projects page in the header", () => {
-    expect(sheet(cv)).toContain(
-      '<a class="text-peri" href="https://mluk.dev/projects">mluk.dev/projects</a>',
+  // A bare /projects goes through the proxy, which picks the reader's
+  // locale: the ru sheet would open the English page for an English browser.
+  it.each(locales)("links the projects page in its locale (%s)", (locale) => {
+    const html = renderToStaticMarkup(
+      <CvPrint
+        cv={cvContent[locale]}
+        dictionary={dictionaryFor(locale)}
+        locale={locale}
+      />,
+    );
+    expect(html).toContain(
+      `<a class="text-peri" href="https://mluk.dev/${locale}/projects">mluk.dev/${locale}/projects</a>`,
     );
   });
 

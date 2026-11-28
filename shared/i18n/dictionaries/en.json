@@ -141,6 +141,7 @@
     "title": "Contact",
     "description": "How to reach Maxim Lukyanovich: the channels, the time zone and how soon a reply comes.",
     "eyebrow": "On a project · replies within {replies}",
+    "eyebrowNoStatus": "Replies within {replies}",
     "lead": "Write about work, a post or anything on the site.",
     "channels": "Channels",
     "status": "Status",

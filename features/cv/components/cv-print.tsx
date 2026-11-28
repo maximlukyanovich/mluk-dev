@@ -1,6 +1,7 @@
 import { Fragment, type ReactNode } from "react";
 
 import type { Dictionary } from "@/shared/i18n/dictionaries";
+import type { Locale } from "@/shared/i18n/locales";
 import { cn } from "@/shared/lib/cn";
 import { channels, ownerEmail, siteUrl } from "@/shared/lib/site";
 
@@ -11,12 +12,16 @@ import { yearsLabel } from "../lib/years";
 type CvPrintProps = {
   cv: CvContent;
   dictionary: Dictionary;
+  locale: Locale;
 };
 
 const profiles = [channels.linkedin.href, channels.github.href];
 const bare = (url: string) => url.replace(/^https:\/\/(www\.)?/, "");
-/** The work behind the CV, under the site in the header (kit, Experience). */
-const projectsUrl = `${siteUrl}/projects`;
+/**
+ * The work behind the CV, under the site in the header (kit, Experience), in
+ * the sheet's locale: a bare /projects lets the proxy pick the reader's.
+ */
+const projectsUrl = (locale: Locale) => `${siteUrl}/${locale}/projects`;
 
 /**
  * The CV as one A4 sheet (canvas, CV-PDF) — what `pnpm cv:pdf` prints. Light
@@ -25,7 +30,7 @@ const projectsUrl = `${siteUrl}/projects`;
  * beside the text; an empty section is left out, as on the page.
  * `data-cv-source` names the data it was rendered from (`cvSource`).
  */
-export function CvPrint({ cv, dictionary }: CvPrintProps) {
+export function CvPrint({ cv, dictionary, locale }: CvPrintProps) {
   const { profile } = cv;
   const copy = dictionary.cv;
   const skills = cv.skills.filter(({ items }) => items.length);
@@ -53,7 +58,7 @@ export function CvPrint({ cv, dictionary }: CvPrintProps) {
           {/* The links a column beside the name — no bare mluk.dev, the
               projects link and the footer name it — and no status. */}
           <p className="shrink-0 text-right font-mono text-xs/[1.7]">
-            {[projectsUrl, ...profiles].map((href, index) => (
+            {[projectsUrl(locale), ...profiles].map((href, index) => (
               <Fragment key={href}>
                 {index > 0 && <br />}
                 <a className="text-peri" href={href}>

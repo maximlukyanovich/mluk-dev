@@ -18,5 +18,5 @@ export default async function CvPrintRoute() {
     getLocale(),
     getDictionary(),
   ]);
-  return <CvPrint cv={getCv(locale)} dictionary={dictionary} />;
+  return <CvPrint cv={getCv(locale)} dictionary={dictionary} locale={locale} />;
 }

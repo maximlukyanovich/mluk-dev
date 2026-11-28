@@ -54,11 +54,9 @@ describe("CvPrint", () => {
     },
   );
 
-  it("shows the status only when it is on", () => {
+  it("never prints the status", () => {
     const open = { ...cv, profile: { ...cv.profile, showStatus: true } };
-    const closed = { ...cv, profile: { ...cv.profile, showStatus: false } };
-    expect(sheet(open)).toContain(ru.home.status);
-    expect(sheet(closed)).not.toContain(ru.home.status);
+    expect(sheet(open)).not.toContain(ru.home.status);
   });
 
   it("leaves out empty sections", () => {

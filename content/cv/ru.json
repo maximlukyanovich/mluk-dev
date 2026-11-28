@@ -4,98 +4,164 @@
       "first": "Максим",
       "last": "Лукьянович"
     },
-    "role": "[Роль]",
-    "city": "[Город]",
-    "lead": "Делаю интерфейсы для веба и записываю, что узнаю по дороге.",
+    "role": "Senior Full-Stack Engineer",
+    "city": "Батуми, Грузия",
+    "lead": "Довожу веб-продукты от требований до релиза: фронтенд, бэкенд и ИИ-агенты, с которыми я их делаю.",
     "showStatus": true,
     "photo": null,
     "languages": "EN · RU",
     "facts": [
       {
         "term": "Город",
-        "value": "[Город]"
+        "value": "Батуми, Грузия"
       },
       {
         "term": "Темы",
-        "value": "[темы]"
+        "value": "React/Next.js · Vue/Nuxt · разработка с ИИ-агентами"
       },
       {
-        "term": "Ищу",
-        "value": "[какую работу]"
+        "term": "Опыт",
+        "value": "7+ лет"
       }
     ]
   },
-  "headline": "[Роль] — [одна строка о том, что вы делаете и для кого].",
-  "summary": "[Два предложения: что вы делаете, для кого и что ищете дальше.]",
+  "headline": "Senior Full-Stack Engineer — TypeScript с React/Next.js и Vue/Nuxt, Node.js, Python/Django. От архитектуры до релиза, с ИИ-агентами в процессе.",
+  "summary": "Full-stack-разработчик, 7+ лет коммерческого опыта. Веду продукты от требований до продакшена, с ИИ-агентами и независимым ревью.",
   "about": [
-    "[Кто вы и что делаете — работа, которая удаётся вам лучше всего, в двух-трёх предложениях.]",
-    "[Как вы работаете: что для вас важно в проекте, как вы говорите с теми, для кого делаете.]",
-    "[Что вы ищете дальше и о чём вам писать.]"
+    "Я full-stack-разработчик, больше семи лет коммерческого опыта: TypeScript с React/Next.js, Vue/Nuxt и Node.js, Python с Django.",
+    "Веду продукты от требований до продакшена: продуктовая логика, дизайн интерфейса, фронтенд, бэкенд и инфраструктура. Важнее всего для меня цельность продукта по мере роста: архитектура, которую держат инструменты, а не договорённости; дизайн-система, где каждый экран собран из одних компонентов; требования, согласованные до кода. В своих продуктах это распространяется и на бизнес-модель, платежи и юридические тексты.",
+    "ИИ-агенты — основная часть моей работы, в коде и в дизайне. Я отношусь к ним как к части инженерного процесса: ясные требования, фазы, независимое ревью и проверка. Этот подход я внедрил в нескольких командах, а часть метода опубликовал как open-source-плагины для Claude Code."
   ],
   "experience": [
     {
-      "start": 2023,
+      "start": 2024,
       "end": null,
-      "role": "[Роль]",
+      "role": "Lead Frontend Developer",
       "company": {
-        "name": "[Компания]",
-        "href": null,
+        "name": "SECL Group",
+        "href": "https://seclgroup.com/",
         "logo": null
       },
-      "summary": "[Что вы там делали и что изменилось благодаря этому — две-три строки.]",
-      "stack": ["[стек]", "[стек]", "[стек]"]
+      "summary": "Фронтенд-лид на клиентских проектах: архитектура, оценки, требования. С нуля строил приложения на React/Next.js и Vue/Nuxt — ИИ-чат, заказы, чаты, платежи — и внедрил Claude Code в четырёх проектах.",
+      "stack": [
+        "React/Next.js",
+        "Vue/Nuxt",
+        "TypeScript",
+        "Tailwind CSS",
+        "Claude Code",
+        "Claude Design"
+      ]
     },
     {
-      "start": 2020,
-      "end": 2023,
-      "role": "[Роль]",
+      "start": 2024,
+      "end": null,
+      "role": "Founder & Full-Stack Engineer",
       "company": {
-        "name": "[Компания]",
+        "name": "Свои продукты",
         "href": null,
         "logo": null
       },
-      "summary": "[Что вы там делали и что изменилось благодаря этому — две-три строки.]",
-      "stack": ["[стек]", "[стек]", "[стек]"]
+      "summary": "Веб-продукты от идеи до запуска: продуктовая логика, UI-дизайн, фронтенд, бэкенд, инфраструктура, платежи и юридические тексты. Делаю с Claude Code по своему open-source-процессу.",
+      "stack": [
+        "React/Next.js",
+        "Vue/Nuxt",
+        "Django/DRF",
+        "PostgreSQL",
+        "Redis/Celery",
+        "Docker",
+        "GitHub Actions",
+        "Hetzner",
+        "Vercel",
+        "Claude Code"
+      ]
     },
     {
-      "start": 2017,
-      "end": 2020,
-      "role": "[Роль]",
+      "start": 2019,
+      "end": 2024,
+      "role": "Frontend Developer",
       "company": {
-        "name": "[Компания]",
-        "href": null,
+        "name": "SECL Group",
+        "href": "https://seclgroup.com/",
         "logo": null
       },
-      "summary": "[Что вы там делали и что изменилось благодаря этому — две-три строки.]",
-      "stack": ["[стек]", "[стек]", "[стек]"]
+      "summary": "B2B-порталы, маркетплейсы и внутренние системы на Vue и React. Вёл команду из 5+ разработчиков и переход на новые версии Vue.",
+      "stack": ["Vue/Nuxt", "Vuex/Pinia", "React", "Jest"]
     }
   ],
   "skills": [
     {
       "group": "Фронтенд",
-      "items": ["[навык]", "[навык]", "[навык]", "[навык]"]
+      "items": [
+        "TypeScript",
+        "React/Next.js",
+        "Vue/Nuxt",
+        "Tailwind CSS",
+        "shadcn/ui"
+      ]
     },
     {
-      "group": "Инструменты",
-      "items": ["[навык]", "[навык]", "[навык]"]
+      "group": "Бэкенд",
+      "items": [
+        "Node.js",
+        "NestJS",
+        "Python",
+        "Django/DRF",
+        "PostgreSQL",
+        "Redis",
+        "Prisma"
+      ]
     },
     {
-      "group": "Практики",
-      "items": ["[навык]", "[навык]", "[навык]"]
+      "group": "Инфраструктура",
+      "items": [
+        "Docker",
+        "GitHub Actions",
+        "GitLab CI",
+        "Vercel",
+        "Hetzner",
+        "Nginx/Caddy",
+        "Cloudflare"
+      ]
+    },
+    {
+      "group": "Работа с ИИ",
+      "items": [
+        "Claude Code",
+        "Claude Design",
+        "MCP",
+        "GitHub Copilot",
+        "spec-first"
+      ]
+    },
+    {
+      "group": "Качество",
+      "items": ["Vitest", "Jest", "Playwright", "Lighthouse CI", "ESLint"]
     }
   ],
   "education": [
     {
-      "degree": "[Степень]",
-      "school": "[Университет]",
-      "years": "[годы]"
+      "degree": "Бакалавр экономики предприятия, с отличием",
+      "school": "Национальный университет «Львовская политехника»",
+      "years": "2012 — 2016"
     }
   ],
   "certificates": [
     {
-      "name": "[Course name]",
-      "issuer": "[Issuer]",
+      "name": "Next.js & React — The Complete Guide",
+      "issuer": "Udemy",
       "year": 2026,
+      "url": "https://ude.my/UC-0b377ac8-fcc7-4762-acea-2a0bca3b3830"
+    },
+    {
+      "name": "Claude Code — The Practical Guide",
+      "issuer": "Udemy",
+      "year": 2026,
+      "url": "https://ude.my/UC-d05d2905-375e-4113-b5b9-7f41344e56e4"
+    },
+    {
+      "name": "Web Development and Promotion",
+      "issuer": "IT Step Academy",
+      "year": 2018,
       "url": null
     }
   ],
@@ -105,9 +171,13 @@
       "level": "Родной"
     },
     {
+      "name": "Украинский",
+      "level": "Свободно"
+    },
+    {
       "name": "Английский",
-      "level": "[Уровень]"
+      "level": "Выше среднего (B2)"
     }
   ],
-  "updated": "2026-11-22"
+  "updated": "2026-11-28"
 }

@@ -7,7 +7,7 @@ export type CvContent = {
   summary: string;
   /** The paragraphs of the About section on the CV page; empty, no section. */
   about: string[];
-  /** Newest first. */
+  /** Newest first; of two that started the same year, the main job first. */
   experience: Experience[];
   skills: { group: string; items: string[] }[];
   education: { degree: string; school: string; years: string }[];
@@ -53,8 +53,8 @@ export type Profile = {
   /** The sentence under the name on the home page. */
   lead: string;
   /**
-   * Shows the busy status ("On a project", an amber dot) on the photo, over
-   * the CV and How I work, and in the PDF — not a job search.
+   * Shows the busy status ("On a project", an amber dot) on the photo and
+   * over the CV and How I work — not a job search. The PDF never prints it.
    */
   showStatus: boolean;
   /** A square image under `public/`; null shows the placeholder. */

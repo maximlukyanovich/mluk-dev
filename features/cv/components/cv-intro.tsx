@@ -20,13 +20,15 @@ type CvIntroProps = {
 /**
  * The CV page's header (canvas, CV-A and M-CV): the photo left of the name —
  * above it on a phone, where Unbounded leaves no room beside it — the status
- * and city, the headline, the PDF and Contact.
+ * and city, the headline — its opening role in bold — the PDF and Contact.
  */
 export function CvIntro({ locale, cv, dictionary }: CvIntroProps) {
   const { profile } = cv;
   const name = `${profile.name.first} ${profile.name.last}`;
   const copy = dictionary.cv;
   const status = availability(profile, dictionary.home);
+  // The headline opens with the role (CV-A: "[Role] — …"): that part is bold.
+  const role = cv.headline.startsWith(profile.role);
 
   return (
     <header className="flex flex-wrap items-center justify-between gap-6 pt-9 sm:pt-14">
@@ -52,7 +54,10 @@ export function CvIntro({ locale, cv, dictionary }: CvIntroProps) {
             {name}
           </h1>
           <p className="mt-3 max-w-[720px] text-[18px]/[1.5] text-muted sm:text-lead">
-            {cv.headline}
+            {role && (
+              <strong className="font-semibold text-fg">{profile.role}</strong>
+            )}
+            {role ? cv.headline.slice(profile.role.length) : cv.headline}
           </p>
         </div>
       </div>

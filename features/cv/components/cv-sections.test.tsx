@@ -277,6 +277,26 @@ describe("CvIntro", () => {
     expect(html).toContain(`</span>${cv.profile.city}</p>`);
   });
 
+  it("sets the role in bold when the headline opens with it", () => {
+    const html = intro({
+      ...cv,
+      profile: { ...cv.profile, role: "Engineer" },
+      headline: "Engineer — builds sites.",
+    });
+    expect(html).toContain("<strong");
+    expect(html).toMatch(/>Engineer<\/strong> — builds sites\.<\/p>/);
+  });
+
+  it("leaves a headline without the role as it is", () => {
+    const html = intro({
+      ...cv,
+      profile: { ...cv.profile, role: "Engineer" },
+      headline: "Builds sites.",
+    });
+    expect(html).not.toContain("<strong");
+    expect(html).toContain(">Builds sites.</p>");
+  });
+
   it("downloads the locale's PDF and links the locale's contact page", () => {
     const html = intro(cv);
     expect(html).toContain('href="/cv/mluk-cv-ru.pdf" download=""');

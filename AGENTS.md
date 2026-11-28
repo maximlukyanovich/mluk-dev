@@ -160,7 +160,7 @@ conflict between two sources, show it to the owner — never pick one silently.
   missing PDF turns `pnpm test` red. The test sees only the data — after a
   change to the print sheet (`features/cv`'s `CvPrint`, the `cv` keys of the
   dictionaries, what it prints from `shared/lib/site.ts` — `ownerEmail`,
-  `profileLinks`, `siteUrl` — the kit's fonts or tokens) print again by
+  `channels` (LinkedIn, GitHub), `siteUrl` — the kit's fonts or tokens) print again by
   hand. The script writes nothing unless every locale fits one A4 page and the sheet's
   `data-cv-source` matches the data in the tree — a `next start` of an older
   build is refused, so the hashes in `source.json` are what the PDFs show.

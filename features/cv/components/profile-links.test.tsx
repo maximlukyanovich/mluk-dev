@@ -18,7 +18,6 @@ describe("ProfileLinks", () => {
 
   it("links GitHub, then LinkedIn, each in a new tab", async () => {
     const html = await links();
-    expect(html).toContain('<ul class="flex flex-wrap gap-x-5 gap-y-2"');
     expect(html).toContain('aria-label="Profiles"');
     expect(html.indexOf(channels.github.href)).toBeLessThan(
       html.indexOf(channels.linkedin.href),

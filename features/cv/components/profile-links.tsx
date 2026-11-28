@@ -17,6 +17,11 @@ type ProfileLinksProps = {
  * The owner's GitHub and LinkedIn on the first screen — beside the home
  * page's buttons, under the CV's headline: links in the contact strip's
  * style, quieter than the buttons. A profile without an address is left out.
+ *
+ * No canvas frame draws them: the owner asked for them on both first screens
+ * (owner, 2026-11-29). GitHub comes first here and LinkedIn first on the print
+ * sheet (`cv-print.tsx`) — intentional for now and open to change (owner,
+ * 2026-11-29).
  */
 export function ProfileLinks({ label, newTab, className }: ProfileLinksProps) {
   const shown = profiles.filter(

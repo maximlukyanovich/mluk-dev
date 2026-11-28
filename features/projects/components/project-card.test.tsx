@@ -46,7 +46,7 @@ describe("ProjectCard", () => {
   it("shows the cover in place of the placeholder", () => {
     const placeholder = render(testProject(1, "personal", "product"), null);
     expect(placeholder).not.toContain("<img");
-    expect(placeholder).toContain(en.projects.screenshot);
+    expect(placeholder).toContain('class="mk-scheme"');
 
     for (const variant of ["grid", "row"] as const) {
       const html = render(
@@ -58,8 +58,19 @@ describe("ProjectCard", () => {
       );
       expect(html).toMatch(/<img [^>]*alt=""/);
       expect(html).toContain("cover.jpg");
-      expect(html).not.toContain(en.projects.screenshot);
+      expect(html).not.toContain("mk-scheme");
     }
+  });
+
+  it("draws the scheme of the project's type without a cover", () => {
+    const drawings = (["product", "site", "oss"] as const).map((type) => {
+      const html = render(testProject(1, "personal", type), null, "row");
+      expect(html).toMatch(
+        /<span class="mk-card-media" aria-hidden="true"><svg class="mk-scheme"/,
+      );
+      return html.match(/<svg class="mk-scheme"[^]*?<\/svg>/)?.[0];
+    });
+    expect(new Set(drawings).size).toBe(3);
   });
 
   it("loads the cover lazily unless the card is in the first screen", () => {

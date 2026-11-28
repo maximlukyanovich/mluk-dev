@@ -14,6 +14,9 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // The developer's gitignored notes and scratch tooling; a clone has none.
     "docs/local/**",
+    // Agent worktrees: other branches' trees, each with its own `.next/` build
+    // output; their own gate lints them.
+    ".claude/worktrees/**",
   ]),
 ]);
 

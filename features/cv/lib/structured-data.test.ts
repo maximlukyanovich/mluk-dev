@@ -13,6 +13,7 @@ const withPerson = (cv: CvContent): CvContent => ({
     ...cv.profile,
     name: { first: "Ада", last: "Лавлейс" },
     role: "Инженер",
+    photo: null,
   },
 });
 
@@ -31,6 +32,22 @@ describe("personJsonLd", () => {
         "https://t.me/MaximLukyanovich",
       ],
     });
+  });
+
+  it("gives the photo as the image, by its absolute URL", () => {
+    const profile = {
+      ...withPerson(getCv("en")).profile,
+      photo: { src: "/cv/photo.jpg", alt: "" },
+    };
+    expect(personJsonLd(profile, "en")).toMatchObject({
+      image: "https://mluk.dev/cv/photo.jpg",
+    });
+  });
+
+  it("has no image without a photo", () => {
+    expect(
+      personJsonLd(withPerson(getCv("en")).profile, "en"),
+    ).not.toHaveProperty("image");
   });
 });
 

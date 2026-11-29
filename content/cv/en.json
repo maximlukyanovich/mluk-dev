@@ -8,7 +8,7 @@
     "city": "Batumi, Georgia",
     "lead": "I take web products from requirements to release: frontend, backend, and the AI agents I build them with.",
     "showStatus": true,
-    "photo": null,
+    "photo": { "src": "/cv/photo.jpg", "alt": "" },
     "languages": "EN · RU",
     "facts": [
       {

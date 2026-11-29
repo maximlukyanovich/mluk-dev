@@ -58,7 +58,8 @@
     "cvPdf": "Резюме",
     "profile": "Профиль",
     "status": "На проекте",
-    "photoPlaceholder": "[Фото 1:1]"
+    "photoPlaceholder": "[Фото 1:1]",
+    "profiles": "Профили"
   },
   "cv": {
     "title": "Резюме",

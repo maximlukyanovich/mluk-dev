@@ -302,4 +302,11 @@ describe("CvIntro", () => {
     expect(html).toContain('href="/cv/mluk-cv-ru.pdf" download=""');
     expect(html).toContain('href="/ru/contact"');
   });
+
+  it("lists the profiles under the headline, before the buttons", () => {
+    const html = intro(cv);
+    const links = html.indexOf(`aria-label="${ru.home.profiles}"`);
+    expect(html.indexOf("</h1>")).toBeLessThan(links);
+    expect(links).toBeLessThan(html.indexOf('href="/cv/mluk-cv-ru.pdf"'));
+  });
 });

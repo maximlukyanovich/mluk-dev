@@ -39,6 +39,7 @@ Run from the repository root. Node 24 (`.nvmrc`), pnpm 11 through Corepack
 | Build      | `pnpm build`                                                                                                                                                                                |
 | Full gate  | `pnpm validate` — format check, lint, type-check, tests, build                                                                                                                              |
 | CV PDF     | `pnpm cv:pdf [baseUrl]` — the CV's PDFs from a running site (`pnpm build && pnpm start`), by default on the same port; once: `pnpm exec playwright install chromium`                        |
+| Deploy     | none by hand — a merge to `main` is a Vercel production deployment, a pull request gets a preview; settings, domains and DNS in `docs/deployment.md`                                        |
 
 **Adding a dependency.** pnpm 11 refuses a dependency with a build script —
 direct or transitive — that has no `allowBuilds` entry in
@@ -173,6 +174,12 @@ conflict between two sources, show it to the owner — never pick one silently.
   allowed and other origins are not: a new third-party origin (analytics,
   Giscus, Upstash) is added there, a new video player's in `frameOrigins`
   (its test in `features/blog/lib/embed.test.ts` fails otherwise).
+- **Indexing before launch.** A build without `ALLOW_INDEXING=true` —
+  every build but Vercel's Production after launch — serves a robots.txt that
+  disallows every path and `X-Robots-Tag: noindex, nofollow` on every response;
+  one rule, `shared/lib/indexing.ts`, read by `app/robots.ts` and
+  `next.config.ts` at build time, so a change of the variable needs a redeploy
+  (owner, 2026-11-29; `docs/deployment.md`).
 - **Route handlers that prerender.** A handler that `await`s a file read is
   dynamic under Cache Components; synchronous I/O (`readFileSync`) is
   prerendered. An Open Graph image under a dynamic segment is a route handler
@@ -233,7 +240,8 @@ conflict between two sources, show it to the owner — never pick one silently.
     nearly the whole tree, and Vitest runs the app's suite in under a second.
     Revisit when the suite takes longer than the build.
   - _MCP example and secrets in `.env.example`_ — no server or secret yet;
-    they come with Upstash and Giscus. `.env.example` holds only `PORT`.
+    they come with Upstash and Giscus. `.env.example` holds only `PORT` and
+    `ALLOW_INDEXING`.
 
 <!-- BEGIN:nextjs-agent-feedback -->
 

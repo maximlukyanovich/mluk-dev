@@ -6,6 +6,7 @@
 | [`../AGENTS.md`](../AGENTS.md)                                   | Project rules: commands, architecture, conventions, working agreements       |
 | [`../.claude/project-profile.md`](../.claude/project-profile.md) | The harness's decisions: branch chain, gate, sources of truth, languages     |
 | [`writing-posts.md`](writing-posts.md)                           | How to write a post: files, frontmatter, code blocks, pictures, notes, video |
+| [`deployment.md`](deployment.md)                                 | Vercel, the domain on Cloudflare, indexing before launch                     |
 | [`local/README.md`](local/README.md)                             | The personal space — gitignored, except its README                           |
 
 ## Conventions

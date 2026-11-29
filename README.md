@@ -41,6 +41,9 @@ pnpm cv:pdf                             # in another
 A dependency with a build script needs an `allowBuilds` entry in
 `pnpm-workspace.yaml` — see [AGENTS.md](AGENTS.md) §2.
 
+A merge to `main` deploys to production on Vercel, a pull request gets a
+preview; see [docs/deployment.md](docs/deployment.md).
+
 ## Agent tooling
 
 Optional, for Claude Code: start it at the repository root and trust the

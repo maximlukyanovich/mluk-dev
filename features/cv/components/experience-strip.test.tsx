@@ -28,7 +28,7 @@ const job = (start: number, end: number | null): Experience => ({
   start,
   end,
   role: `Role ${start}`,
-  company: { name: `Company ${start}`, href: null, logo: null },
+  company: "own-products",
   summary: "Summary",
   stack: ["css"],
 });
@@ -71,11 +71,11 @@ describe("ExperienceStrip", () => {
     const html = strip([
       {
         ...job(2023, null),
-        company: { name: "Acme", href: "https://acme.example", logo: null },
+        company: "secl-group",
       },
     ]);
     expect(html).toMatch(
-      /<span class="mk-feat mk-feat-flush[^"]*"><a href="https:\/\/acme\.example" target="_blank"/,
+      /<span class="mk-feat mk-feat-flush[^"]*"><a href="https:\/\/seclgroup\.com\/" target="_blank"/,
     );
   });
 

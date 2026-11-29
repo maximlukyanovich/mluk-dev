@@ -1,0 +1,21 @@
+{
+  "people": {
+    "artem-lukyanovich": {
+      "name": { "en": "Artem Lukyanovich", "ru": "Артём Лукьянович" },
+      "href": "https://www.linkedin.com/in/artem-lukyanovich-242a5b227/",
+      "image": "/credits/artem-lukyanovich.jpg"
+    }
+  },
+  "companies": {
+    "secl-group": {
+      "name": { "en": "SECL Group", "ru": "SECL Group" },
+      "href": "https://seclgroup.com/",
+      "image": "/credits/secl-group.svg"
+    },
+    "own-products": {
+      "name": { "en": "Own products", "ru": "Свои продукты" },
+      "href": null,
+      "image": null
+    }
+  }
+}

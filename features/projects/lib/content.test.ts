@@ -10,10 +10,12 @@ import {
   caseFile,
   casesDir,
   caseTemplateDir,
+  findMentioned,
   getProjects,
   loadProjects,
   projectsContent,
 } from "./content";
+import { testProject } from "./test-projects";
 import type { ProjectSource } from "./types";
 
 const publicDir = path.join(process.cwd(), "public");
@@ -39,10 +41,24 @@ describe("the content", () => {
         hasCase: project.hasCase,
         feat: project.feat && {
           href: project.feat.href,
-          avatar: project.feat.avatar,
+          image: project.feat.image,
+        },
+        company: project.company && {
+          href: project.company.href,
+          image: project.company.image,
         },
       }));
     expect(fixed("ru")).toEqual(fixed("en"));
+  });
+
+  it("publishes the same projects in en and ru", () => {
+    // A hidden project is gone after the loader, so the raw content is read.
+    const published = (locale: "en" | "ru") =>
+      projectsContent[locale].projects.map(({ slug, published }) => ({
+        slug,
+        published,
+      }));
+    expect(published("ru")).toEqual(published("en"));
   });
 
   it("gives every project its own slug", () => {
@@ -120,19 +136,88 @@ describe("loadProjects", () => {
     cover: null,
     links: { live: null, code: null },
     feat: null,
+    company: null,
+    published: true,
   };
   const noCase = () => false;
+  const slugsAndNumbers = (
+    projects: readonly { slug: string; number: number }[],
+  ) => projects.map(({ slug, number }) => [slug, number]);
 
   it("numbers the projects by their position, from 1", () => {
     const projects = loadProjects(
       [source, { ...source, slug: "b", status: "live" }],
+      "en",
       noCase,
     );
-    expect(projects.map(({ slug, number }) => [slug, number])).toEqual([
+    expect(slugsAndNumbers(projects)).toEqual([
       ["a", 1],
       ["b", 2],
     ]);
     expect(projects[1].status).toBe("live");
+  });
+
+  it("numbers a featured project first, wherever the file has it", () => {
+    const chronology = [
+      source,
+      { ...source, slug: "b" },
+      { ...source, slug: "c", featured: true },
+      { ...source, slug: "d" },
+    ];
+    expect(slugsAndNumbers(loadProjects(chronology, "en", noCase))).toEqual([
+      ["c", 1],
+      ["a", 2],
+      ["b", 3],
+      ["d", 4],
+    ]);
+    // Unstarred, it returns to its place in the chronology.
+    const unstarred = chronology.map((project) => ({
+      ...project,
+      featured: false,
+    }));
+    expect(slugsAndNumbers(loadProjects(unstarred, "en", noCase))).toEqual([
+      ["a", 1],
+      ["b", 2],
+      ["c", 3],
+      ["d", 4],
+    ]);
+  });
+
+  it("drops an unpublished project and numbers the rest without a gap", () => {
+    const projects = loadProjects(
+      [
+        source,
+        { ...source, slug: "b", published: false },
+        { ...source, slug: "c" },
+      ],
+      "en",
+      noCase,
+    );
+    expect(slugsAndNumbers(projects)).toEqual([
+      ["a", 1],
+      ["c", 2],
+    ]);
+    expect(projects.find((project) => project.slug === "b")).toBeUndefined();
+    expect(projects[0]).not.toHaveProperty("published");
+  });
+
+  it("checks an unpublished project too", () => {
+    expect(() =>
+      loadProjects(
+        [{ ...source, published: false, company: "nowhere" }],
+        "en",
+        noCase,
+      ),
+    ).toThrow(/Unknown companies id "nowhere"/);
+  });
+
+  it("accepts a closed project", () => {
+    const [project] = loadProjects(
+      [{ ...source, status: "closed" }],
+      "en",
+      noCase,
+    );
+    expect(project.status).toBe("closed");
   });
 
   it.each([
@@ -140,7 +225,36 @@ describe("loadProjects", () => {
     [{ type: "app" }, /type of a "app"/],
     [{ status: "archived" }, /status of a "archived"/],
   ])("refuses an unknown value: %o", (patch, message) => {
-    expect(() => loadProjects([{ ...source, ...patch }], noCase)).toThrow(
+    expect(() => loadProjects([{ ...source, ...patch }], "en", noCase)).toThrow(
+      message,
+    );
+  });
+
+  it("finds the co-author and the company by id, named in the locale", () => {
+    const [project] = loadProjects(
+      [{ ...source, feat: "artem-lukyanovich", company: "own-products" }],
+      "ru",
+      noCase,
+    );
+    expect(project.feat).toEqual({
+      name: "Артём Лукьянович",
+      href: "https://www.linkedin.com/in/artem-lukyanovich-242a5b227/",
+      image: "/credits/artem-lukyanovich.jpg",
+    });
+    expect(project.company).toEqual({
+      name: "Свои продукты",
+      href: null,
+      image: null,
+    });
+  });
+
+  it.each([
+    [{ feat: "nobody" }, /Unknown people id "nobody"/],
+    [{ company: "nowhere" }, /Unknown companies id "nowhere"/],
+    // A company is no co-author: each id is looked up in its own kind.
+    [{ feat: "secl-group" }, /Unknown people id "secl-group"/],
+  ])("refuses an unknown id: %o", (patch, message) => {
+    expect(() => loadProjects([{ ...source, ...patch }], "en", noCase)).toThrow(
       message,
     );
   });
@@ -148,6 +262,7 @@ describe("loadProjects", () => {
   it("keeps the team and the cover as written", () => {
     const [project] = loadProjects(
       [{ ...source, team: "3 people", cover: "/projects/a/cover.jpg" }],
+      "en",
       noCase,
     );
     expect(project.team).toBe("3 people");
@@ -158,6 +273,7 @@ describe("loadProjects", () => {
     const asked: string[] = [];
     const projects = loadProjects(
       [source, { ...source, slug: "b" }],
+      "en",
       (slug) => {
         asked.push(slug);
         return slug === "b";
@@ -165,5 +281,27 @@ describe("loadProjects", () => {
     );
     expect(asked).toEqual(["a", "b"]);
     expect(projects.map((project) => project.hasCase)).toEqual([false, true]);
+  });
+});
+
+describe("findMentioned", () => {
+  const source = [
+    { slug: "shown", published: true },
+    { slug: "hidden", published: false },
+  ] as ProjectSource[];
+  const projects = [testProject(1, "personal", "oss", { slug: "shown" })];
+
+  it("finds a published project", () => {
+    expect(findMentioned(projects, source, "shown")?.slug).toBe("shown");
+  });
+
+  it("gives null for an unpublished one", () => {
+    expect(findMentioned(projects, source, "hidden")).toBeNull();
+  });
+
+  it("refuses a slug the content does not have", () => {
+    expect(() => findMentioned(projects, source, "nope")).toThrow(
+      'Unknown project "nope"',
+    );
   });
 });

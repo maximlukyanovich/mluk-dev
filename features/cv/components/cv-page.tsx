@@ -30,6 +30,7 @@ export function CvPage({ locale, dictionary }: CvPageProps) {
       <CvIntro locale={locale} cv={cv} dictionary={dictionary} />
       <About paragraphs={cv.about} title={copy.about} />
       <ExperienceTimeline
+        locale={locale}
         experience={cv.experience}
         projectsHref={localePath(locale, "/projects")}
         copy={{

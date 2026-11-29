@@ -1,23 +1,52 @@
 {
   "projects": [
     {
-      "slug": "my-tale",
-      "name": "My Tale",
+      "slug": "ai-shopping-assistant",
+      "name": "ИИ-ассистент для покупок",
       "featured": true,
-      "own": "personal",
+      "own": "commercial",
       "type": "product",
-      "status": "live",
-      "stack": ["[Стек]"],
-      "description": "[Что это, для кого, ваша часть работы]",
-      "year": "[Год]",
-      "role": "[Ваша часть работы]",
-      "team": "[Размер команды]",
+      "status": "building",
+      "stack": [
+        "Next.js 16",
+        "React 19",
+        "TanStack Query",
+        "Stripe",
+        "Storybook"
+      ],
+      "description": "Платформа онлайн-покупок с ИИ-ассистентом: чат со стримингом, поиск товаров, корзина, оформление и отслеживание заказов, кабинет продавца.",
+      "year": "2026 — сейчас",
+      "role": "Lead Frontend Developer",
+      "team": "5 человек",
       "cover": null,
       "links": {
         "live": null,
         "code": null
       },
-      "feat": null
+      "feat": null,
+      "company": "secl-group",
+      "published": true
+    },
+    {
+      "slug": "my-tale",
+      "name": "My Tale",
+      "featured": true,
+      "own": "personal",
+      "type": "product",
+      "status": "building",
+      "stack": ["Next.js 16", "React 19", "Django", "Celery", "PostgreSQL"],
+      "description": "Интерактивные текстовые квесты с ветвлением для игроков и авторов: автор собирает сюжет в студии, игрок проходит историю на сайте, а тексты сцен пишет автор или генерирует выбранная им модель — Alice AI, YandexGPT, GPT-4o, DeepSeek.",
+      "year": "2026 — сейчас",
+      "role": "Founder & Full-Stack Engineer",
+      "team": "2 человека",
+      "cover": null,
+      "links": {
+        "live": null,
+        "code": null
+      },
+      "feat": "artem-lukyanovich",
+      "company": null,
+      "published": true
     },
     {
       "slug": "mluk-dev",
@@ -28,99 +57,239 @@
       "status": "building",
       "stack": ["Next.js 16", "MDX"],
       "description": "Этот сайт: двуязычный блог, резюме и портфолио.",
-      "year": "2026",
-      "role": "[Ваша часть работы]",
-      "team": "[Размер команды]",
+      "year": "2026 — сейчас",
+      "role": "Author",
+      "team": "Один человек",
       "cover": "/projects/mluk-dev/cover.jpg",
       "links": {
         "live": "https://mluk.dev",
         "code": "https://github.com/maximlukyanovich/mluk-dev"
       },
-      "feat": null
+      "feat": null,
+      "company": null,
+      "published": true
     },
     {
-      "slug": "project-03",
-      "name": "[Название проекта]",
-      "featured": true,
-      "own": "commercial",
-      "type": "site",
-      "status": null,
-      "stack": ["[Стек]"],
-      "description": "[Что это, для кого, ваша часть работы]",
-      "year": "[Год]",
-      "role": "[Ваша часть работы]",
-      "team": "[Размер команды]",
+      "slug": "agent-tools",
+      "name": "agent-tools",
+      "featured": false,
+      "own": "personal",
+      "type": "oss",
+      "status": "live",
+      "stack": ["Claude Code", "Markdown", "Python", "Node.js"],
+      "description": "Библиотека плагинов Claude Code для личных проектов: настройка репозитория, цикл задачи, коммита и ревью, правила дизайна, фронтенда и деплоя, русские тексты.",
+      "year": "2026 — сейчас",
+      "role": "Author",
+      "team": "Один человек",
       "cover": null,
+      "links": {
+        "live": null,
+        "code": "https://github.com/maximlukyanovich/agent-tools"
+      },
+      "feat": null,
+      "company": null,
+      "published": true
+    },
+    {
+      "slug": "work-agent-tools",
+      "name": "work-agent-tools",
+      "featured": false,
+      "own": "personal",
+      "type": "oss",
+      "status": "live",
+      "stack": ["Claude Code", "Markdown", "Python", "Jira API"],
+      "description": "Библиотека плагинов Claude Code для рабочих проектов: настройка репозитория по стандарту компании, задачи в Jira, оценки и учёт времени, фиксированный цикл задачи, коммита и ревью.",
+      "year": "2026 — сейчас",
+      "role": "Author",
+      "team": "Один человек",
+      "cover": null,
+      "links": {
+        "live": null,
+        "code": "https://github.com/maximlukyanovich/work-agent-tools"
+      },
+      "feat": null,
+      "company": null,
+      "published": true
+    },
+    {
+      "slug": "expera",
+      "name": "Expera",
+      "featured": false,
+      "own": "personal",
+      "type": "product",
+      "status": "closed",
+      "stack": ["Next.js 16", "Django", "PostgreSQL", "Celery", "OpenAPI"],
+      "description": "Маркетплейс подарочных сертификатов на впечатления в Грузии, сделанный spec-first с ИИ-агентами: покупка и оплата, погашение у партнёра, три языка и SEO с Lighthouse 95+.",
+      "year": "2026",
+      "role": "Founder & Full-Stack Engineer",
+      "team": "Один человек",
+      "cover": "/projects/expera/cover.jpg",
       "links": {
         "live": null,
         "code": null
       },
-      "feat": {
-        "name": "[Лукьянович А.]",
-        "href": null,
-        "avatar": null
-      }
+      "feat": null,
+      "company": null,
+      "published": true
     },
     {
-      "slug": "project-04",
-      "name": "[Название проекта]",
+      "slug": "clinical-trials-platform",
+      "name": "Платформа клинических исследований",
       "featured": false,
       "own": "commercial",
       "type": "product",
       "status": null,
-      "stack": ["[Стек]"],
-      "description": "[Что это, для кого, ваша часть работы]",
-      "year": "[Год]",
-      "role": "[Ваша часть работы]",
-      "team": "[Размер команды]",
+      "stack": [
+        "Next.js 16",
+        "React 19",
+        "TanStack Query",
+        "shadcn/ui",
+        "Playwright"
+      ],
+      "description": "Операционная платформа клинических исследований: спонсоры, центры и протоколы, пациенты, их поездки и компенсации, подрядчики, счета и KPI.",
+      "year": "2026",
+      "role": "Frontend Lead & Architect",
+      "team": "7 человек",
       "cover": null,
       "links": {
         "live": null,
         "code": null
       },
-      "feat": null
+      "feat": null,
+      "company": "secl-group",
+      "published": true
     },
     {
-      "slug": "project-05",
-      "name": "[Название проекта]",
+      "slug": "construction-platform",
+      "name": "Платформа для строителей",
+      "featured": false,
+      "own": "commercial",
+      "type": "product",
+      "status": null,
+      "stack": [
+        "Next.js 16",
+        "Nuxt 3",
+        "Tailwind CSS",
+        "CometChat",
+        "Storybook"
+      ],
+      "description": "Платформа для строителей в Западной Европе: маркетплейс, где ИИ подбирает владельцу жилья проверенного мастера, и приложение для объектов с планированием, счетами и чатом. Разработка — в AI-native процессе.",
+      "year": "2026",
+      "role": "Senior Frontend Developer",
+      "team": "9 человек",
+      "cover": null,
+      "links": {
+        "live": null,
+        "code": null
+      },
+      "feat": null,
+      "company": "secl-group",
+      "published": true
+    },
+    {
+      "slug": "compliance-portal",
+      "name": "Портал проверки контрагентов",
+      "featured": true,
+      "own": "commercial",
+      "type": "product",
+      "status": null,
+      "stack": ["Vue 2/3", "Vuex", "Tailwind CSS", "Jest"],
+      "description": "Многоролевой B2B-портал проверки контрагентов: конструктор форм с более чем 100 типами элементов, настраиваемые сценарии с условными и циклическими переходами между шагами, KYC, ведение дел и тема под бренд каждого клиента. Большой легаси-фронтенд переведён с Vue 2 на Vue 3.",
+      "year": "2022 — 2026",
+      "role": "Lead Frontend Developer",
+      "team": "15 человек",
+      "cover": null,
+      "links": {
+        "live": null,
+        "code": null
+      },
+      "feat": null,
+      "company": "secl-group",
+      "published": true
+    },
+    {
+      "slug": "medical-search",
+      "name": "Поиск медицинских рекомендаций",
+      "featured": false,
+      "own": "commercial",
+      "type": "product",
+      "status": null,
+      "stack": ["Vue 3", "Vuex", "GraphQL", "Firebase", "Mixpanel"],
+      "description": "Поиск медицинских рекомендаций с моделью GPT внутри: фильтры, режимы поиска по тарифу и продуктовая аналитика. Фронтенд переведён с Vue 2 на Vue 3 вместе с редизайном.",
+      "year": "2024",
+      "role": "Frontend Developer",
+      "team": "4 человека",
+      "cover": null,
+      "links": {
+        "live": null,
+        "code": null
+      },
+      "feat": null,
+      "company": "secl-group",
+      "published": true
+    },
+    {
+      "slug": "travel-planner",
+      "name": "Планировщик путешествий",
       "featured": false,
       "own": "commercial",
       "type": "site",
       "status": null,
-      "stack": ["[Стек]"],
-      "description": "[Что это, для кого, ваша часть работы]",
-      "year": "[Год]",
-      "role": "[Ваша часть работы]",
-      "team": "[Размер команды]",
+      "stack": ["Nuxt 2", "Vue 2", "Vuex", "Google Maps", "Stripe"],
+      "description": "Путеводитель и планировщик путешествий: страны, регионы и города, калькулятор бюджета на жильё, еду и достопримечательности, карта и подписки.",
+      "year": "2019 — 2024",
+      "role": "Frontend Developer",
+      "team": "7 человек",
       "cover": null,
       "links": {
         "live": null,
         "code": null
       },
-      "feat": null
+      "feat": null,
+      "company": "secl-group",
+      "published": true
     },
     {
-      "slug": "project-06",
-      "name": "[Название проекта]",
+      "slug": "sign-language-translator",
+      "name": "Переводчик жестового языка",
       "featured": false,
-      "own": "personal",
-      "type": "oss",
+      "own": "commercial",
+      "type": "product",
       "status": null,
-      "stack": ["[Стек]"],
-      "description": "[Что это, для кого, ваша часть работы]",
-      "year": "[Год]",
-      "role": "[Ваша часть работы]",
-      "team": "[Размер команды]",
+      "stack": ["Next.js 14", "React", "Redux Toolkit", "Tailwind CSS"],
+      "description": "Перевод между жестовым языком и речью в реальном времени: жесты превращаются в текст и звук, а текст или голос — в изображения жестов.",
+      "year": "2023",
+      "role": "Frontend Developer",
+      "team": "5 человек",
       "cover": null,
       "links": {
         "live": null,
         "code": null
       },
-      "feat": {
-        "name": "[Имя Ф.]",
-        "href": null,
-        "avatar": null
-      }
+      "feat": null,
+      "company": "secl-group",
+      "published": true
+    },
+    {
+      "slug": "retail-reporting",
+      "name": "Портал отчётности розничных сетей",
+      "featured": false,
+      "own": "commercial",
+      "type": "product",
+      "status": null,
+      "stack": ["Vue 3", "Sass", "REST"],
+      "description": "Внутренний портал отчётности розничных сетей группы компаний с мобильным приложением: вход через ADFS, формы, по которым формируются шаблоны Excel, загрузка и проверка заполненных файлов.",
+      "year": "2021 — 2022",
+      "role": "Frontend Developer",
+      "team": "8 человек",
+      "cover": null,
+      "links": {
+        "live": null,
+        "code": null
+      },
+      "feat": null,
+      "company": "secl-group",
+      "published": true
     }
   ]
 }

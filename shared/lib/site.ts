@@ -24,8 +24,29 @@ export function mailHref(address: string): string | null {
   return /^\[.*\]$/.test(address) ? null : `mailto:${address}`;
 }
 
-export type ChannelId =
-  "email" | "telegram" | "whatsapp" | "linkedin" | "github" | "instagram";
+/**
+ * The channels' one order — every list of them follows it: the contact
+ * tiles, the home page's strip, How I work's offer, the profile links, the
+ * PDF header and `sameAs`. A consumer picks which channels, never their
+ * order: "LinkedIn first" means before GitHub (owner, 2026-11-29).
+ */
+export const channelOrder = [
+  "email",
+  "telegram",
+  "whatsapp",
+  "linkedin",
+  "github",
+  "instagram",
+] as const;
+
+export type ChannelId = (typeof channelOrder)[number];
+
+/** `ids` in `channelOrder`, each once, whatever order they came in. */
+export function inChannelOrder<T extends ChannelId>(ids: readonly T[]): T[] {
+  return channelOrder.filter((id): id is T =>
+    (ids as readonly ChannelId[]).includes(id),
+  );
+}
 
 /** A way to reach the owner; `href` is `null` until it has an address. */
 export type Channel = {
@@ -61,9 +82,15 @@ export const channels = {
   instagram: { name: "Instagram", handle: "[@handle]", href: null },
 } as const satisfies Record<ChannelId, Channel>;
 
-/** The owner's profiles elsewhere — the Person's `sameAs`, GitHub first. */
-export const profileLinks = [
-  channels.github.href,
-  channels.linkedin.href,
-  channels.telegram.href,
-] as const;
+/**
+ * The owner's profiles elsewhere — the Person's `sameAs`, in `channelOrder`;
+ * a profile without an address (Instagram for now) is left out.
+ */
+export const profileLinks: readonly string[] = inChannelOrder([
+  "telegram",
+  "linkedin",
+  "github",
+  "instagram",
+])
+  .map((id) => channels[id].href)
+  .filter((href) => href !== null);

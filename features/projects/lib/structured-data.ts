@@ -1,10 +1,12 @@
 import { localePath, type Locale } from "@/shared/i18n/locales";
+import type { Credit } from "@/shared/lib/credits";
 import { personId, siteUrl } from "@/shared/lib/site";
 
 import { casePath } from "./case-path";
-import type { Collaborator, Project } from "./types";
+import type { Project } from "./types";
 
-function contributor({ name, href }: Collaborator) {
+/** The co-author as a schema.org Person; the company is not in the data. */
+function contributor({ name, href }: Credit) {
   return { "@type": "Person", name, ...(href && { url: href }) };
 }
 

@@ -77,7 +77,7 @@
         "Контент — тексты и фотографии (вы)",
         "Технический план — стек, хостинг, интеграции (я)"
       ],
-      "examples": ["my-tale", "mluk-dev", "project-03"],
+      "examples": ["my-tale", "mluk-dev", "ai-shopping-assistant"],
       "post": {
         "slug": "how-this-site-was-designed",
         "text": "Весь процесс работы над дизайном этого сайта описан в статье {post}."
@@ -115,7 +115,7 @@
         "Наполнение контентом",
         "Интеграции — формы, аналитика, платежи"
       ],
-      "examples": ["my-tale", "mluk-dev", "project-03"]
+      "examples": ["my-tale", "mluk-dev", "ai-shopping-assistant"]
     },
     {
       "id": "launch",

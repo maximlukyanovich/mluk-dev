@@ -118,7 +118,8 @@
     },
     "status": {
       "live": "Live",
-      "building": "Building"
+      "building": "Building",
+      "closed": "Closed"
     },
     "featured": "Featured",
     "role": "Role",

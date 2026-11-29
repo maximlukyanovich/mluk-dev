@@ -16,11 +16,11 @@ describe("ProfileLinks", () => {
     vi.resetModules();
   });
 
-  it("links GitHub, then LinkedIn, each in a new tab", async () => {
+  it("links LinkedIn, then GitHub, each in a new tab", async () => {
     const html = await links();
     expect(html).toContain('aria-label="Profiles"');
-    expect(html.indexOf(channels.github.href)).toBeLessThan(
-      html.indexOf(channels.linkedin.href),
+    expect(html.indexOf(channels.linkedin.href)).toBeLessThan(
+      html.indexOf(channels.github.href),
     );
     expect(
       html.match(/target="_blank" rel="noopener noreferrer"/g),
@@ -29,7 +29,8 @@ describe("ProfileLinks", () => {
   });
 
   it("leaves out a profile without an address, and the list without any", async () => {
-    vi.doMock("@/shared/lib/site", () => ({
+    vi.doMock("@/shared/lib/site", async (original) => ({
+      ...(await original<typeof import("@/shared/lib/site")>()),
       channels: {
         github: { ...channels.github, href: null },
         linkedin: channels.linkedin,
@@ -38,7 +39,8 @@ describe("ProfileLinks", () => {
     expect(await links()).not.toContain("GitHub");
 
     vi.resetModules();
-    vi.doMock("@/shared/lib/site", () => ({
+    vi.doMock("@/shared/lib/site", async (original) => ({
+      ...(await original<typeof import("@/shared/lib/site")>()),
       channels: {
         github: { ...channels.github, href: null },
         linkedin: { ...channels.linkedin, href: null },

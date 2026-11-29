@@ -120,7 +120,8 @@
     },
     "status": {
       "live": "Запущен",
-      "building": "В работе"
+      "building": "В работе",
+      "closed": "Закрыт"
     },
     "featured": "Избранный",
     "role": "Роль",

@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Dictionary } from "@/shared/i18n/dictionaries";
 import { localePath, type Locale } from "@/shared/i18n/locales";
 import { cn } from "@/shared/lib/cn";
+import { credit } from "@/shared/lib/credits";
 import { Feat } from "@/shared/ui/feat";
 
 import { cvPdfPath } from "../lib/pdf";
@@ -66,7 +67,7 @@ export function ExperienceStrip({
           const now = job.end === null;
           return (
             <li
-              key={`${job.start}-${job.company.name}-${job.role}`}
+              key={`${job.start}-${job.company}-${job.role}`}
               data-now={now || undefined}
               className="relative pl-6 before:absolute before:top-1.25 before:-left-1.75 before:size-3 before:rounded-full before:border-[1.5px] before:border-lime before:bg-bg data-now:before:bg-lime sm:pt-5.5 sm:pr-4 sm:pl-0 sm:before:-top-1.75 sm:before:left-0"
             >
@@ -83,9 +84,7 @@ export function ExperienceStrip({
               </h3>
               <Feat
                 className="mt-1.5"
-                name={job.company.name}
-                href={job.company.href}
-                image={job.company.logo}
+                {...credit("companies", job.company, locale)}
                 newTab={newTab}
                 flush
               />

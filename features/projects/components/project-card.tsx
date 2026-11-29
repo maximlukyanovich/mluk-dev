@@ -8,7 +8,7 @@ import { buttonVariants } from "@/shared/ui/button";
 import { ExternalLink } from "@/shared/ui/external-link";
 import { Feat } from "@/shared/ui/feat";
 
-import type { Collaborator, Project } from "../lib/types";
+import type { Project } from "../lib/types";
 import { CoverScheme } from "./cover-scheme";
 
 export type ProjectCardCopy = Pick<
@@ -51,32 +51,35 @@ const coverSizes = {
 /** A project's position as the card shows it: "01". */
 export const projectNumber = (n: number) => String(n).padStart(2, "0");
 
-function CoAuthor({
-  feat,
+/**
+ * The company and the co-author, each the kit's Feat: the company without a
+ * prefix (kit, Feat: "Company: no prefix"), the co-author after "feat.".
+ * Siblings of the card's other lines, so the kit's rules for the rows view
+ * and the compact row reach them.
+ */
+function Credits({
+  project: { company, feat },
   copy,
 }: {
-  feat: Collaborator;
+  project: Pick<Project, "company" | "feat">;
   copy: ProjectCardCopy;
 }) {
   return (
-    <Feat
-      name={feat.name}
-      href={feat.href}
-      image={feat.avatar}
-      prefix={copy.feat}
-      newTab={copy.newTab}
-    />
+    <>
+      {company && <Feat {...company} newTab={copy.newTab} />}
+      {feat && <Feat {...feat} prefix={copy.feat} newTab={copy.newTab} />}
+    </>
   );
 }
 
 /**
  * A project in the kit's Card (canvas, Work-D, M-Work and Main): the number
- * with the featured star, the meta, the picture, the title,
- * the description, the stack and the co-author. The rows view adds the
- * facts and the Live / Code buttons, and on a phone becomes the kit's
+ * with the featured star, the meta, the picture, the title, the
+ * description, the stack, the company and the co-author. The rows view adds
+ * the facts and the Live / Code buttons, and on a phone becomes the kit's
  * compact row. With a case page the title is the kit's stretched link over
- * the whole card — the co-author and the buttons stay links of their own
- * above it; without one the title is text and the kit keeps the hover marks
+ * the whole card — the company, the co-author and the buttons stay links of
+ * their own above it; without one the title is text and the kit keeps the hover marks
  * off the card. The picture is the cover, its `alt` empty as the title
  * beside it names the project; without one, the scheme of the project's
  * type, hidden from a screen reader as the meta row names the type.
@@ -138,7 +141,11 @@ export function ProjectCard({
       )}
     </Heading>
   );
-  const text = <p className="mk-card-text">{project.description}</p>;
+  // The card's short text when the project has one; the case page and
+  // JSON-LD keep the full description.
+  const text = (
+    <p className="mk-card-text">{project.summary ?? project.description}</p>
+  );
   // The stagger index is per card: no utility can carry it.
   const style = { "--i": index } as CSSProperties;
 
@@ -149,8 +156,10 @@ export function ProjectCard({
         {media}
         {title}
         {text}
-        <span className="mk-card-stack">{stack}</span>
-        {project.feat && <CoAuthor feat={project.feat} copy={copy} />}
+        {/* The stack and the credits at the card's foot, so a row of cards
+            lines them up whatever the text's length (owner, 2026-11-29). */}
+        <span className="mk-card-stack mt-auto">{stack}</span>
+        <Credits project={project} copy={copy} />
       </article>
     );
   }
@@ -172,7 +181,7 @@ export function ProjectCard({
         </dl>
         {/* The compact row on a phone shows the stack instead of the facts. */}
         <span className="mk-card-stack sm:hidden">{stack}</span>
-        {project.feat && <CoAuthor feat={project.feat} copy={copy} />}
+        <Credits project={project} copy={copy} />
         {links.length > 0 && (
           // The kit hides `.mk-card-above` in the compact row: a display
           // utility on it would bring the buttons back, so the row is inside.

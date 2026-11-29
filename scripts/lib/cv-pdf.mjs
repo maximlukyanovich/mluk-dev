@@ -2,10 +2,11 @@
 // into which files, and whether the committed PDFs still match the CV data.
 // The browser stays in the script; this file only reads the disk.
 //
-// `public/cv/source.json` maps each locale to the sha256 of the
-// `content/cv/<locale>.json` its PDF was printed from. The test beside this
-// file compares it with the data in the tree, so a CV edit committed without
-// `pnpm cv:pdf` turns `pnpm test` red. That holds only if the PDFs show the
+// `public/cv/source.json` maps each locale to the sha256 of the data its PDF
+// was printed from: `content/cv/<locale>.json` and the companies it names in
+// `content/credits.json` (`dataHash`). The test beside this file compares it
+// with the data in the tree, so a CV edit — or a renamed company — committed
+// without `pnpm cv:pdf` turns `pnpm test` red. That holds only if the PDFs show the
 // data in the tree, so the script also checks the sheet's `data-cv-source`
 // against it (`renderMismatch`): an older build of the site is refused.
 import { createHash } from "node:crypto";
@@ -13,6 +14,8 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 export const contentDir = "content/cv";
+/** The people and companies the content names by id (shared/lib/credits.ts). */
+export const creditsFile = "content/credits.json";
 export const outputDir = "public/cv";
 export const sourceFile = `${outputDir}/source.json`;
 
@@ -42,24 +45,49 @@ export function sha256(data) {
   return createHash("sha256").update(data).digest("hex");
 }
 
-/** `source.json` for the data in the tree now: locale → sha256 of its JSON. */
-export function sourceHashes(root, locales) {
-  return Object.fromEntries(
-    locales.map((locale) => [
-      locale,
-      sha256(readFileSync(path.join(root, contentDir, `${locale}.json`))),
-    ]),
-  );
+const readJson = (root, file) =>
+  JSON.parse(readFileSync(path.join(root, file), "utf8"));
+
+/**
+ * The companies a CV names, by id, as `locale` shows them — each once, in the
+ * order of its first job; an unknown id throws. The same object as
+ * `cvCompanies` in features/cv/lib/source.ts, keys in the same order.
+ */
+export function cvCompanies(cv, directory, locale) {
+  const companies = {};
+  for (const { company } of cv.experience ?? []) {
+    if (Object.hasOwn(companies, company)) continue;
+    if (!Object.hasOwn(directory, company)) {
+      throw new Error(`Unknown companies id "${company}" in ${creditsFile}`);
+    }
+    const { name, href, image } = directory[company];
+    companies[company] = { name: name[locale], href, image };
+  }
+  return companies;
 }
 
 /**
  * The fingerprint of a locale's CV data as the print sheet computes it
- * (features/cv/lib/source.ts): the sha256 of `JSON.stringify` of the parsed
- * JSON — the bundled module has no file bytes, so formatting does not count.
+ * (features/cv/lib/source.ts, `cvSource`): the sha256 of `JSON.stringify`
+ * of `{ cv, companies }` — the bundled module has no file bytes, so
+ * formatting does not count. A person, or a company no job names, is not in
+ * it: they are not in the PDF.
  */
 export function dataHash(root, locale) {
-  const file = path.join(root, contentDir, `${locale}.json`);
-  return sha256(JSON.stringify(JSON.parse(readFileSync(file, "utf8"))));
+  const cv = readJson(root, `${contentDir}/${locale}.json`);
+  const companies = cvCompanies(
+    cv,
+    readJson(root, creditsFile).companies,
+    locale,
+  );
+  return sha256(JSON.stringify({ cv, companies }));
+}
+
+/** `source.json` for the data in the tree now: locale → its `dataHash`. */
+export function sourceHashes(root, locales) {
+  return Object.fromEntries(
+    locales.map((locale) => [locale, dataHash(root, locale)]),
+  );
 }
 
 /**
@@ -70,7 +98,8 @@ export function dataHash(root, locale) {
 export function renderMismatch(root, locale, rendered) {
   if (rendered === dataHash(root, locale)) return null;
   return (
-    `the site renders other CV data than ${contentDir}/${locale}.json — ` +
+    `the site renders other CV data than ${contentDir}/${locale}.json ` +
+    `and ${creditsFile} — ` +
     `rebuild it (pnpm build && pnpm start) and print again`
   );
 }
@@ -78,7 +107,7 @@ export function renderMismatch(root, locale, rendered) {
 /**
  * Why the committed PDFs do not match the CV data — one line per problem, or
  * none. A missing PDF, a missing or unreadable `source.json`, and a locale
- * whose JSON hash differs from the recorded one are each a problem.
+ * whose data hash differs from the recorded one are each a problem.
  */
 export function staleness(root) {
   const locales = cvLocales(root);
@@ -106,7 +135,8 @@ export function staleness(root) {
       );
     } else if (recorded[locale] !== current[locale]) {
       problems.push(
-        `${contentDir}/${locale}.json changed since ${pdfFile(locale)} was printed`,
+        `${contentDir}/${locale}.json or its companies changed since ` +
+          `${pdfFile(locale)} was printed`,
       );
     }
   }

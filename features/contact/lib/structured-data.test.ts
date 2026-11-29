@@ -13,9 +13,9 @@ describe("contactPageJsonLd", () => {
         "@type": "Person",
         "@id": "https://mluk.dev/#person",
         sameAs: [
-          "https://github.com/maximlukyanovich",
-          "https://www.linkedin.com/in/mlukyanovich",
           "https://t.me/MaximLukyanovich",
+          "https://www.linkedin.com/in/mlukyanovich",
+          "https://github.com/maximlukyanovich",
         ],
       },
     });

@@ -16,7 +16,9 @@ export function filterProjects(
 }
 
 /** Featured projects first; the order within each group is kept. */
-export function featuredFirst(projects: readonly Project[]): Project[] {
+export function featuredFirst<T extends Pick<Project, "featured">>(
+  projects: readonly T[],
+): T[] {
   return projects.toSorted((a, b) => Number(b.featured) - Number(a.featured));
 }
 

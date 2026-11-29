@@ -1,9 +1,11 @@
 import { cn } from "@/shared/lib/cn";
-import { channels } from "@/shared/lib/site";
+import { channels, inChannelOrder } from "@/shared/lib/site";
 import { ExternalLink } from "@/shared/ui/external-link";
 
-/** The profiles the first screens link to, in this order. */
-const profiles = [channels.github, channels.linkedin];
+/** The profiles the first screens link to, in `channelOrder`. */
+const profiles = inChannelOrder(["linkedin", "github"]).map(
+  (id) => channels[id],
+);
 
 type ProfileLinksProps = {
   /** `home.profiles` — the list's name for a screen reader. */
@@ -19,9 +21,8 @@ type ProfileLinksProps = {
  * style, quieter than the buttons. A profile without an address is left out.
  *
  * No canvas frame draws them: the owner asked for them on both first screens
- * (owner, 2026-11-29). GitHub comes first here and LinkedIn first on the print
- * sheet (`cv-print.tsx`) — intentional for now and open to change (owner,
- * 2026-11-29).
+ * (owner, 2026-11-29). LinkedIn comes before GitHub, as everywhere
+ * (`channelOrder`).
  */
 export function ProfileLinks({ label, newTab, className }: ProfileLinksProps) {
   const shown = profiles.filter(

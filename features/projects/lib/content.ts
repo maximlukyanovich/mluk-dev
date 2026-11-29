@@ -4,6 +4,7 @@ import path from "node:path";
 import en from "@/content/projects/en.json";
 import ru from "@/content/projects/ru.json";
 import { locales, type Locale } from "@/shared/i18n/locales";
+import { credit } from "@/shared/lib/credits";
 
 import {
   owns,
@@ -40,13 +41,15 @@ function oneOf<T extends string>(
 }
 
 /**
- * Checks the closed sets of the content, numbers the projects by their
+ * Checks the closed sets of the content, finds the co-author and the company
+ * in `content/credits.json` in `locale`, numbers the projects by their
  * position and asks `hasCase` whether each slug has a case in this locale.
- * An unknown value throws, so the build fails instead of showing an empty
- * label.
+ * An unknown value or id throws, so the build fails instead of showing an
+ * empty label.
  */
 export function loadProjects(
   source: readonly ProjectSource[],
+  locale: Locale,
   hasCase: (slug: string) => boolean,
 ): Project[] {
   return source.map((project, index) => ({
@@ -58,6 +61,11 @@ export function loadProjects(
       project.status === null
         ? null
         : oneOf(statuses, project.status, `status of ${project.slug}`),
+    feat: project.feat === null ? null : credit("people", project.feat, locale),
+    company:
+      project.company === null
+        ? null
+        : credit("companies", project.company, locale),
     hasCase: hasCase(project.slug),
   }));
 }
@@ -79,7 +87,7 @@ function allProjects(): Record<Locale, Project[]> {
     cache = Object.fromEntries(
       locales.map((locale) => [
         locale,
-        loadProjects(projectsContent[locale].projects, (slug) =>
+        loadProjects(projectsContent[locale].projects, locale, (slug) =>
           existsSync(caseFile(slug, locale)),
         ),
       ]),

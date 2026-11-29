@@ -38,7 +38,7 @@ const job = (
   start,
   end,
   role: "Role",
-  company: { name: `Company ${start}`, href: null, logo: null },
+  company: "own-products",
   summary: "Summary",
   stack,
 });
@@ -46,6 +46,7 @@ const job = (
 const timeline = (experience: Experience[]) =>
   renderToStaticMarkup(
     <ExperienceTimeline
+      locale="ru"
       experience={experience}
       projectsHref="/ru/projects"
       copy={{
@@ -113,16 +114,23 @@ describe("ExperienceTimeline", () => {
     const html = timeline([
       {
         ...job(2023, null),
-        company: { name: "Acme", href: "https://acme.example", logo: null },
+        company: "secl-group",
       },
       job(2020, 2023),
     ]);
     expect(html).toMatch(
-      /<span class="mk-feat mk-feat-flush[^"]*"><a href="https:\/\/acme\.example" target="_blank" rel="noopener noreferrer">Acme/,
+      /<span class="mk-feat mk-feat-flush[^"]*"><a href="https:\/\/seclgroup\.com\/" target="_blank" rel="noopener noreferrer"><img [^>]*class="mk-avatar"[^>]*>SECL Group/,
     );
     expect(html).toContain(`${ru.site.newTab}</span></a></span>`);
-    expect(html).toContain('<span class="mk-feat-name">Company 2020</span>');
-    expect(html).not.toContain("mk-avatar");
+    // In the locale; no logo, no picture.
+    expect(html).toContain('<span class="mk-feat-name">Свои продукты</span>');
+    expect(html.match(/mk-avatar/g)).toHaveLength(1);
+  });
+
+  it("refuses a company the credits do not have", () => {
+    expect(() =>
+      timeline([{ ...job(2023, null), company: "nowhere" }]),
+    ).toThrow(/Unknown companies id "nowhere"/);
   });
 });
 

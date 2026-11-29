@@ -6,8 +6,10 @@ import { describe, expect, it } from "vitest";
 import { dataHash } from "@/scripts/lib/cv-pdf.mjs";
 import { dictionaryFor } from "@/shared/i18n/dictionaries";
 import { locales } from "@/shared/i18n/locales";
+import { credits } from "@/shared/lib/credits";
 
 import { cvContent } from "../lib/content";
+import { cvCompanies, cvSource } from "../lib/source";
 import type { CvContent } from "../lib/types";
 import { CvPrint } from "./cv-print";
 
@@ -21,11 +23,7 @@ const cv: CvContent = {
       start: 2021,
       end: null,
       role: "Инженер",
-      company: {
-        name: "Компания",
-        href: "https://company.example",
-        logo: null,
-      },
+      company: "secl-group",
       summary: "Итог",
       stack: [],
     },
@@ -58,6 +56,33 @@ describe("CvPrint", () => {
     },
   );
 
+  // The sheet prints the companies' names, so renaming one makes the PDF
+  // stale; a person, or a company no job names, is not on the sheet.
+  it("counts the companies the CV names, and nothing else of credits", () => {
+    const hash = cvSource(cv, cvCompanies(cv, "ru"));
+    const secl = credits.companies["secl-group"];
+    const renamed = {
+      ...credits,
+      companies: {
+        ...credits.companies,
+        "secl-group": { ...secl, name: { ...secl.name, ru: "SECL" } },
+      },
+    };
+    expect(cvSource(cv, cvCompanies(cv, "ru", renamed))).not.toBe(hash);
+
+    const grown = {
+      people: {
+        ...credits.people,
+        ann: { name: { en: "Ann", ru: "Анна" }, href: null, image: null },
+      },
+      companies: {
+        ...credits.companies,
+        acme: { name: { en: "Acme", ru: "Акме" }, href: null, image: null },
+      },
+    };
+    expect(cvSource(cv, cvCompanies(cv, "ru", grown))).toBe(hash);
+  });
+
   it("never prints the status", () => {
     const open = { ...cv, profile: { ...cv.profile, showStatus: true } };
     expect(sheet(open)).not.toContain(ru.home.status);
@@ -87,8 +112,9 @@ describe("CvPrint", () => {
 
   it("prints the company as text after the role", () => {
     const html = sheet(cv);
-    expect(html).toContain("<strong>Инженер</strong>, Компания");
-    expect(html).not.toContain("company.example");
+    expect(html).toContain("<strong>Инженер</strong>, SECL Group");
+    expect(html).not.toContain("seclgroup.com");
+    expect(html).not.toContain("secl-group.svg");
   });
 
   it("prints the certificates under education, without links", () => {

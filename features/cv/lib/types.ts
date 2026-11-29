@@ -23,18 +23,13 @@ export type Experience = {
   /** null while the job goes on — labelled from the dictionary, not here. */
   end: number | null;
   role: string;
-  company: Company;
+  /**
+   * The employer's id in `content/credits.json` (`companies`), shown as the
+   * kit's Feat under the role.
+   */
+  company: string;
   summary: string;
   stack: string[];
-};
-
-/** The employer of a job, shown as the kit's Feat under the role. */
-export type Company = {
-  name: string;
-  /** Its site; null shows the name as text. */
-  href: string | null;
-  /** A square mark under `public/cv/companies/`; null shows none. */
-  logo: string | null;
 };
 
 export type Certificate = {

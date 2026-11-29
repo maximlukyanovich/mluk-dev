@@ -1,12 +1,16 @@
 import Link from "next/link";
 
+import type { Locale } from "@/shared/i18n/locales";
 import { cn } from "@/shared/lib/cn";
+import { credit } from "@/shared/lib/credits";
 import { Feat } from "@/shared/ui/feat";
 
 import type { Experience } from "../lib/types";
 import { yearsLabel } from "../lib/years";
 
 type ExperienceTimelineProps = {
+  /** The locale the company's name is shown in. */
+  locale: Locale;
   experience: readonly Experience[];
   /** The projects page, linked from the title ("Projects →"). */
   projectsHref: string;
@@ -21,6 +25,7 @@ type ExperienceTimelineProps = {
  * the work itself. No jobs, no section.
  */
 export function ExperienceTimeline({
+  locale,
   experience,
   projectsHref,
   copy,
@@ -42,7 +47,7 @@ export function ExperienceTimeline({
           const now = job.end === null;
           return (
             <li
-              key={`${job.start}-${job.company.name}-${job.role}`}
+              key={`${job.start}-${job.company}-${job.role}`}
               data-now={now || undefined}
               className="relative grid gap-x-8 gap-y-1.5 pl-7 before:absolute before:top-1.5 before:-left-1.75 before:size-3 before:rounded-full before:border-[1.5px] before:border-lime before:bg-bg data-now:before:bg-lime sm:grid-cols-[150px_minmax(0,1fr)]"
             >
@@ -58,9 +63,7 @@ export function ExperienceTimeline({
                 <h3 className="font-display text-display-card">{job.role}</h3>
                 <Feat
                   className="mt-1.5"
-                  name={job.company.name}
-                  href={job.company.href}
-                  image={job.company.logo}
+                  {...credit("companies", job.company, locale)}
                   newTab={copy.newTab}
                   flush
                 />

@@ -23,6 +23,7 @@ export function testProject(
     cover: null,
     links: { live: null, code: null },
     feat: null,
+    company: null,
     hasCase: false,
     ...overrides,
   };

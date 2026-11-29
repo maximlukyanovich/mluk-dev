@@ -74,10 +74,10 @@ describe("projectsJsonLd", () => {
     const contributors = projectsJsonLd(
       [
         testProject(1, "commercial", "site", {
-          feat: { name: "Ann", href: "https://ann.dev", avatar: null },
+          feat: { name: "Ann", href: "https://ann.dev", image: null },
         }),
         testProject(2, "commercial", "site", {
-          feat: { name: "Bob", href: null, avatar: "/projects/people/b.jpg" },
+          feat: { name: "Bob", href: null, image: "/projects/people/b.jpg" },
         }),
       ],
       "en",
@@ -123,7 +123,7 @@ describe("caseJsonLd", () => {
   it("names the collaborator, as on the projects page", () => {
     const { contributor } = caseJsonLd(
       testProject(1, "commercial", "site", {
-        feat: { name: "Ann", href: null, avatar: null },
+        feat: { name: "Ann", href: null, image: null },
       }),
       "en",
     );

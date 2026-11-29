@@ -39,7 +39,11 @@ describe("the content", () => {
         hasCase: project.hasCase,
         feat: project.feat && {
           href: project.feat.href,
-          avatar: project.feat.avatar,
+          image: project.feat.image,
+        },
+        company: project.company && {
+          href: project.company.href,
+          image: project.company.image,
         },
       }));
     expect(fixed("ru")).toEqual(fixed("en"));
@@ -120,12 +124,14 @@ describe("loadProjects", () => {
     cover: null,
     links: { live: null, code: null },
     feat: null,
+    company: null,
   };
   const noCase = () => false;
 
   it("numbers the projects by their position, from 1", () => {
     const projects = loadProjects(
       [source, { ...source, slug: "b", status: "live" }],
+      "en",
       noCase,
     );
     expect(projects.map(({ slug, number }) => [slug, number])).toEqual([
@@ -136,7 +142,11 @@ describe("loadProjects", () => {
   });
 
   it("accepts a closed project", () => {
-    const [project] = loadProjects([{ ...source, status: "closed" }], noCase);
+    const [project] = loadProjects(
+      [{ ...source, status: "closed" }],
+      "en",
+      noCase,
+    );
     expect(project.status).toBe("closed");
   });
 
@@ -145,7 +155,36 @@ describe("loadProjects", () => {
     [{ type: "app" }, /type of a "app"/],
     [{ status: "archived" }, /status of a "archived"/],
   ])("refuses an unknown value: %o", (patch, message) => {
-    expect(() => loadProjects([{ ...source, ...patch }], noCase)).toThrow(
+    expect(() => loadProjects([{ ...source, ...patch }], "en", noCase)).toThrow(
+      message,
+    );
+  });
+
+  it("finds the co-author and the company by id, named in the locale", () => {
+    const [project] = loadProjects(
+      [{ ...source, feat: "artem-lukyanovich", company: "own-products" }],
+      "ru",
+      noCase,
+    );
+    expect(project.feat).toEqual({
+      name: "Артём Лукьянович",
+      href: "https://www.linkedin.com/in/artem-lukyanovich-242a5b227/",
+      image: "/credits/artem-lukyanovich.jpg",
+    });
+    expect(project.company).toEqual({
+      name: "Свои продукты",
+      href: null,
+      image: null,
+    });
+  });
+
+  it.each([
+    [{ feat: "nobody" }, /Unknown people id "nobody"/],
+    [{ company: "nowhere" }, /Unknown companies id "nowhere"/],
+    // A company is no co-author: each id is looked up in its own kind.
+    [{ feat: "secl-group" }, /Unknown people id "secl-group"/],
+  ])("refuses an unknown id: %o", (patch, message) => {
+    expect(() => loadProjects([{ ...source, ...patch }], "en", noCase)).toThrow(
       message,
     );
   });
@@ -153,6 +192,7 @@ describe("loadProjects", () => {
   it("keeps the team and the cover as written", () => {
     const [project] = loadProjects(
       [{ ...source, team: "3 people", cover: "/projects/a/cover.jpg" }],
+      "en",
       noCase,
     );
     expect(project.team).toBe("3 people");
@@ -163,6 +203,7 @@ describe("loadProjects", () => {
     const asked: string[] = [];
     const projects = loadProjects(
       [source, { ...source, slug: "b" }],
+      "en",
       (slug) => {
         asked.push(slug);
         return slug === "b";

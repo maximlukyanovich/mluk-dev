@@ -17,7 +17,8 @@
         "live": null,
         "code": null
       },
-      "feat": null
+      "feat": null,
+      "company": null
     },
     {
       "slug": "mluk-dev",
@@ -36,7 +37,8 @@
         "live": "https://mluk.dev",
         "code": "https://github.com/maximlukyanovich/mluk-dev"
       },
-      "feat": null
+      "feat": null,
+      "company": null
     },
     {
       "slug": "project-03",
@@ -55,11 +57,8 @@
         "live": null,
         "code": null
       },
-      "feat": {
-        "name": "[Лукьянович А.]",
-        "href": null,
-        "avatar": null
-      }
+      "feat": "artem-lukyanovich",
+      "company": "secl-group"
     },
     {
       "slug": "project-04",
@@ -78,7 +77,8 @@
         "live": null,
         "code": null
       },
-      "feat": null
+      "feat": null,
+      "company": "secl-group"
     },
     {
       "slug": "project-05",
@@ -97,7 +97,8 @@
         "live": null,
         "code": null
       },
-      "feat": null
+      "feat": null,
+      "company": null
     },
     {
       "slug": "project-06",
@@ -116,11 +117,8 @@
         "live": null,
         "code": null
       },
-      "feat": {
-        "name": "[Имя Ф.]",
-        "href": null,
-        "avatar": null
-      }
+      "feat": "artem-lukyanovich",
+      "company": null
     }
   ]
 }

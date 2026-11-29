@@ -37,11 +37,7 @@
       "start": 2024,
       "end": null,
       "role": "Lead Frontend Developer",
-      "company": {
-        "name": "SECL Group",
-        "href": "https://seclgroup.com/",
-        "logo": null
-      },
+      "company": "secl-group",
       "summary": "Фронтенд-лид на клиентских проектах: архитектура, оценки, требования. С нуля строил приложения на React/Next.js и Vue/Nuxt — ИИ-чат, заказы, чаты, платежи — и внедрил Claude Code в четырёх проектах.",
       "stack": [
         "React/Next.js",
@@ -56,11 +52,7 @@
       "start": 2024,
       "end": null,
       "role": "Founder & Full-Stack Engineer",
-      "company": {
-        "name": "Свои продукты",
-        "href": null,
-        "logo": null
-      },
+      "company": "own-products",
       "summary": "Веб-продукты от идеи до запуска: продуктовая логика, UI-дизайн, фронтенд, бэкенд, инфраструктура, платежи и юридические тексты. Делаю с Claude Code по своему open-source-процессу.",
       "stack": [
         "React/Next.js",
@@ -79,11 +71,7 @@
       "start": 2019,
       "end": 2024,
       "role": "Frontend Developer",
-      "company": {
-        "name": "SECL Group",
-        "href": "https://seclgroup.com/",
-        "logo": null
-      },
+      "company": "secl-group",
       "summary": "B2B-порталы, маркетплейсы и внутренние системы на Vue и React. Вёл команду из 5+ разработчиков и переход на новые версии Vue.",
       "stack": ["Vue/Nuxt", "Vuex/Pinia", "React", "Jest"]
     }

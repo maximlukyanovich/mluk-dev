@@ -10,7 +10,7 @@ import {
   siteUrl,
 } from "@/shared/lib/site";
 
-import { cvSource } from "../lib/source";
+import { cvCompanies, cvSource } from "../lib/source";
 import type { CvContent } from "../lib/types";
 import { yearsLabel } from "../lib/years";
 
@@ -36,19 +36,21 @@ const projectsUrl = (locale: Locale) => `${siteUrl}/${locale}/projects`;
  * whatever the theme: the sheet pins `data-theme="light"`. White paper, the
  * frame's colour; the kit's light ground is grey. Rows are a 118px column
  * beside the text; an empty section is left out, as on the page.
- * `data-cv-source` names the data it was rendered from (`cvSource`).
+ * `data-cv-source` names the data it was rendered from (`cvSource`): the CV
+ * and the companies it names.
  */
 export function CvPrint({ cv, dictionary, locale }: CvPrintProps) {
   const { profile } = cv;
   const copy = dictionary.cv;
   const skills = cv.skills.filter(({ items }) => items.length);
+  const companies = cvCompanies(cv, locale);
 
   return (
     <div className="overflow-x-auto py-10 print:overflow-visible print:p-0">
       <article
         data-theme="light"
         data-cv-sheet
-        data-cv-source={cvSource(cv)}
+        data-cv-source={cvSource(cv, companies)}
         className="mx-auto flex h-[297mm] w-[210mm] flex-none flex-col gap-4 overflow-hidden bg-white px-16 py-15 font-sans text-[15px]/[22px] text-fg"
       >
         <header className="flex items-end justify-between gap-6">
@@ -83,10 +85,10 @@ export function CvPrint({ cv, dictionary, locale }: CvPrintProps) {
           <Section title={copy.experience} className="gap-2.5">
             {cv.experience.map((job) => (
               <Row
-                key={`${job.start}-${job.company.name}-${job.role}`}
+                key={`${job.start}-${job.company}-${job.role}`}
                 label={yearsLabel(job, copy.now)}
               >
-                <strong>{job.role}</strong>, {job.company.name}
+                <strong>{job.role}</strong>, {companies[job.company].name}
                 <p>{job.summary}</p>
               </Row>
             ))}

@@ -11,6 +11,8 @@ import path from "node:path";
 import { after, beforeEach, describe, it } from "node:test";
 
 import {
+  creditsFile,
+  cvCompanies,
   cvLocales,
   dataHash,
   pdfFile,
@@ -80,10 +82,23 @@ describe("staleness", () => {
     writeFileSync(path.join(fixture, file), data);
   };
 
+  const credits = (acme = "Acme", people = {}) =>
+    JSON.stringify({
+      people,
+      companies: {
+        acme: { name: { en: acme, ru: "Акме" }, href: null, image: null },
+        other: { name: { en: "Other", ru: "Другая" }, href: null, image: null },
+      },
+    });
+
   beforeEach(() => {
     rmSync(fixture, { recursive: true, force: true });
-    write("content/cv/en.json", '{"name":"A"}');
+    write(
+      "content/cv/en.json",
+      '{"name":"A","experience":[{"company":"acme"}]}',
+    );
     write("content/cv/ru.json", '{"name":"А"}');
+    write(creditsFile, credits());
     write(pdfFile("en"), "%PDF");
     write(pdfFile("ru"), "%PDF");
     write(sourceFile, JSON.stringify(sourceHashes(fixture, ["en", "ru"])));
@@ -96,8 +111,29 @@ describe("staleness", () => {
   it("names a locale whose JSON changed after printing", () => {
     write("content/cv/ru.json", '{"name":"Б"}');
     assert.deepEqual(staleness(fixture), [
-      "content/cv/ru.json changed since public/cv/mluk-cv-ru.pdf was printed",
+      "content/cv/ru.json or its companies changed since public/cv/mluk-cv-ru.pdf was printed",
     ]);
+  });
+
+  it("names a locale whose company was renamed after printing", () => {
+    write(creditsFile, credits("Acme Inc."));
+    assert.deepEqual(staleness(fixture), [
+      "content/cv/en.json or its companies changed since public/cv/mluk-cv-en.pdf was printed",
+    ]);
+  });
+
+  it("does not count a person, or a company no job names", () => {
+    const ann = { name: { en: "Ann", ru: "Анна" }, href: null, image: null };
+    write(creditsFile, credits("Acme", { ann }).replace('"Другая"', '"Иная"'));
+    assert.deepEqual(staleness(fixture), []);
+  });
+
+  it("ignores the formatting of the files", () => {
+    write(
+      "content/cv/en.json",
+      '{\n  "name": "A",\n  "experience": [{ "company": "acme" }]\n}\n',
+    );
+    assert.deepEqual(staleness(fixture), []);
   });
 
   it("names a missing PDF", () => {
@@ -134,7 +170,13 @@ describe("renderMismatch", () => {
     path.join(fixture, "content/cv/ru.json"),
     '{\n  "name": "Ада",\n  "years": [2023, null]\n}\n',
   );
-  const rendered = sha256(JSON.stringify({ name: "Ада", years: [2023, null] }));
+  writeFileSync(
+    path.join(fixture, creditsFile),
+    '{ "people": {}, "companies": {} }',
+  );
+  const rendered = sha256(
+    JSON.stringify({ cv: { name: "Ада", years: [2023, null] }, companies: {} }),
+  );
 
   it("passes a sheet rendered from the data in the tree", () => {
     assert.equal(dataHash(fixture, "ru"), rendered);
@@ -142,14 +184,53 @@ describe("renderMismatch", () => {
   });
 
   it("refuses a sheet from other data, or one with no data-cv-source", () => {
-    const stale = sha256(JSON.stringify({ name: "Ада", years: [2020, null] }));
+    const stale = sha256(
+      JSON.stringify({
+        cv: { name: "Ада", years: [2020, null] },
+        companies: {},
+      }),
+    );
     for (const source of [stale, null]) {
       assert.equal(
         renderMismatch(fixture, "ru", source),
-        "the site renders other CV data than content/cv/ru.json — " +
+        "the site renders other CV data than content/cv/ru.json " +
+          "and content/credits.json — " +
           "rebuild it (pnpm build && pnpm start) and print again",
       );
     }
+  });
+});
+
+describe("cvCompanies", () => {
+  const directory = {
+    acme: {
+      name: { en: "Acme", ru: "Акме" },
+      href: "https://acme.example",
+      image: null,
+    },
+    other: { name: { en: "Other", ru: "Другая" }, href: null, image: null },
+  };
+
+  it("takes each company a job names once, in the locale, in job order", () => {
+    const cv = {
+      experience: [
+        { company: "other" },
+        { company: "acme" },
+        { company: "other" },
+      ],
+    };
+    assert.deepEqual(cvCompanies(cv, directory, "ru"), {
+      other: { name: "Другая", href: null, image: null },
+      acme: { name: "Акме", href: "https://acme.example", image: null },
+    });
+  });
+
+  it("throws on an unknown id", () => {
+    assert.throws(
+      () =>
+        cvCompanies({ experience: [{ company: "toString" }] }, directory, "en"),
+      /Unknown companies id "toString"/,
+    );
   });
 });
 

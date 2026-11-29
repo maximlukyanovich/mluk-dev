@@ -84,7 +84,7 @@ describe("ProjectCard", () => {
   it("keeps the co-author and the buttons links of their own", () => {
     const project = testProject(1, "personal", "product", {
       links: { live: "https://example.com", code: "https://github.com/x/y" },
-      feat: { name: "Ann", href: "https://ann.example", avatar: null },
+      feat: { name: "Ann", href: "https://ann.example", image: null },
     });
     const html = render(project, "/en/projects/project-1", "row");
     const links = anchors(html);
@@ -96,4 +96,41 @@ describe("ProjectCard", () => {
       /class="mk-card-above"[^]*href="https:\/\/example\.com"[^]*href="https:\/\/github\.com\/x\/y"/,
     );
   });
+
+  const acme = { name: "Acme", href: "https://acme.example", image: null };
+  const ann = { name: "Ann", href: null, image: "/credits/ann.jpg" };
+  it.each(["grid", "row"] as const)(
+    "shows the company without a prefix, linked to its site (%s)",
+    (variant) => {
+      const html = render(
+        testProject(1, "commercial", "product", { company: acme }),
+        null,
+        variant,
+      );
+      expect(html).toContain(
+        '<span class="mk-feat"><a href="https://acme.example"',
+      );
+      expect(html).not.toContain(copy.feat);
+    },
+  );
+
+  it.each(["grid", "row"] as const)(
+    "shows both the company and the co-author, the company first (%s)",
+    (variant) => {
+      const html = render(
+        testProject(1, "commercial", "product", { company: acme, feat: ann }),
+        null,
+        variant,
+      );
+      const company = html.indexOf(
+        '<span class="mk-feat"><a href="https://acme.example"',
+      );
+      const coAuthor = html.indexOf(
+        `<span class="mk-feat">${copy.feat} <span class="mk-feat-name">`,
+      );
+      expect(company).toBeGreaterThan(-1);
+      expect(coAuthor).toBeGreaterThan(company);
+      expect(html).toContain('class="mk-avatar"');
+    },
+  );
 });

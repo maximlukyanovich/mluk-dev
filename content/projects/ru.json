@@ -18,7 +18,8 @@
         "code": null
       },
       "feat": null,
-      "company": null
+      "company": null,
+      "published": true
     },
     {
       "slug": "mluk-dev",
@@ -38,7 +39,8 @@
         "code": "https://github.com/maximlukyanovich/mluk-dev"
       },
       "feat": null,
-      "company": null
+      "company": null,
+      "published": true
     },
     {
       "slug": "project-03",
@@ -58,7 +60,8 @@
         "code": null
       },
       "feat": "artem-lukyanovich",
-      "company": "secl-group"
+      "company": "secl-group",
+      "published": true
     },
     {
       "slug": "project-04",
@@ -78,7 +81,8 @@
         "code": null
       },
       "feat": null,
-      "company": "secl-group"
+      "company": "secl-group",
+      "published": true
     },
     {
       "slug": "project-05",
@@ -98,7 +102,8 @@
         "code": null
       },
       "feat": null,
-      "company": null
+      "company": null,
+      "published": true
     },
     {
       "slug": "project-06",
@@ -118,7 +123,8 @@
         "code": null
       },
       "feat": "artem-lukyanovich",
-      "company": null
+      "company": null,
+      "published": true
     }
   ]
 }

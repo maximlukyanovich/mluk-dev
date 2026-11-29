@@ -5,15 +5,8 @@ import type { Dictionary } from "@/shared/i18n/dictionaries";
 import { localePath, type Locale } from "@/shared/i18n/locales";
 
 import { caseHref } from "../lib/case-path";
-import { getProject } from "../lib/content";
+import { mentionedProject } from "../lib/content";
 import type { Project } from "../lib/types";
-
-/** A project another page names; an unknown slug fails the build. */
-function mentioned(locale: Locale, slug: string): Project {
-  const project = getProject(locale, slug);
-  if (!project) throw new Error(`Unknown project "${slug}"`);
-  return project;
-}
 
 /** Its case page, or Projects for a project without one. */
 const mentionHref = (locale: Locale, project: Project): string =>
@@ -30,7 +23,8 @@ type ProjectRibbonProps = {
 /**
  * Projects in a row of the kit's Mini pills ("Done this way" on How-K2 and
  * M-How): the cover, the name, the type and the status. Wider than its
- * column, the kit's `.mk-ribbon` scrolls sideways inside itself.
+ * column, the kit's `.mk-ribbon` scrolls sideways inside itself. An
+ * unpublished project is left out, and with none left there is no ribbon.
  */
 export function ProjectRibbon({
   locale,
@@ -39,11 +33,14 @@ export function ProjectRibbon({
   dictionary,
 }: ProjectRibbonProps) {
   const copy = dictionary.projects;
+  const projects = slugs
+    .map((slug) => mentionedProject(locale, slug))
+    .filter((project) => project !== null);
+  if (!projects.length) return null;
 
   return (
     <ul className="mk-ribbon" aria-label={label}>
-      {slugs.map((slug) => {
-        const project = mentioned(locale, slug);
+      {projects.map((project) => {
         const meta = [
           copy.type[project.type],
           project.status && copy.status[project.status],
@@ -51,7 +48,7 @@ export function ProjectRibbon({
           .filter(Boolean)
           .join(" · ");
         return (
-          <li key={slug}>
+          <li key={project.slug}>
             <Link className="mk-mini" href={mentionHref(locale, project)}>
               <span className="mk-mini-media" aria-hidden="true">
                 {project.cover && (
@@ -72,7 +69,8 @@ export function ProjectRibbon({
 
 /**
  * A project named inside a sentence — the kit's Badge, with a round
- * thumbnail. It links inside the site, so it has no new-tab sign.
+ * thumbnail. It links inside the site, so it has no new-tab sign. An
+ * unpublished project shows none.
  */
 export function ProjectBadge({
   locale,
@@ -81,7 +79,8 @@ export function ProjectBadge({
   locale: Locale;
   slug: string;
 }) {
-  const project = mentioned(locale, slug);
+  const project = mentionedProject(locale, slug);
+  if (!project) return null;
 
   return (
     <Link className="mk-badge" href={mentionHref(locale, project)}>

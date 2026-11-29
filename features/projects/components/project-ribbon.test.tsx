@@ -18,9 +18,15 @@ const withoutCase = testProject(2, "personal", "product", {
   name: "Without case",
 });
 
+// What `findMentioned` gives (its own test in `content.test.ts`): a project,
+// null for an unpublished one, an error for a slug the content lacks.
 vi.mock("../lib/content", () => ({
-  getProject: (_locale: string, slug: string) =>
-    [withCase, withoutCase].find((project) => project.slug === slug),
+  mentionedProject: (_locale: string, slug: string) => {
+    if (slug === "hidden") return null;
+    const project = [withCase, withoutCase].find((item) => item.slug === slug);
+    if (!project) throw new Error(`Unknown project "${slug}"`);
+    return project;
+  },
 }));
 
 const ribbon = (slugs: string[]) =>
@@ -57,6 +63,14 @@ describe("ProjectRibbon", () => {
     expect(ribbon(["without-case"])).not.toContain("<img");
   });
 
+  it("leaves out an unpublished project", () => {
+    expect(hrefs(ribbon(["hidden", "without-case"]))).toEqual(["/en/projects"]);
+  });
+
+  it("is not drawn when every project is unpublished", () => {
+    expect(ribbon(["hidden"])).toBe("");
+  });
+
   it("refuses an unknown project", () => {
     expect(() => ribbon(["nope"])).toThrow('Unknown project "nope"');
   });
@@ -66,6 +80,10 @@ describe("ProjectBadge", () => {
   it("links like the ribbon", () => {
     expect(hrefs(badge("with-case"))).toEqual(["/en/projects/with-case"]);
     expect(hrefs(badge("without-case"))).toEqual(["/en/projects"]);
+  });
+
+  it("is not drawn for an unpublished project", () => {
+    expect(badge("hidden")).toBe("");
   });
 
   it("refuses an unknown project", () => {

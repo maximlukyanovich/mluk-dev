@@ -42,32 +42,42 @@ function oneOf<T extends string>(
 
 /**
  * Checks the closed sets of the content, finds the co-author and the company
- * in `content/credits.json` in `locale`, numbers the projects by their
- * position and asks `hasCase` whether each slug has a case in this locale.
- * An unknown value or id throws, so the build fails instead of showing an
- * empty label.
+ * in `content/credits.json` in `locale` and asks `hasCase` whether each slug
+ * has a case in this locale — an unknown value or id throws, so the build
+ * fails instead of showing an empty label, a hidden project's too. Then it
+ * drops the unpublished, puts the featured first (each group keeps the
+ * content's order, which is chronological) and numbers what is left: the
+ * numbers run without gaps, and an unstarred project returns to its place.
  */
 export function loadProjects(
   source: readonly ProjectSource[],
   locale: Locale,
   hasCase: (slug: string) => boolean,
 ): Project[] {
-  return source.map((project, index) => ({
-    ...project,
-    number: index + 1,
-    own: oneOf(owns, project.own, `own of ${project.slug}`),
-    type: oneOf(types, project.type, `type of ${project.slug}`),
-    status:
-      project.status === null
-        ? null
-        : oneOf(statuses, project.status, `status of ${project.slug}`),
-    feat: project.feat === null ? null : credit("people", project.feat, locale),
-    company:
-      project.company === null
-        ? null
-        : credit("companies", project.company, locale),
-    hasCase: hasCase(project.slug),
-  }));
+  return source
+    .map(({ published, ...project }) => ({
+      published,
+      project: {
+        ...project,
+        own: oneOf(owns, project.own, `own of ${project.slug}`),
+        type: oneOf(types, project.type, `type of ${project.slug}`),
+        status:
+          project.status === null
+            ? null
+            : oneOf(statuses, project.status, `status of ${project.slug}`),
+        feat:
+          project.feat === null ? null : credit("people", project.feat, locale),
+        company:
+          project.company === null
+            ? null
+            : credit("companies", project.company, locale),
+        hasCase: hasCase(project.slug),
+      },
+    }))
+    .filter(({ published }) => published)
+    .map(({ project }) => project)
+    .toSorted((a, b) => Number(b.featured) - Number(a.featured))
+    .map((project, index) => ({ ...project, number: index + 1 }));
 }
 
 /** Both locales' raw content, for the tests that read the real data. */
@@ -96,7 +106,7 @@ function allProjects(): Record<Locale, Project[]> {
   return cache;
 }
 
-/** The projects of `locale` in the content's order. */
+/** The published projects of `locale` in the page's order, numbered. */
 export function getProjects(locale: Locale): Project[] {
   return allProjects()[locale];
 }
@@ -104,3 +114,26 @@ export function getProjects(locale: Locale): Project[] {
 export function getProject(locale: Locale, slug: string): Project | undefined {
   return getProjects(locale).find((project) => project.slug === slug);
 }
+
+/**
+ * A project that `source` names and `projects` (the loaded ones) may have
+ * left out: null for an unpublished one, an error for a slug the content
+ * does not have.
+ */
+export function findMentioned(
+  projects: readonly Project[],
+  source: readonly ProjectSource[],
+  slug: string,
+): Project | null {
+  const project = projects.find((item) => item.slug === slug);
+  if (project) return project;
+  if (source.some((item) => item.slug === slug)) return null;
+  throw new Error(`Unknown project "${slug}"`);
+}
+
+/**
+ * A project another page names (How I work): null when it is unpublished,
+ * so the page skips it; an unknown slug fails the build.
+ */
+export const mentionedProject = (locale: Locale, slug: string) =>
+  findMentioned(getProjects(locale), projectsContent[locale].projects, slug);

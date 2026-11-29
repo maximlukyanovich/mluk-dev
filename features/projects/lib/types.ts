@@ -14,12 +14,15 @@ export type Status = (typeof statuses)[number];
 
 /** One project of `content/projects/<locale>.json`, after the loader. */
 export type Project = {
-  /** Its 1-based position in the content file — the card's "01". */
+  /**
+   * Its 1-based position on the projects page — the card's "01": the
+   * published projects, featured first, each group in the content's order.
+   */
   number: number;
   /** The case page's URL segment and folder; the same in every locale. */
   slug: string;
   name: string;
-  /** Starred and listed first, wherever the list is filtered. */
+  /** Starred and listed first, and numbered first, wherever it is shown. */
   featured: boolean;
   own: Own;
   type: ProjectType;
@@ -55,6 +58,8 @@ export type Project = {
  * A project as JSON gives it: the closed sets are plain strings until the
  * loader checks them, the co-author and the company are ids of
  * `content/credits.json`, and the number and the case are found, not fields.
+ * `published: false` hides it everywhere — list, case, sitemap, JSON-LD — in
+ * the build and in `next dev`; the same value in every locale.
  */
 export type ProjectSource = Omit<
   Project,
@@ -65,6 +70,7 @@ export type ProjectSource = Omit<
   status: string | null;
   feat: string | null;
   company: string | null;
+  published: boolean;
 };
 
 /** A filter's value: one of the set, or every project. */

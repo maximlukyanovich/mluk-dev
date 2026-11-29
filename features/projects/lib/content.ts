@@ -6,6 +6,7 @@ import ru from "@/content/projects/ru.json";
 import { locales, type Locale } from "@/shared/i18n/locales";
 import { credit } from "@/shared/lib/credits";
 
+import { featuredFirst } from "./filter";
 import {
   owns,
   statuses,
@@ -54,7 +55,7 @@ export function loadProjects(
   locale: Locale,
   hasCase: (slug: string) => boolean,
 ): Project[] {
-  return source
+  const shown = source
     .map(({ published, ...project }) => ({
       published,
       project: {
@@ -75,9 +76,11 @@ export function loadProjects(
       },
     }))
     .filter(({ published }) => published)
-    .map(({ project }) => project)
-    .toSorted((a, b) => Number(b.featured) - Number(a.featured))
-    .map((project, index) => ({ ...project, number: index + 1 }));
+    .map(({ project }) => project);
+  return featuredFirst(shown).map((project, index) => ({
+    ...project,
+    number: index + 1,
+  }));
 }
 
 /** Both locales' raw content, for the tests that read the real data. */

@@ -77,7 +77,7 @@ describe("projectsJsonLd", () => {
           feat: { name: "Ann", href: "https://ann.dev", image: null },
         }),
         testProject(2, "commercial", "site", {
-          feat: { name: "Bob", href: null, image: "/projects/people/b.jpg" },
+          feat: { name: "Bob", href: null, image: "/credits/b.jpg" },
         }),
       ],
       "en",

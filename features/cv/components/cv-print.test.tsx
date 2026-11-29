@@ -1,12 +1,13 @@
 import path from "node:path";
 
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { dataHash } from "@/scripts/lib/cv-pdf.mjs";
 import { dictionaryFor } from "@/shared/i18n/dictionaries";
 import { locales } from "@/shared/i18n/locales";
 import { credits } from "@/shared/lib/credits";
+import { channels } from "@/shared/lib/site";
 
 import { cvContent } from "../lib/content";
 import { cvCompanies, cvSource } from "../lib/source";
@@ -147,6 +148,50 @@ describe("CvPrint", () => {
     expect(html).toContain(
       `<a class="text-peri" href="https://mluk.dev/${locale}/projects">mluk.dev/${locale}/projects</a>`,
     );
+  });
+
+  describe("the profiles in the header", () => {
+    // `profiles` is read once, when the module loads: a mocked `channels`
+    // needs a fresh import of the sheet.
+    const header = async () => {
+      const { CvPrint: Sheet } = await import("./cv-print");
+      const html = renderToStaticMarkup(
+        <Sheet cv={cv} dictionary={ru} locale="ru" />,
+      );
+      return html.slice(html.indexOf("<header"), html.indexOf("</header>"));
+    };
+
+    afterEach(() => {
+      vi.doUnmock("@/shared/lib/site");
+      vi.resetModules();
+    });
+
+    it("links LinkedIn, then GitHub, after the projects page", async () => {
+      const html = await header();
+      const projects = html.indexOf("https://mluk.dev/ru/projects");
+      const linkedin = html.indexOf(`href="${channels.linkedin.href}"`);
+      const github = html.indexOf(`href="${channels.github.href}"`);
+      expect(projects).toBeGreaterThan(-1);
+      expect(linkedin).toBeGreaterThan(projects);
+      expect(github).toBeGreaterThan(linkedin);
+    });
+
+    it("leaves out a profile without an address", async () => {
+      vi.doMock("@/shared/lib/site", async (original) => {
+        const site = await original<typeof import("@/shared/lib/site")>();
+        return {
+          ...site,
+          channels: {
+            ...site.channels,
+            github: { ...site.channels.github, href: null },
+          },
+        };
+      });
+      const html = await header();
+      expect(html).toContain(`href="${channels.linkedin.href}"`);
+      expect(html).not.toContain("github.com");
+      expect(html.match(/<a /g)).toHaveLength(2);
+    });
   });
 
   it("labels the current job and dates the sheet", () => {

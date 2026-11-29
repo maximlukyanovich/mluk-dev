@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { Channel, ChannelId } from "@/shared/lib/site";
+import { channelOrder, type Channel, type ChannelId } from "@/shared/lib/site";
 import { jsonShape } from "@/shared/lib/json-shape";
 
 import { joinChannels, pickChannels, visibleChannels } from "./channels";
@@ -119,6 +119,15 @@ describe("the content", () => {
       ids: Object.keys(contactContent[locale].channels).sort(),
     });
     expect(fixed("ru")).toEqual(fixed("en"));
+  });
+
+  // `joinChannels` skips a channel the file has no labels for, so one that
+  // gains an address would stay hidden on the contact page, the home page's
+  // strip and How I work.
+  it.each(["en", "ru"] as const)("labels every channel (%s)", (locale) => {
+    expect(Object.keys(contactContent[locale].channels).sort()).toEqual(
+      [...channelOrder].sort(),
+    );
   });
 
   it("shows Telegram, LinkedIn and GitHub while the rest have no address", () => {

@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 
 import { mdxOptions } from "./features/blog/mdx/options.mjs";
 import { defaultLocale, locales } from "./shared/i18n/locales";
+import { indexingAllowed, robotsHeaders } from "./shared/lib/indexing";
 import { securityHeaders } from "./shared/lib/security-headers";
 
 // A path whose last segment has a dot and whose first segment is neither a
@@ -37,7 +38,10 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/:path*",
-        headers: securityHeaders(process.env.NODE_ENV === "development"),
+        headers: [
+          ...securityHeaders(process.env.NODE_ENV === "development"),
+          ...robotsHeaders(indexingAllowed()),
+        ],
       },
     ];
   },

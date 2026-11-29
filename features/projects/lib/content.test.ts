@@ -135,6 +135,11 @@ describe("loadProjects", () => {
     expect(projects[1].status).toBe("live");
   });
 
+  it("accepts a closed project", () => {
+    const [project] = loadProjects([{ ...source, status: "closed" }], noCase);
+    expect(project.status).toBe("closed");
+  });
+
   it.each([
     [{ own: "freelance" }, /own of a "freelance"/],
     [{ type: "app" }, /type of a "app"/],

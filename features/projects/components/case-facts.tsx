@@ -3,7 +3,7 @@ import { cn } from "@/shared/lib/cn";
 import { buttonVariants } from "@/shared/ui/button";
 import { ExternalLink } from "@/shared/ui/external-link";
 
-import type { Project } from "../lib/types";
+import type { Project, Status } from "../lib/types";
 
 export type CaseFactsCopy = Pick<
   Dictionary["projects"],
@@ -54,6 +54,16 @@ function CaseLinks({
 
 const stackLine = (project: Project) => project.stack.join(" · ");
 
+/** The status dot: lime, grey for a closed project (the kit's `.is-closed`). */
+function StatusDot({ status }: { status: Status }) {
+  return (
+    <span
+      className={cn("mk-dot", status === "closed" && "is-closed")}
+      aria-hidden="true"
+    />
+  );
+}
+
 /**
  * Case-A and M-Case, below 1280px: the facts as the kit's meta pills under
  * the lead — the status with its dot, then When, Role and Team — the stack
@@ -73,7 +83,7 @@ export function CasePills({ project, copy }: CaseFactsProps) {
         <div className="mk-meta mt-2 wide:hidden">
           {project.status && (
             <span className="mk-pill">
-              <span className="mk-dot" aria-hidden="true" />
+              <StatusDot status={project.status} />
               {copy.status[project.status]}
             </span>
           )}
@@ -108,7 +118,7 @@ export function CasePanel({ project, copy }: CaseFactsProps) {
           <>
             <dt>{copy.case.status}</dt>
             <dd className="inline-flex items-center gap-2">
-              <span className="mk-dot" aria-hidden="true" />
+              <StatusDot status={project.status} />
               {copy.status[project.status]}
             </dd>
           </>

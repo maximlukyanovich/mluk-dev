@@ -7,7 +7,7 @@ export const types = ["product", "site", "oss"] as const;
 export type ProjectType = (typeof types)[number];
 
 /** Where the work stands — labelled from `projects.status.*`. */
-export const statuses = ["live", "building"] as const;
+export const statuses = ["live", "building", "closed"] as const;
 export type Status = (typeof statuses)[number];
 
 /** A person the work was done with, shown as "feat." on the card. */

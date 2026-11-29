@@ -77,7 +77,7 @@
         "Content — texts and photos (you)",
         "Technical plan — stack, hosting, integrations (me)"
       ],
-      "examples": ["my-tale", "mluk-dev", "project-03"],
+      "examples": ["my-tale", "mluk-dev", "ai-shopping-assistant"],
       "post": {
         "slug": "how-this-site-was-designed",
         "text": "The whole path of this site's design is in {post}."
@@ -112,7 +112,7 @@
         }
       ],
       "lanes": ["Content filling", "Integrations — forms, analytics, payments"],
-      "examples": ["my-tale", "mluk-dev", "project-03"]
+      "examples": ["my-tale", "mluk-dev", "ai-shopping-assistant"]
     },
     {
       "id": "launch",

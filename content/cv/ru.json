@@ -8,7 +8,7 @@
     "city": "Батуми, Грузия",
     "lead": "Довожу веб-продукты от требований до релиза: фронтенд, бэкенд и ИИ-агенты, с которыми я их делаю.",
     "showStatus": true,
-    "photo": null,
+    "photo": { "src": "/cv/photo.jpg", "alt": "" },
     "languages": "EN · RU",
     "facts": [
       {

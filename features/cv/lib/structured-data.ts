@@ -14,6 +14,7 @@ function person(profile: Profile, locale: Locale) {
     name: `${profile.name.first} ${profile.name.last}`,
     jobTitle: profile.role,
     url: siteUrl + localePath(locale, "/"),
+    ...(profile.photo && { image: siteUrl + profile.photo.src }),
     sameAs: profileLinks,
   };
 }

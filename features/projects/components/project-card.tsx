@@ -141,7 +141,11 @@ export function ProjectCard({
       )}
     </Heading>
   );
-  const text = <p className="mk-card-text">{project.description}</p>;
+  // Three lines and an ellipsis (owner, 2026-11-29); a screen reader still
+  // reads the whole text, and a case page shows it whole.
+  const text = (
+    <p className="mk-card-text line-clamp-3">{project.description}</p>
+  );
   // The stagger index is per card: no utility can carry it.
   const style = { "--i": index } as CSSProperties;
 

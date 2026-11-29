@@ -96,7 +96,10 @@ export type HowIWorkContent = {
     text: string;
     /** The kinds of site; `meta` is the card's time ("[a few days]"). */
     kinds: { meta: string; title: string; text: string }[];
-    /** The channel tiles, in this order; those without an address are hidden. */
+    /**
+     * The channel tiles to show — a set: they come in `channelOrder`
+     * (`shared/lib/site.ts`), and those without an address are hidden.
+     */
     channels: ChannelId[];
     /**
      * The line under the tiles, with `{replies}` — the contact page's value.

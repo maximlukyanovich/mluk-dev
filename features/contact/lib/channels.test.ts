@@ -14,12 +14,15 @@ const known: Record<ChannelId, Channel> = {
   github: { name: "GitHub", handle: "@g", href: "https://g.example" },
   instagram: { name: "Instagram", handle: "[@i]", href: null },
 };
-const tile = (id: string) => ({ id, purpose: `For ${id}`, action: "Open" });
+const tiles = (ids: string[]) =>
+  Object.fromEntries(
+    ids.map((id) => [id, { purpose: `For ${id}`, action: "Open" }]),
+  );
 
 describe("joinChannels", () => {
   it("leaves out a channel without an address and numbers those shown", () => {
     const shown = joinChannels(
-      ["email", "telegram", "whatsapp", "linkedin", "github"].map(tile),
+      tiles(["email", "telegram", "whatsapp", "linkedin", "github"]),
       known,
     );
     expect(shown.map(({ id, number }) => [id, number])).toEqual([
@@ -38,13 +41,20 @@ describe("joinChannels", () => {
     });
   });
 
-  it("keeps the content's order", () => {
-    const shown = joinChannels(["github", "telegram"].map(tile), known);
-    expect(shown.map(({ id }) => id)).toEqual(["github", "telegram"]);
+  it("follows the channels' order, not the content's", () => {
+    const shown = joinChannels(
+      tiles(["github", "linkedin", "telegram"]),
+      known,
+    );
+    expect(shown.map(({ id }) => id)).toEqual([
+      "telegram",
+      "linkedin",
+      "github",
+    ]);
   });
 
   it("shows the email once it has an address", () => {
-    const shown = joinChannels([tile("email")], {
+    const shown = joinChannels(tiles(["email"]), {
       ...known,
       email: { name: "Email", handle: "a@b.dev", href: "mailto:a@b.dev" },
     });
@@ -52,7 +62,7 @@ describe("joinChannels", () => {
   });
 
   it.each(["fax", "toString"])("refuses an unknown channel: %s", (id) => {
-    expect(() => joinChannels([tile(id)], known)).toThrow(
+    expect(() => joinChannels(tiles([id]), known)).toThrow(
       `Unknown contact channel "${id}"`,
     );
   });
@@ -60,19 +70,19 @@ describe("joinChannels", () => {
 
 describe("pickChannels", () => {
   const visible = joinChannels(
-    ["telegram", "linkedin", "github"].map(tile),
+    tiles(["telegram", "linkedin", "github"]),
     known,
   );
 
-  it("keeps the order of the ids and numbers the tiles again", () => {
+  it("follows the channels' order, not the ids', and numbers the tiles again", () => {
     expect(
       pickChannels(visible, ["github", "telegram"]).map(({ id, number }) => [
         id,
         number,
       ]),
     ).toEqual([
-      ["github", 1],
-      ["telegram", 2],
+      ["telegram", 1],
+      ["github", 2],
     ]);
   });
 
@@ -106,7 +116,7 @@ describe("the content", () => {
   it("agrees between en and ru on the time zone and the channels", () => {
     const fixed = (locale: "en" | "ru") => ({
       timeZone: contactContent[locale].timeZone,
-      ids: contactContent[locale].channels.map(({ id }) => id),
+      ids: Object.keys(contactContent[locale].channels).sort(),
     });
     expect(fixed("ru")).toEqual(fixed("en"));
   });

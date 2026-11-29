@@ -3,7 +3,12 @@ import { Fragment, type ReactNode } from "react";
 import type { Dictionary } from "@/shared/i18n/dictionaries";
 import type { Locale } from "@/shared/i18n/locales";
 import { cn } from "@/shared/lib/cn";
-import { channels, ownerEmail, siteUrl } from "@/shared/lib/site";
+import {
+  channels,
+  inChannelOrder,
+  ownerEmail,
+  siteUrl,
+} from "@/shared/lib/site";
 
 import { cvSource } from "../lib/source";
 import type { CvContent } from "../lib/types";
@@ -15,7 +20,10 @@ type CvPrintProps = {
   locale: Locale;
 };
 
-const profiles = [channels.linkedin.href, channels.github.href];
+/** The profiles in the header, in `channelOrder`; one without an address is left out. */
+const profiles = inChannelOrder(["linkedin", "github"])
+  .map((id) => channels[id].href)
+  .filter((href) => href !== null);
 const bare = (url: string) => url.replace(/^https:\/\/(www\.)?/, "");
 /**
  * The work behind the CV, under the site in the header (kit, Experience), in

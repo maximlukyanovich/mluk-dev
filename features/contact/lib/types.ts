@@ -2,7 +2,6 @@ import type { ChannelId } from "@/shared/lib/site";
 
 /** One tile of `content/contact/<locale>.json`: what a channel is for. */
 export type ChannelSource = {
-  id: string;
   /** The tile's meta line: "Quick questions". */
   purpose: string;
   /** The tile's last line: "Open", "Write". */
@@ -15,8 +14,11 @@ export type ContactContent = {
   timeZone: string;
   /** How soon a reply comes: "within {replies}". */
   replies: string;
-  /** The tiles in the page's order. */
-  channels: ChannelSource[];
+  /**
+   * The tiles by channel id. Their order is `channelOrder`
+   * (`shared/lib/site.ts`), not the file's.
+   */
+  channels: Record<string, ChannelSource>;
 };
 
 /** A channel tile ready to render: the content joined with its address. */

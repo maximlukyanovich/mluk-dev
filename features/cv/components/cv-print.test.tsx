@@ -152,8 +152,9 @@ describe("CvPrint", () => {
 
   describe("the profiles in the header", () => {
     // `profiles` is read once, when the module loads: a mocked `channels`
-    // needs a fresh import of the sheet.
+    // needs a fresh import of the sheet, whichever test runs first.
     const header = async () => {
+      vi.resetModules();
       const { CvPrint: Sheet } = await import("./cv-print");
       const html = renderToStaticMarkup(
         <Sheet cv={cv} dictionary={ru} locale="ru" />,

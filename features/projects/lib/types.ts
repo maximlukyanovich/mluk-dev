@@ -29,7 +29,13 @@ export type Project = {
   /** null shows no status (the home page's card meta stays empty). */
   status: Status | null;
   stack: string[];
+  /** The full text: the case page, its metadata and JSON-LD. */
   description: string;
+  /**
+   * A shorter text for the card; absent, the card shows `description`
+   * (owner, 2026-11-29).
+   */
+  summary?: string;
   /** As written: a year or a span ("2024 — 2025"). */
   year: string;
   role: string;

@@ -141,10 +141,10 @@ export function ProjectCard({
       )}
     </Heading>
   );
-  // Three lines and an ellipsis (owner, 2026-11-29); a screen reader still
-  // reads the whole text, and a case page shows it whole.
+  // The card's short text when the project has one; the case page and
+  // JSON-LD keep the full description.
   const text = (
-    <p className="mk-card-text line-clamp-3">{project.description}</p>
+    <p className="mk-card-text">{project.summary ?? project.description}</p>
   );
   // The stagger index is per card: no utility can carry it.
   const style = { "--i": index } as CSSProperties;
@@ -156,7 +156,9 @@ export function ProjectCard({
         {media}
         {title}
         {text}
-        <span className="mk-card-stack">{stack}</span>
+        {/* The stack and the credits at the card's foot, so a row of cards
+            lines them up whatever the text's length (owner, 2026-11-29). */}
+        <span className="mk-card-stack mt-auto">{stack}</span>
         <Credits project={project} copy={copy} />
       </article>
     );

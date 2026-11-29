@@ -43,6 +43,20 @@ describe("ProjectCard", () => {
     expect(plain).not.toContain("mk-stretch");
   });
 
+  it.each(["grid", "row"] as const)(
+    "shows the summary when there is one, the description otherwise (%s)",
+    (variant) => {
+      const project = testProject(1, "personal", "product");
+      expect(render(project, null, variant)).toContain(
+        '<p class="mk-card-text">About project 1.</p>',
+      );
+
+      const html = render({ ...project, summary: "In short." }, null, variant);
+      expect(html).toContain('<p class="mk-card-text">In short.</p>');
+      expect(html).not.toContain("About project 1.");
+    },
+  );
+
   it("shows the cover in place of the placeholder", () => {
     const placeholder = render(testProject(1, "personal", "product"), null);
     expect(placeholder).not.toContain("<img");

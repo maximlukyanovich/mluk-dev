@@ -403,7 +403,8 @@ html:has(dialog.mk-lightbox[open]) { overflow: hidden; scrollbar-gutter: stable;
 .mk-feat { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; padding: 0 4px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
 .mk-feat a { display: inline-flex; align-items: center; gap: 6px; color: var(--peri); text-decoration: none; transition: color var(--duration-fast, 150ms) ease; }
 .mk-feat a:hover { color: var(--fg); }
-.mk-feat .mk-avatar { width: 20px; height: 20px; }
+/* A 1px ring in `line-field`: a white logo on a light ground keeps its circle (owner, 2026-11-29). */
+.mk-feat .mk-avatar { width: 20px; height: 20px; box-shadow: 0 0 0 1px var(--line-field); }
 /* Feat without a page: the picture and the name as one unit, spaced as in the link (owner, 2026-11-28). */
 .mk-feat-name { display: inline-flex; align-items: center; gap: 6px; }
 /* Feat outside a card — a company under a role in the CV: flush with the text above (owner, 2026-11-28). */

@@ -160,7 +160,7 @@
       "published": true
     },
     {
-      "slug": "construction-platform",
+      "slug": "home-services-platform",
       "name": "Home services platform",
       "featured": false,
       "own": "commercial",
@@ -216,7 +216,7 @@
       "status": null,
       "stack": ["Vue 3", "Vuex", "GraphQL", "Firebase", "Mixpanel"],
       "description": "Medical guideline search with a GPT model under the hood: filters, search modes by subscription plan and product analytics. The frontend moved from Vue 2 to Vue 3 with a redesign.",
-      "year": "2024",
+      "year": "2023 — 2024",
       "role": "Frontend Developer",
       "team": "4 people",
       "cover": null,

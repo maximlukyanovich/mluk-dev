@@ -3,6 +3,7 @@ import type { ComponentProps } from "react";
 
 import type { Dictionary } from "@/shared/i18n/dictionaries";
 import type { Locale } from "@/shared/i18n/locales";
+import { ExternalLink } from "@/shared/ui/external-link";
 
 import { codeFigure } from "./code-block";
 import { mediaComponents } from "./post-media";
@@ -21,6 +22,14 @@ export function mdxComponents(
     figure: codeFigure(locale, dictionary.code),
     // A table of contents moves focus to the section it jumps to.
     h2: (props: ComponentProps<"h2">) => <h2 {...props} tabIndex={-1} />,
+    // A link to another site opens a new tab and says so; a path on this
+    // site, an anchor and `mailto:` stay plain.
+    a: ({ href, ...props }: ComponentProps<"a">) =>
+      href && /^https?:\/\//.test(href) ? (
+        <ExternalLink {...props} href={href} newTab={dictionary.site.newTab} />
+      ) : (
+        <a {...props} href={href} />
+      ),
   };
 }
 

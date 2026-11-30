@@ -11,6 +11,7 @@ import { FilterMenu } from "@/shared/ui/filter-menu";
 
 import { caseHref } from "../lib/case-path";
 import { featuredFirst, filterProjects } from "../lib/filter";
+import { projectKind } from "../lib/kind";
 import {
   owns,
   types,
@@ -227,7 +228,7 @@ export function ProjectsView({
               key={project.slug}
               project={project}
               variant={view === "grid" ? "grid" : "row"}
-              meta={`${copy.own[project.own]} · ${copy.type[project.type]}`}
+              meta={projectKind(project, copy)}
               heading="h2"
               index={index}
               href={caseHref(locale, project)}

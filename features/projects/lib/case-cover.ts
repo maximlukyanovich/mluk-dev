@@ -2,6 +2,7 @@ import { dictionaryFor } from "@/shared/i18n/dictionaries";
 import { localePath, type Locale } from "@/shared/i18n/locales";
 import { ogSize } from "@/shared/ui/og-cover";
 
+import { projectKind } from "./kind";
 import type { Project } from "./types";
 
 /**
@@ -30,12 +31,7 @@ export function caseImage(
       };
 }
 
-/** The picture's meta line, as the case page's: `Personal · Product · 2026`. */
+/** The picture's meta line, the project's kind and its year: `Personal · Product · 2026`. */
 export function caseCoverMeta(project: Project, locale: Locale): string {
-  const { projects } = dictionaryFor(locale);
-  return [
-    projects.own[project.own],
-    projects.type[project.type],
-    project.year,
-  ].join(" · ");
+  return `${projectKind(project, dictionaryFor(locale).projects)} · ${project.year}`;
 }

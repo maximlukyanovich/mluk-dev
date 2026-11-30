@@ -160,7 +160,7 @@
       "published": true
     },
     {
-      "slug": "construction-platform",
+      "slug": "home-services-platform",
       "name": "Платформа услуг для дома",
       "featured": false,
       "own": "commercial",
@@ -216,7 +216,7 @@
       "status": null,
       "stack": ["Vue 3", "Vuex", "GraphQL", "Firebase", "Mixpanel"],
       "description": "Поиск медицинских рекомендаций с моделью GPT внутри: фильтры, режимы поиска по тарифу и продуктовая аналитика. Фронтенд переведён с Vue 2 на Vue 3 вместе с редизайном.",
-      "year": "2024",
+      "year": "2023 — 2024",
       "role": "Frontend Developer",
       "team": "4 человека",
       "cover": null,

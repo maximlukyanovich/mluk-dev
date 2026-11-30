@@ -1,3 +1,6 @@
+import nextPrompt from "./next-prompt.en.webp";
+import freshSession from "./fresh-session.en.webp";
+
 ## Task
 
 A developer alone on a project, working with an AI agent, spends the day choosing and approving the next prompt. Each repository grew its own instructions for the agent, and five projects meant five copies of the same skill: a fix had to be made five times, and the copies drifted apart.
@@ -22,6 +25,12 @@ An instruction can live in a deterministic check, an agent hook, a document, a s
 
 `task` → `commit` → `review` → `fix` → `promote`, each phase in a fresh session when the last one has grown expensive. Every command ends with the prompt for the next one, so the developer chooses and approves rather than writes.
 
+<Figure
+  src={nextPrompt}
+  alt="Claude Code after a plan is approved: a one-line summary and the prompt that runs the first slice in a fresh session"
+  caption="After the plan is approved, the task command prints the prompt for its first slice, to paste into a fresh session."
+/>
+
 ### A review that has to prove itself
 
 A blocker or a major names the file, the line and a scenario, and the reviewer tries to refute it before reporting. A finding keeps its id across passes, the review has a stop rule, and zero findings is a valid result.
@@ -38,7 +47,7 @@ On one task six review passes produced 149 findings, and fixing the agent's own 
 
 ### Measured against the built-in review
 
-On the same branches the library's review found majors the built-in `/code-review` missed — and the built-in found issues ours missed in fix rounds. The rubric was rewritten to read every diff from three angles. The comparison and its method are public in `docs/measured.md`.
+On the same branches the library's review found majors the built-in `/code-review` missed — and the built-in found issues the library's review missed in fix rounds. The rubric was rewritten to read every diff from three angles. The comparison and its method are public in the library's repository, [docs/measured.md](https://github.com/maximlukyanovich/agent-tools/blob/main/docs/measured.md).
 
 ### Design and tokens
 
@@ -46,6 +55,10 @@ The agent drifted from the design when it worked from memory instead of the sour
 
 ## Result
 
-Seven plugins — repository flow, bootstrap, frontend, design, deployment, operations and Russian copy — with 16 skills and 22 commands. Since September 2026: 180 commits, 50 merged pull requests, 13 dated releases. In November 2026, 92 % of 299 sessions over 56 tasks started from a prompt the previous step had printed.
+Seven plugins — repository flow, bootstrap, frontend, design, deployment, operations and Russian copy — with 16 skills and 22 commands. From September to the end of November 2026: 231 commits, 50 merged pull requests, 13 dated releases. In November 2026, 92 % of 299 sessions over 56 tasks started from a prompt the previous step had printed.
 
-{/* media: a screenshot of a command ending with the next prompt */}
+<Figure
+  src={freshSession}
+  alt="Claude Code after a slice: the checks that passed and the prompt for the next slice in a fresh session"
+  caption="After a slice: which checks passed, and the prompt for the next slice in a fresh session."
+/>

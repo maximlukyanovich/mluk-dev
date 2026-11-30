@@ -113,6 +113,8 @@ The sections, in this order (ru in brackets):
   post's do.
 - A case has no table of contents: the facts panel takes the place beside the
   text.
+- A case is written in the first person singular; "we" only where a team
+  really took part.
 - A commercial project is under NDA: no client's or product's name, domain or
   person, and no detail that identifies the product — the same rule as its
   card.

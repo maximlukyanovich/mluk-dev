@@ -161,7 +161,7 @@
     },
     {
       "slug": "construction-platform",
-      "name": "Construction platform",
+      "name": "Home services platform",
       "featured": false,
       "own": "commercial",
       "type": "product",
@@ -173,7 +173,7 @@
         "CometChat",
         "Storybook"
       ],
-      "description": "A platform for construction professionals in Western Europe: a marketplace where AI matches homeowners with vetted pros, and a worksite app with planning, invoicing and chat. Built in an AI-native process.",
+      "description": "A platform for home renovation and related trades in Western Europe: a marketplace where AI matches homeowners with vetted pros, from plumbers and roofers to gardeners, and an app for the pros with worksites, planning, invoicing and chat. Built in an AI-native process.",
       "year": "2026",
       "role": "Senior Frontend Developer",
       "team": "9 people",

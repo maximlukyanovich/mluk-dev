@@ -1,0 +1,51 @@
+## Task
+
+A developer alone on a project, working with an AI agent, spends the day choosing and approving the next prompt. Each repository grew its own instructions for the agent, and five projects meant five copies of the same skill: a fix had to be made five times, and the copies drifted apart.
+
+agent-tools is a library of Claude Code plugins for such projects — GitHub, no issue tracker. It keeps the agent on the project's sources and a fixed procedure, and ends every step with the next one, ready to paste. Its counterpart for team projects with a tracker is [work-agent-tools](/en/projects/work-agent-tools).
+
+## My part
+
+I designed and maintain the library alone and am its main user: this site and my other personal projects run on it. Much of it was honed on [Expera](/en/projects/expera), and it was nearly finalised on the next project. The plugins are written together with Claude Code, by the same procedure they describe.
+
+## Solution
+
+### A generator and libraries
+
+One plugin, `mluk-bootstrap`, writes a project its own harness: `AGENTS.md`, a project profile, settings, hooks. The others are libraries that read that profile and never dictate a branch name or a commit format: the session's words come first, then the local profile, the profile, the project's rules and only then the library's defaults.
+
+### A rule on the cheapest layer that holds it
+
+An instruction can live in a deterministic check, an agent hook, a document, a skill or a command. A rule the agent must remember is weaker than a check that fails, so a rule moves to a check as soon as one can catch it.
+
+### A task as a chain of commands
+
+`task` → `commit` → `review` → `fix` → `promote`, each phase in a fresh session when the last one has grown expensive. Every command ends with the prompt for the next one, so the developer chooses and approves rather than writes.
+
+### A review that has to prove itself
+
+A blocker or a major names the file, the line and a scenario, and the reviewer tries to refute it before reporting. A finding keeps its id across passes, the review has a stop rule, and zero findings is a valid result.
+
+### Shipping
+
+Every change raises the plugin's version; a change without it reaches nobody. Projects follow `main` with auto-update and get a change within about ten minutes.
+
+## Challenges
+
+### A review that would not stop
+
+On one task six review passes produced 149 findings, and fixing the agent's own findings took several times longer than the task itself. The answer was delta passes over what changed, a decision instead of another pass for minor findings, and a stop rule.
+
+### Measured against the built-in review
+
+On the same branches the library's review found majors the built-in `/code-review` missed — and the built-in found issues ours missed in fix rounds. The rubric was rewritten to read every diff from three angles. The comparison and its method are public in `docs/measured.md`.
+
+### Design and tokens
+
+The agent drifted from the design when it worked from memory instead of the sources, and long sessions spent most of their price re-reading the context. Both are answered by the procedure: back to the sources at every step, and a fresh session when the context grows.
+
+## Result
+
+Seven plugins — repository flow, bootstrap, frontend, design, deployment, operations and Russian copy — with 16 skills and 22 commands. Since September 2026: 180 commits, 50 merged pull requests, 13 dated releases. In November 2026, 92 % of 299 sessions over 56 tasks started from a prompt the previous step had printed.
+
+{/* media: a screenshot of a command ending with the next prompt */}

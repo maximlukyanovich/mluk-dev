@@ -1,0 +1,35 @@
+## Task
+
+A travel guide and trip planner by interest, and a product of the company I work at: the best regions and cities of each country, a budget calculator with real prices for stays, food and sights, transport and healthcare information for each country, a map and subscriptions.
+
+## My part
+
+My career started on this product, and I came back to it in periods between commercial outsourcing projects: sections of the site, new features and fixes, in a team of seven. The most active period, mid-2023 to spring 2024, went mostly into the map and the budget calculator.
+
+- **The map.** Markers clustered for places and events, info windows with popularity, temperature and a comparison of cities, a side panel that opens from a marker, category and advanced filters, and faster redrawing of markers and polygons as the map moves and zooms.
+- **The budget calculator.** The expenses with a budget of the traveller's own or an automatic one, and the search of cities by climate.
+- **Pages.** The pages of places of every type and of locations, the blog and its articles.
+
+## Solution
+
+### Nuxt 2 with a bridge to Nuxt 3
+
+Server-side rendering on Nuxt 2 with a render cache, through Nuxt Bridge, which brought in Nuxt 3 and Vue 3 features such as composables; Vuex for state, Stripe for subscriptions, Sentry for errors and a service worker.
+
+### Maps
+
+The Google Maps loader with marker clustering, and Turf for geometry.
+
+## Challenges
+
+### A map that keeps up
+
+Redrawing the markers and polygons on every move and zoom, the content shifting as the map loaded, and Safari's own behaviour each needed fixes of their own.
+
+### An old Vue
+
+Vue 2 limited what the code could use; the bridge to Nuxt 3 let new code be written the new way while the product stayed on the old version.
+
+## Result
+
+Years on the product, over 500 of my commits in the period the repository's history covers, and the map, the budget calculator and the pages of places and locations.

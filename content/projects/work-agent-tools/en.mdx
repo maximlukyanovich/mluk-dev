@@ -1,0 +1,41 @@
+## Task
+
+A team's task has more stops than a solo one: a ticket on the board, questions to the analyst, an estimate, time tracking, a merge request on GitHub or a self-hosted GitLab, a promotion through staging. An agent that knows only the code drops half of them, and each project kept its own copies of the instructions that should have kept it on track.
+
+work-agent-tools is a library of Claude Code plugins that takes a team's task from the board to the merge as a chain of commands written for the project. It carries the same method as [agent-tools](/en/projects/agent-tools), with a tracker and time tracking added.
+
+## My part
+
+I designed and maintain the library alone. At SECL Group it runs the team projects I work on, reporting included. It came first: agent-tools followed four days later, as the same method without a tracker.
+
+## Solution
+
+### Commands written into the project
+
+The bootstrap plugin generates the project's own workflow commands — `/my-task`, `/my-review`, `/my-promote` — so none shadows a built-in and each knows the project's branches, gate and tracker. The plugins supply the shared half.
+
+### Method changes that reach generated projects
+
+A change a generated project must carry over is an entry in a changelog of the method. The project records the last entry it applied; a hook at the start of a session says when the project is behind, and the audit checks only the newer entries.
+
+### The tracker inside the chain
+
+The tracker plugin plans a task, creates issues, drafts questions, moves statuses, comments and checks the time spent. Acceptance criteria are checked against the code, not the status field. Jira is an adapter; another tracker gets one by the plugin's contract.
+
+### Estimates with provenance
+
+The estimation plugin traces every figure to its source and outputs a report and the estimate workbook.
+
+## Challenges
+
+### An agent that works from memory
+
+At first the agent did not follow the specifications exactly, the design above all: after a while it went on from its own memory of them rather than from the sources. The commands now send it back to the sources at each step — the task, the design, the code — and the same answer went into [agent-tools](/en/projects/agent-tools).
+
+### Tokens and long sessions
+
+Every step re-reads the whole context, so a long session grows expensive. Each command ends with the prompt for the next step, offered for the current session or a fresh one, and the agent says when the context has grown too large to go on in it.
+
+## Result
+
+Three plugins — bootstrap, tracker and estimation — with 5 skills and 17 commands. Since September 2026: 212 commits, 36 merged pull requests, 20 dated releases. On a team project 86 % of 470 sessions started from a prompt the previous step had printed.

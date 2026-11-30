@@ -1,0 +1,49 @@
+## Task
+
+My Tale is interactive branching text quests on the web. A player reads a scene and picks an action; a story is a graph of scenes with conditions on the transitions and running parameters such as reputation and flags.
+
+The author does not have to write every scene in full. They write a skeleton — a short thesis for each scene and the graph of transitions — and a language model expands the theses into the scene texts, with a memory of the plot so that the scenes hang together. A story can be replayed with new texts.
+
+## My part
+
+The product, the web client and, since 2026, the backend too. My co-author [Artem Lukyanovich](https://www.linkedin.com/in/artem-lukyanovich-242a5b227/) wrote the first backend in 2024–2025, with the scene graph, conditions, effects and generation. Before the web client there was a Telegram bot, which I wrote by hand in 2025.
+
+From June 2026 I run the whole monorepo with Claude Code on my plugin library [agent-tools](/en/projects/agent-tools): the agent writes code, tests, documentation and design variants; I decide the scope, the product logic, the generation rules and the design, and approve every merge and every action on the server. Four of the library's seven plugins were born on this project.
+
+## Solution
+
+### A quest studio with a playable check
+
+The author builds the skeleton in a three-column studio with a graph validator, and a story can be published only when it is playable. Generated texts land in the scenes' drafts, and the author moves them to the published text by hand.
+
+### Generation scene by scene
+
+Texts are generated as background Celery jobs — automatically, scene by scene or in a batch. The author picks the model for each story: Alice AI, YandexGPT, GPT-4o, DeepSeek, Qwen and others. The default, Alice AI with per-scene generation, was chosen by measurement: native Russian and no refusals from the content filter.
+
+### Scenes that remember the plot
+
+Each scene returns a short summary in two parts — the world, when and where; the facts, who and what — and the facts go only to the scene's direct descendants in the graph. The context stays at about 450 input tokens however long the story is. The design was chosen by a panel of agents: five designers, three judges and three sceptics.
+
+### The web client
+
+Next.js 16 with server components and a server proxy, so the browser never calls the API directly; TanStack Query, zod schemas on every API response, twelve modules with boundaries a lint rule enforces. The backend runs on a VPS in Docker Compose, the site on Vercel.
+
+{/* media: the player — a scene with its choices */}
+
+## Challenges
+
+### The content filter
+
+The model provider's filter is cumulative: a whole hard story is blocked, while single scenes pass. Generation scene by scene answers both the filter and the scale, and a soft refusal written in prose is detected and retried by a ladder of steps.
+
+### Repetition
+
+By the tenth scene the world summary froze, and a third of the drafts opened with the same phrase. After the prompt was rewritten, the deviation from the word limit fell from about a third to under a tenth, and phrases shared by several scenes from 44 to 5.
+
+### A test audit that found bugs
+
+An audit of the tests found product bugs, not just gaps: paid generation ran on a page view, an import could delete every player's saves, and a background job could start before its transaction committed. All three were fixed with tests.
+
+## Result
+
+The catalogue, the story page with saves and ratings, the player and the journal run on staging behind a password; 1,027 backend tests and 106 test files on the web. The product has not launched: the author's cabinet on the site, the plot flowchart and the player's own actions are next.

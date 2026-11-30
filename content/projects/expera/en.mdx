@@ -1,0 +1,65 @@
+## Task
+
+Expera is a marketplace of experience gift certificates in Georgia: a photo shoot, a master class, a tour from a local partner. A buyer pays by card and picks when the gift arrives. The recipient gets a link and a PDF by email, activates the certificate, sees the partner's contacts and a redemption code, and books the date with the partner. The partner confirms the booking and then marks the service as rendered; only after that does the payout fall due.
+
+The site had to work in Georgian, English and Russian, sell under Georgian law with its own public offer and partner agreement, and take card payments through a Georgian bank. Prices in lari.
+
+## My part
+
+Everything, alone, in the time left after my main job: the product and its rules, the API, the site, payments, legal texts in three languages, deployment and the closing. AI agents wrote most of the code; I set the rules, reviewed each change in the browser, decided the model and the legal positions and approved every merge. Much of my plugin library [agent-tools](/en/projects/agent-tools) was honed on this project.
+
+## Solution
+
+### The contract first
+
+The OpenAPI schema is the single source of truth between the Django API and the Next.js site. TypeScript types are generated from it, only inside Docker, so a different tool version cannot change the contract unnoticed. The product rules lived in `PRODUCT.md` from the first commit, and a bigger change started with a written spec.
+
+### Payments
+
+We applied to a number of payment providers; one would have been enough, so payments sit behind one interface with an adapter per bank — two were built — plus a sandbox "fake bank" for development. The webhook is the source of truth: the server checks the amount, and a doubtful payment fails closed rather than issues a certificate.
+
+### Three languages and legal texts as code
+
+922 interface keys per locale with a parity check, and eight legal and content documents in three languages, about 16,600 words. The partner agreement lives in database migrations and is signed digitally on the site, and each order stores the version of the offer it was bought under. Translating the texts into Georgian, done with a second model playing a native speaker, found six defects in the Russian source.
+
+### Delivery and infrastructure
+
+Celery sends each certificate at the time the buyer chose and retries on failure; WeasyPrint renders the PDF. Production and staging run in Docker Compose on one VPS, deployed by GitHub Actions; the site is on Vercel, in the Frankfurt region, with Lighthouse scores of 95 and above, held by Lighthouse CI.
+
+## Challenges
+
+### The first model: a certificate with a balance
+
+The first certificate was a sum in lari, not a service. The recipient could spend it with several partners until the balance ran out and change the chosen service as often as they liked. These features kept the client on the platform. We had shaped the idea before we knew of any competitor; the first one turned up when this model was nearly done, and we took it as proof of demand and these features as our edge.
+
+Three banks refused acquiring under their internal policy, without reasons. My reconstruction of why: money was charged before the service and the partner were fixed, all of it stayed with the platform for up to twelve months, and the certificate worked like a stored-value wallet.
+
+<Vimeo
+  id="1251221869"
+  title="Expera: the recipient's side in the first model"
+  caption="The first model: the recipient could change the gifted service. An early version, not the final one."
+/>
+
+### Voucher mode
+
+The second model fixes one service from one partner at purchase, activates once and locks the price. The partner became the seller, and Expera took payment on the partner's behalf. It shipped behind a flag in two days, without a schema change, and the offer and the partner agreement were rewritten for a single-use certificate. We never took it to a bank: while it was being finished, the market answered first.
+
+<Vimeo
+  id="1251221780"
+  title="Expera: buying and activating a certificate in voucher mode"
+  caption="Voucher mode: one service from one partner, fixed at purchase."
+/>
+
+<Vimeo
+  id="1251221871"
+  title="Expera: the partner's side"
+  caption="The partner's side: from listing a service in the catalogue to redeeming a certificate."
+/>
+
+## Result
+
+A working product in four weeks: purchase, payment, delivery and redemption. Within days of that, production and staging deployed by CI; the second bank provider came at week seven. Then months of acquiring, compliance and legal work.
+
+On 28 August 2026 I closed the project before launch. After months of bringing partners on board in the city where we planned to start, we found another competitor there that already had the features we had given up and a richer catalogue, and building a partner network against it did not pay off. Two partners had signed by then.
+
+906 commits, 205 pull requests and 352 backend tests stay in the repository.

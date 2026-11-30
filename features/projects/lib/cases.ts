@@ -44,6 +44,16 @@ export function caseParams(projects: readonly Project[]): { slug: string }[] {
 export const generateCaseParams = ({ params }: { params: { lang: string } }) =>
   caseParams(hasLocale(params.lang) ? getProjects(params.lang) : []);
 
+/**
+ * The case picture's `generateStaticParams`: a route handler under `[lang]`
+ * gets no parent params, so it lists `{ lang, slug }` of every case in every
+ * locale, with the placeholder for a locale that has none.
+ */
+export const generateCaseCoverParams = () =>
+  locales.flatMap((lang) =>
+    caseParams(getProjects(lang)).map(({ slug }) => ({ lang, slug })),
+  );
+
 /** The project of a case page, when it exists and has a case in `locale`. */
 export function getCase(locale: Locale, slug: string): Project | undefined {
   const project = getProject(locale, slug);

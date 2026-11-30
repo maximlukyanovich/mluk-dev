@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { mdxComponents } from "@/features/blog";
 import {
   CasePage,
+  caseImage,
   caseLocales,
   casePath,
   generateCaseParams,
@@ -12,7 +13,6 @@ import {
 import { alternates } from "@/shared/i18n/alternates";
 import { getDictionary, getLocale } from "@/shared/i18n/get-dictionary";
 import { localePath, ogLocale } from "@/shared/i18n/locales";
-import { ogSize, siteImagePath } from "@/shared/ui/og-cover";
 
 // Every case of the parent locale; none → a placeholder that is a 404.
 export const generateStaticParams = generateCaseParams;
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: alternates(path, locale, available),
     // Replaces the layout's openGraph whole, as a post does, so the site's
     // fields come again. That drops the site's picture: the cover takes its
-    // place, and a case without one links the site's picture again.
+    // place, and a case without one links its own (`cover.png` beside it).
     openGraph: {
       type: "website",
       siteName: meta.siteName,
@@ -57,11 +57,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       alternateLocale: available
         .filter((other) => other !== locale)
         .map((other) => ogLocale[other]),
-      images: [
-        project.cover
-          ? { url: project.cover, alt: project.name }
-          : { url: siteImagePath(locale), ...ogSize, alt: meta.ogTitle },
-      ],
+      images: [caseImage(project, locale)],
     },
   };
 }

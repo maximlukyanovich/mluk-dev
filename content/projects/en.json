@@ -3,7 +3,7 @@
     {
       "slug": "ai-shopping-assistant",
       "name": "AI shopping assistant",
-      "featured": true,
+      "featured": false,
       "own": "commercial",
       "type": "product",
       "status": "building",
@@ -30,7 +30,7 @@
     {
       "slug": "my-tale",
       "name": "My Tale",
-      "featured": true,
+      "featured": false,
       "own": "personal",
       "type": "product",
       "status": "building",
@@ -93,7 +93,7 @@
     {
       "slug": "work-agent-tools",
       "name": "work-agent-tools",
-      "featured": false,
+      "featured": true,
       "own": "personal",
       "type": "oss",
       "status": "live",
@@ -114,7 +114,7 @@
     {
       "slug": "expera",
       "name": "Expera",
-      "featured": false,
+      "featured": true,
       "own": "personal",
       "type": "product",
       "status": "closed",

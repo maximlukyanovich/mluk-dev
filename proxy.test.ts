@@ -1,12 +1,70 @@
 import {
+  getRedirectUrl,
   getRewrittenUrl,
   unstable_doesMiddlewareMatch,
   unstable_getResponseFromNextConfig,
 } from "next/experimental/testing/server";
+import { NextRequest } from "next/server";
 import { describe, expect, it } from "vitest";
 
 import nextConfig from "./next.config";
-import { config } from "./proxy";
+import { config, proxy } from "./proxy";
+
+// decideLocale's rules are tested beside it; these cases pin how proxy()
+// turns each kind of decision into a response.
+describe("proxy", () => {
+  const browser =
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36";
+  const request = (
+    path: string,
+    {
+      userAgent = browser,
+      cookie,
+    }: { userAgent?: string; cookie?: string } = {},
+  ) =>
+    new NextRequest(`https://mluk.dev${path}`, {
+      headers: {
+        "user-agent": userAgent,
+        "accept-language": "ru-RU,ru;q=0.9",
+        ...(cookie ? { cookie: `locale=${cookie}` } : {}),
+      },
+    });
+
+  it("redirects a browser at an unprefixed path with 307", () => {
+    const response = proxy(request("/writing?tag=x"));
+    expect(response.status).toBe(307);
+    expect(getRedirectUrl(response)).toBe("https://mluk.dev/ru/writing?tag=x");
+    expect(getRewrittenUrl(response)).toBeNull();
+  });
+
+  it("rewrites for a link-preview bot, keeping the URL", () => {
+    const response = proxy(
+      request("/", {
+        userAgent: "TelegramBot (like TwitterBot)",
+        cookie: "en",
+      }),
+    );
+    expect(getRewrittenUrl(response)).toBe("https://mluk.dev/en");
+    expect(getRedirectUrl(response)).toBeNull();
+    expect(response.headers.get("x-middleware-next")).toBeNull();
+  });
+
+  it("passes a prefixed path through and remembers its locale", () => {
+    const response = proxy(request("/en/cv", { cookie: "ru" }));
+    expect(response.headers.get("x-middleware-next")).toBe("1");
+    expect(getRedirectUrl(response)).toBeNull();
+    expect(getRewrittenUrl(response)).toBeNull();
+    const cookie = response.cookies.get("locale");
+    expect(cookie).toMatchObject({ value: "en", path: "/", sameSite: "lax" });
+    expect(cookie?.maxAge).toBe(60 * 60 * 24 * 365);
+  });
+
+  it("sets no cookie when the prefix matches it", () => {
+    const response = proxy(request("/ru", { cookie: "ru" }));
+    expect(response.headers.get("x-middleware-next")).toBe("1");
+    expect(response.cookies.get("locale")).toBeUndefined();
+  });
+});
 
 const matches = (url: string) =>
   unstable_doesMiddlewareMatch({ config, nextConfig, url });

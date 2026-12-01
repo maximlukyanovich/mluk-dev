@@ -60,8 +60,10 @@ export function decideLocale({
 /**
  * Link-preview services, which read a page's Open Graph tags for a card.
  * Search crawlers are not here: they follow the redirect, and the locale's
- * page carries the canonical URL. Next's own bot list is internal, holds the
- * crawlers and lacks Telegram and Viber.
+ * page carries the canonical URL. Next's own bot list
+ * (`HTML_LIMITED_BOT_UA_RE`) is internal, mixes the crawlers with half of
+ * these services and lacks the other half — Telegram, Viber, Pinterest,
+ * Mastodon and Bluesky among them.
  */
 const previewBot =
   /TelegramBot|WhatsApp|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|Discordbot|vkShare|SkypeUriPreview|redditbot|Pinterestbot|Viber|Iframely|Embedly|Mastodon|Bluesky|Cardyb/i;

@@ -24,7 +24,7 @@ export function ContactTiles({
   className,
 }: ContactTilesProps) {
   return (
-    <ul className={cn("mk-cards", className)} aria-label={label}>
+    <ul className={cn("mk-cards mk-tiles", className)} aria-label={label}>
       {channels.map((channel) => (
         <li key={channel.id}>
           <ChannelTile channel={channel} newTab={newTab} />

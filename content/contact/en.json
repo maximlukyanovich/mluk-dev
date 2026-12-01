@@ -1,12 +1,12 @@
 {
   "timeZone": "Asia/Tbilisi",
-  "replies": "[2 days]",
+  "replies": "2 days",
   "channels": {
-    "email": { "purpose": "Fastest", "action": "Write" },
-    "telegram": { "purpose": "Quick questions", "action": "Open" },
-    "whatsapp": { "purpose": "Calls and chats", "action": "Open" },
-    "linkedin": { "purpose": "Work history", "action": "Open" },
+    "email": { "purpose": "Preferred", "action": "Write", "preferred": true },
+    "linkedin": { "purpose": "Business contacts", "action": "Open" },
     "github": { "purpose": "Code", "action": "Open" },
-    "instagram": { "purpose": "Photos", "action": "Open" }
+    "telegram": { "purpose": "Personal contacts", "action": "Open" },
+    "whatsapp": { "purpose": "Calls and chats", "action": "Open" },
+    "instagram": { "purpose": "My life", "action": "Open" }
   }
 }

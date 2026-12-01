@@ -38,9 +38,9 @@ describe("inChannelOrder", () => {
   });
 
   it("gives each id once", () => {
-    expect(inChannelOrder(["github", "telegram", "github"])).toEqual([
-      "telegram",
+    expect(inChannelOrder(["telegram", "github", "telegram"])).toEqual([
       "github",
+      "telegram",
     ]);
   });
 });

@@ -26,18 +26,19 @@ describe("joinChannels", () => {
       known,
     );
     expect(shown.map(({ id, number }) => [id, number])).toEqual([
-      ["telegram", 1],
-      ["linkedin", 2],
-      ["github", 3],
+      ["linkedin", 1],
+      ["github", 2],
+      ["telegram", 3],
     ]);
     expect(shown[0]).toEqual({
-      id: "telegram",
+      id: "linkedin",
       number: 1,
-      name: "Telegram",
-      handle: "@t",
-      href: "https://t.me/t",
-      purpose: "For telegram",
+      name: "LinkedIn",
+      handle: "in/l",
+      href: "https://l.example",
+      purpose: "For linkedin",
       action: "Open",
+      preferred: false,
     });
   });
 
@@ -47,9 +48,23 @@ describe("joinChannels", () => {
       known,
     );
     expect(shown.map(({ id }) => id)).toEqual([
-      "telegram",
       "linkedin",
       "github",
+      "telegram",
+    ]);
+  });
+
+  it("marks the channel the content prefers", () => {
+    const shown = joinChannels(
+      {
+        ...tiles(["linkedin", "github"]),
+        github: { purpose: "Code", action: "Open", preferred: true },
+      },
+      known,
+    );
+    expect(shown.map(({ id, preferred }) => [id, preferred])).toEqual([
+      ["linkedin", false],
+      ["github", true],
     ]);
   });
 
@@ -76,13 +91,13 @@ describe("pickChannels", () => {
 
   it("follows the channels' order, not the ids', and numbers the tiles again", () => {
     expect(
-      pickChannels(visible, ["github", "telegram"]).map(({ id, number }) => [
+      pickChannels(visible, ["telegram", "github"]).map(({ id, number }) => [
         id,
         number,
       ]),
     ).toEqual([
-      ["telegram", 1],
-      ["github", 2],
+      ["github", 1],
+      ["telegram", 2],
     ]);
   });
 
@@ -95,7 +110,7 @@ describe("pickChannels", () => {
   });
 
   it("keeps the tile's labels from the contact page", () => {
-    expect(pickChannels(visible, ["linkedin"])[0]).toEqual({
+    expect(pickChannels(visible, ["github"])[0]).toEqual({
       ...visible[1],
       number: 1,
     });
@@ -117,6 +132,9 @@ describe("the content", () => {
     const fixed = (locale: "en" | "ru") => ({
       timeZone: contactContent[locale].timeZone,
       ids: Object.keys(contactContent[locale].channels).sort(),
+      preferred: Object.entries(contactContent[locale].channels)
+        .filter(([, tile]) => "preferred" in tile && tile.preferred)
+        .map(([id]) => id),
     });
     expect(fixed("ru")).toEqual(fixed("en"));
   });
@@ -130,15 +148,20 @@ describe("the content", () => {
     );
   });
 
-  it("shows Email, Telegram, LinkedIn and GitHub while the rest have no address", () => {
+  it("shows every channel but WhatsApp, which has no address, the email preferred", () => {
     for (const locale of ["en", "ru"] as const) {
       expect(
-        visibleChannels(locale).map(({ id, number }) => [id, number]),
+        visibleChannels(locale).map(({ id, number, preferred }) => [
+          id,
+          number,
+          preferred,
+        ]),
       ).toEqual([
-        ["email", 1],
-        ["telegram", 2],
-        ["linkedin", 3],
-        ["github", 4],
+        ["email", 1, true],
+        ["linkedin", 2, false],
+        ["github", 3, false],
+        ["telegram", 4, false],
+        ["instagram", 5, false],
       ]);
     }
   });

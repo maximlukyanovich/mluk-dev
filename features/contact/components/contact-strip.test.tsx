@@ -24,6 +24,7 @@ const channel = (
   href,
   purpose: "",
   action: "",
+  preferred: false,
 });
 const telegram = channel("telegram", "Telegram", "https://t.me/t");
 const github = channel("github", "GitHub", "https://github.com/g");

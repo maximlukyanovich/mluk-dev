@@ -1,12 +1,16 @@
 {
   "timeZone": "Asia/Tbilisi",
-  "replies": "[2 дней]",
+  "replies": "2 дней",
   "channels": {
-    "email": { "purpose": "Быстрее всего", "action": "Написать" },
-    "telegram": { "purpose": "Короткие вопросы", "action": "Открыть" },
-    "whatsapp": { "purpose": "Звонки и переписка", "action": "Открыть" },
-    "linkedin": { "purpose": "Опыт работы", "action": "Открыть" },
+    "email": {
+      "purpose": "Предпочтительно",
+      "action": "Написать",
+      "preferred": true
+    },
+    "linkedin": { "purpose": "Деловые контакты", "action": "Открыть" },
     "github": { "purpose": "Код", "action": "Открыть" },
-    "instagram": { "purpose": "Фото", "action": "Открыть" }
+    "telegram": { "purpose": "Личные контакты", "action": "Открыть" },
+    "whatsapp": { "purpose": "Звонки и переписка", "action": "Открыть" },
+    "instagram": { "purpose": "Моя жизнь", "action": "Открыть" }
   }
 }

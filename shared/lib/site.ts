@@ -27,14 +27,15 @@ export function mailHref(address: string): string | null {
  * The channels' one order — every list of them follows it: the contact
  * tiles, the home page's strip, How I work's offer, the profile links, the
  * PDF header and `sameAs`. A consumer picks which channels, never their
- * order: "LinkedIn first" means before GitHub (owner, 2026-11-29).
+ * order. Work before personal: email, LinkedIn, GitHub, then the
+ * messengers, then Instagram (owner, 2026-12-02).
  */
 export const channelOrder = [
   "email",
-  "telegram",
-  "whatsapp",
   "linkedin",
   "github",
+  "telegram",
+  "whatsapp",
   "instagram",
 ] as const;
 
@@ -78,12 +79,16 @@ export const channels = {
     handle: "@maximlukyanovich",
     href: "https://github.com/maximlukyanovich",
   },
-  instagram: { name: "Instagram", handle: "[@handle]", href: null },
+  instagram: {
+    name: "Instagram",
+    handle: "@m.lukyanovich.94",
+    href: "https://www.instagram.com/m.lukyanovich.94/",
+  },
 } as const satisfies Record<ChannelId, Channel>;
 
 /**
  * The owner's profiles elsewhere — the Person's `sameAs`, in `channelOrder`;
- * a profile without an address (Instagram for now) is left out.
+ * a profile without an address is left out.
  */
 export const profileLinks: readonly string[] = inChannelOrder([
   "telegram",

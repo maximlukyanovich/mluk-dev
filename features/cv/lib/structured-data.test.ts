@@ -27,9 +27,10 @@ describe("personJsonLd", () => {
       jobTitle: "Инженер",
       url: "https://mluk.dev/ru",
       sameAs: [
-        "https://t.me/MaximLukyanovich",
         "https://www.linkedin.com/in/mlukyanovich",
         "https://github.com/maximlukyanovich",
+        "https://t.me/MaximLukyanovich",
+        "https://www.instagram.com/m.lukyanovich.94/",
       ],
     });
   });

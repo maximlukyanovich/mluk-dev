@@ -1,0 +1,35 @@
+## Task
+
+An online shopping platform built around an AI assistant. A shopper talks to the assistant to find products and compare their full price, keeps a cart, checks out and tracks orders. Merchants get their own area: a landing page, onboarding, a catalogue and analytics.
+
+Prices change all the time, and a stale price means a wrong charge. The assistant's answers have to arrive as they are written, not after a pause.
+
+## My part
+
+The whole frontend, as its only developer and lead: the architecture, the shopper's workspace with the chat, cart and orders, the merchant area and the quality gate. The team is five: me, two backend developers, a business analyst who also designs, and a QA engineer. The process is AI-native from the first commit, on my plugin library [work-agent-tools](/en/projects/work-agent-tools).
+
+## Solution
+
+### Caching that cannot serve a stale price
+
+Next.js 16 with Cache Components, chosen because caching there is opt-in: nothing is cached by accident. The shell is prerendered, and the conversation streams in.
+
+### One door to the backend
+
+The browser talks to the backend only through a same-origin proxy route. It attaches the session on the server and passes the assistant's reply through as server-sent events without buffering, reconnecting with a backoff.
+
+### A typed contract
+
+API types are generated from the backend's OpenAPI schema and checked in the gate; money travels as an exact decimal string, never a float. Payments go through Stripe Elements.
+
+### Modules with enforced boundaries
+
+Feature modules whose layers may import only downward, enforced by a lint rule, so the chat, the cart and the merchant area grow without reaching into each other.
+
+### A gate that covers the screens
+
+Unit and component tests with Vitest, Testing Library and MSW; every Storybook story is rendered in the tests; Playwright end-to-end checks run with axe for accessibility.
+
+## Result
+
+The product has not launched yet; the first release is in progress: the shopper's chat with cart, orders and settings, and the merchant landing, onboarding, catalogue and analytics are built. Since September 2026 — about 500 of my commits, 310 test files and 158 Storybook stories.

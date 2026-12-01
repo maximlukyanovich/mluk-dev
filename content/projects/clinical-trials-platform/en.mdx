@@ -1,0 +1,35 @@
+## Task
+
+An internal operations platform for a company that runs clinical trials. It holds clients and their contacts, master agreements with work orders under them, protocols, research centres and sites with their staff, patients, suppliers, reference data and users with roles.
+
+Clinical data leaves no room for a user seeing more than they should, or for the same record entered twice.
+
+## My part
+
+I set the project up on day one — the module structure, the translations, data fetching and validation, and the agent harness with its skills, the groundwork that later grew into my plugin libraries [work-agent-tools](/en/projects/work-agent-tools) and [agent-tools](/en/projects/agent-tools) — and led the frontend as its architect. I built the suppliers and clients modules, sign-in and the tooling. When the project moved to another team, I wrote the handover package: thirteen chapters on the architecture, the modules and the known gaps.
+
+## Solution
+
+### Permissions that deny by default
+
+The interface mirrors the server's checks: a route the user may not open returns a 404, and a button the user may not press is not there at all rather than disabled.
+
+### One switch for the legal entity
+
+A global switch of the legal entity filters every list on the server, so a user working for one entity never sees another's data on any screen.
+
+### Protocol versions
+
+A child protocol inherits its parent's configuration and can stop following it.
+
+### A duplicate check before every save
+
+Every form checks for an existing record before it saves.
+
+### The stack
+
+Next.js 16, React 19, TanStack Query and TanStack Table, react-hook-form with zod, shadcn/ui; sign-in with two-factor authentication. 550 test files with Vitest and MSW, Playwright end to end and a CI gate.
+
+## Result
+
+About four months of work, 133 pages and the handover package, with which the next team took the project over.

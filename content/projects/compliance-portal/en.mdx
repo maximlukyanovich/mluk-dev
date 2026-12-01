@@ -1,0 +1,43 @@
+## Task
+
+A multi-role B2B portal for due diligence on companies and people: administrators, clients, the candidates being checked and their referees each work in it. A check is a flow of steps built from dynamic forms — over a hundred types of elements, nested deeply — with conditional and looping transitions between steps, KYC and other validation-heavy steps, and the nested creation of organisations and projects. Each client gets the portal in its own brand, and large international clients took an interest in the product.
+
+## My part
+
+Four years on the product, the later ones as the frontend lead of a fifteen-person team. I broke the frontend work on the complex modules into tasks the developers could take in parallel without blocking each other and practically without conflicts in their implementations, reviewed the code and set the quality standards, designed reusable modules, refactored for performance and led the move from Vue 2 to Vue 3.
+
+## Solution
+
+### A form builder with over a hundred element types
+
+Administrators build forms and check flows in the admin app: a form builder, a table of fields, packages of checks. The same element types render in the client's and the candidate's views, with nesting and validation.
+
+### Flows with conditions, loops and deadlines
+
+A flow moves between steps by conditions and can return to an earlier step; steps carry deadlines, triggers and actions.
+
+### Language profiles
+
+Modules built for large clients include language profiles: translations configured from the client's interface. A profile is created on the basis of any language and can translate any label — including dynamic ones: the field types, forms and other entities users create themselves.
+
+### A theme for each client
+
+A client's brand colours become a full palette of shades, and the whole portal takes on the client's look.
+
+### Fewer apps, one codebase
+
+One repository builds several apps. Three role apps were folded into one main app and an admin app.
+
+## Challenges
+
+### A large team on shared modules
+
+Fifteen people worked on modules that depend on each other. Splitting the work so that tasks ran in parallel and did not collide in the code was a large part of the lead's job.
+
+### A large legacy frontend
+
+The codebase grew over years, with several UI libraries side by side and views of thousands of lines. The same component often existed in many copies: one modal, identical everywhere, was implemented about ten times, and dozens of components and whole modules, thousands of lines of code, were duplicated the same way, so every change request meant editing each copy. I replaced the copies with shared components and modules while the product kept shipping; along the way the bundle and the duplicate API requests went down.
+
+## Result
+
+Four years on the product, a team of fifteen and a form engine with over a hundred element types.

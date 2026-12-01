@@ -1,15 +1,39 @@
 ## Task
 
-A personal site to write in two languages, keep the CV current and show the work — without a CMS or a database, and cheap to keep running.
+A personal site in two languages: writing, a CV that stays current with its PDF, the projects and a page on how I work. No CMS and no database, cheap to keep running, fast and whole without JavaScript — and a testbed for building a product with AI agents from the first commit.
+
+## My part
+
+The design direction and every decision; the code was written by Claude Code under the harness of my own plugin library, [agent-tools](/en/projects/agent-tools). The repository was set up by one command from a short brief, and each task went the same way: a plan I approved, slices, a review, a pull request.
 
 ## Solution
 
-Next.js 16 with Cache Components. All content lives in git: posts in MDX, the CV and the projects in JSON, one file per locale. No i18n library — two dictionaries and `next/root-params`.
+### Design before code
 
-- Every page is prerendered in both languages.
-- The design kit's CSS is used as it is, with Tailwind 4 utilities on top.
-- The CV PDF is printed from the same JSON as the page.
+Concepts in several rounds on a Claude Design canvas, then a design kit — tokens for both themes, typography and component classes — and a canvas of pages with one chosen frame per screen. The code wears the kit's classes with Tailwind 4 on top; a part the frame draws and the kit lacks goes into the kit first.
+
+### Next.js 16 with Cache Components
+
+Every page is prerendered in both languages. The locale comes from `next/root-params`, and the text of a post or a case is whole in the prerendered HTML.
+
+### Two languages without a library
+
+Routes under `app/[lang]`, two dictionaries that change in the same commit, and a small proxy that picks the locale. A hook of the plugin library checks that both dictionaries have the same keys.
+
+### Content in git
+
+Posts and cases in MDX; the CV, the projects, the contact page and How I work in JSON, one file per locale. The people and companies the content names live in one file by id, and an unknown id fails the build.
+
+### The CV and its PDF from one source
+
+`pnpm cv:pdf` prints the CV's A4 sheet through Chromium and writes nothing unless every locale fits one page and the sheet matches the data in the tree. A test compares the data's hash with the printed PDFs, so a stale PDF turns the test suite red.
+
+### Security and deployment
+
+A Content Security Policy without a nonce, so pages stay static; security headers on every path. Vercel in the Frankfurt region with Cloudflare DNS; until launch every build is closed to search engines.
+
+{/* media: a screenshot of the site — take it when the work on the site is finished */}
 
 ## Result
 
-Writing, Projects, CV and Contact in English and Russian. One source for every piece of content: a change to the CV reaches the page, its print sheet and the PDF in one commit.
+The first wave — writing with RSS, the CV with its PDF, projects with cases, contact, How I work — over ten days of my free time after work, often a short evening at a time: 17 merged pull requests and 69 test files. Decisions made here go back into the plugin library as proposals.

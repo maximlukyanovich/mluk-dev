@@ -152,7 +152,7 @@
   "command": {
     "title": "A project starts in one command",
     "text": "I keep my own plugin libraries for Claude Code. From a short brief they set up the repository, its rules, checks and the commit and review flow — this site was started that way. Less setup, the same quality bar on every project.",
-    "project": "mluk-dev"
+    "project": "agent-tools"
   },
   "tools": {
     "title": "Tools",

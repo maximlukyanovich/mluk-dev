@@ -12,6 +12,7 @@ import { PrevNext, type PrevNextItem } from "@/shared/ui/prev-next";
 import { casePath } from "../lib/case-path";
 import { caseNeighbours } from "../lib/cases";
 import { getProjects } from "../lib/content";
+import { projectKind } from "../lib/kind";
 import { caseJsonLd } from "../lib/structured-data";
 import type { Project } from "../lib/types";
 import { CaseBody } from "./case-body";
@@ -42,8 +43,7 @@ export function CasePage({
 }: CasePageProps) {
   const copy = dictionary.projects;
   const projects = localePath(locale, "/projects");
-  const kind = (item: Project) =>
-    `${copy.own[item.own]} · ${copy.type[item.type]}`;
+  const kind = (item: Project) => projectKind(item, copy);
   const facts = { ...copy, newTab: dictionary.site.newTab };
 
   const { previous, next } = caseNeighbours(getProjects(locale), project.slug);

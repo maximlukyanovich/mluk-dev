@@ -83,19 +83,26 @@ describe("the cases", () => {
     .filter((entry) => entry.isDirectory() && !/^[_.]/.test(entry.name))
     .map((entry) => entry.name);
 
-  it("are found by the loader, in every locale", () => {
+  it("are found by the loader, in every locale, for the published projects only", () => {
     for (const locale of locales) {
+      const published = new Set(
+        projectsContent[locale].projects
+          .filter((project) => project.published)
+          .map((project) => project.slug),
+      );
       expect(
         getProjects(locale)
           .filter((project) => project.hasCase)
           .map((project) => project.slug)
           .toSorted(),
-      ).toEqual(folders.toSorted());
+      ).toEqual(folders.filter((folder) => published.has(folder)).toSorted());
     }
   });
 
-  it("each name a project of the content", () => {
-    const slugs = getProjects("en").map((project) => project.slug);
+  it("each name a project of the content, a hidden one included", () => {
+    // A hidden project keeps its case ready for the day it is published; a
+    // folder that names no project at all is a typo in its slug.
+    const slugs = projectsContent.en.projects.map((project) => project.slug);
     for (const folder of folders) expect(slugs).toContain(folder);
   });
 

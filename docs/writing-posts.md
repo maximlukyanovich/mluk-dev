@@ -87,3 +87,36 @@ import shot from "./shot.png";
   nothing from the service until the reader presses play. A `poster={image}`
   of your own, imported beside the post, replaces it. The caption always
   ends with a link to the video on its service.
+
+## A project case
+
+A case is the page `/projects/<slug>` of a project in
+`content/projects/<locale>.json`. It exists when the folder
+`content/projects/<slug>/` holds the locale's `<locale>.mdx`: the card then
+links to it, and the sitemap and the neighbouring cases pick it up. Start one
+by copying `content/projects/_template/`. A case has no frontmatter: its name,
+lead, facts and cover come from the project's JSON, and a project with
+`published: false` has no case page whatever its folder holds.
+
+The sections, in this order (ru in brackets):
+
+| Section                       | Required | What it holds                                                       |
+| ----------------------------- | -------- | ------------------------------------------------------------------- |
+| `## Task` (`Задача`)          | yes      | The product, for whom, under which limits                           |
+| `## My part` (`Моя часть`)    | yes      | What the author did; the role and the team are in the facts already |
+| `## Solution` (`Решение`)     | yes      | A `### subsection` for each notable decision                        |
+| `## Challenges` (`Сложности`) | no       | What was hard and how it was solved                                 |
+| `## Result` (`Результат`)     | yes      | The product's state, numbers where there are any                    |
+
+- Any section may hold `###` subsections and the post's elements: `Figure`,
+  `Note`, `YouTube`, `Vimeo`, code blocks. Pictures lie beside the case, as a
+  post's do.
+- A case has no table of contents: the facts panel takes the place beside the
+  text.
+- A case is written in the first person singular; "we" only where a team
+  really took part.
+- A commercial project is under NDA: no client's or product's name, domain or
+  person, and no detail that identifies the product — the same rule as its
+  card.
+- A project without a cover gets an Open Graph picture of its own,
+  `/<lang>/projects/<slug>/cover.png`, drawn from its name.

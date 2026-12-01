@@ -2,6 +2,7 @@ import { localePath, type Locale } from "@/shared/i18n/locales";
 import type { Credit } from "@/shared/lib/credits";
 import { personId, siteUrl } from "@/shared/lib/site";
 
+import { caseImage } from "./case-cover";
 import { casePath } from "./case-path";
 import type { Project } from "./types";
 
@@ -50,8 +51,9 @@ export function projectsJsonLd(projects: readonly Project[], locale: Locale) {
 
 /**
  * A case page's project as a schema.org CreativeWork: the work of the
- * projects page, the case page as the page about it, and the cover as its
- * image when it has one. The page's BreadcrumbList comes from `Breadcrumbs`.
+ * projects page, the case page as the page about it, and the image its Open
+ * Graph gives: the cover, else the case's own picture. The page's
+ * BreadcrumbList comes from `Breadcrumbs`.
  */
 export function caseJsonLd(project: Project, locale: Locale) {
   return {
@@ -59,6 +61,6 @@ export function caseJsonLd(project: Project, locale: Locale) {
     ...work(project),
     inLanguage: locale,
     mainEntityOfPage: siteUrl + localePath(locale, casePath(project.slug)),
-    ...(project.cover && { image: siteUrl + project.cover }),
+    image: siteUrl + caseImage(project, locale).url,
   };
 }

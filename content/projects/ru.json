@@ -3,7 +3,7 @@
     {
       "slug": "ai-shopping-assistant",
       "name": "ИИ-ассистент для покупок",
-      "featured": true,
+      "featured": false,
       "own": "commercial",
       "type": "product",
       "status": "building",
@@ -30,7 +30,7 @@
     {
       "slug": "my-tale",
       "name": "My Tale",
-      "featured": true,
+      "featured": false,
       "own": "personal",
       "type": "product",
       "status": "building",
@@ -46,7 +46,7 @@
       },
       "feat": "artem-lukyanovich",
       "company": null,
-      "published": true
+      "published": false
     },
     {
       "slug": "mluk-dev",
@@ -93,7 +93,7 @@
     {
       "slug": "work-agent-tools",
       "name": "work-agent-tools",
-      "featured": false,
+      "featured": true,
       "own": "personal",
       "type": "oss",
       "status": "live",
@@ -114,7 +114,7 @@
     {
       "slug": "expera",
       "name": "Expera",
-      "featured": false,
+      "featured": true,
       "own": "personal",
       "type": "product",
       "status": "closed",
@@ -160,8 +160,8 @@
       "published": true
     },
     {
-      "slug": "construction-platform",
-      "name": "Платформа для строителей",
+      "slug": "home-services-platform",
+      "name": "Платформа услуг для дома",
       "featured": false,
       "own": "commercial",
       "type": "product",
@@ -173,7 +173,7 @@
         "CometChat",
         "Storybook"
       ],
-      "description": "Платформа для строителей в Западной Европе: маркетплейс, где ИИ подбирает владельцу жилья проверенного мастера, и приложение для объектов с планированием, счетами и чатом. Разработка — в AI-native процессе.",
+      "description": "Платформа услуг по ремонту и смежным работам в Западной Европе: маркетплейс, где ИИ подбирает владельцу жилья проверенного мастера — от сантехника и кровельщика до садовника, — и приложение для мастеров с объектами, планированием, счетами и чатом. Разработка — в AI-native процессе.",
       "year": "2026",
       "role": "Senior Frontend Developer",
       "team": "9 человек",
@@ -216,7 +216,7 @@
       "status": null,
       "stack": ["Vue 3", "Vuex", "GraphQL", "Firebase", "Mixpanel"],
       "description": "Поиск медицинских рекомендаций с моделью GPT внутри: фильтры, режимы поиска по тарифу и продуктовая аналитика. Фронтенд переведён с Vue 2 на Vue 3 вместе с редизайном.",
-      "year": "2024",
+      "year": "2023 — 2024",
       "role": "Frontend Developer",
       "team": "4 человека",
       "cover": null,

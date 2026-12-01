@@ -3,7 +3,7 @@
     {
       "slug": "ai-shopping-assistant",
       "name": "AI shopping assistant",
-      "featured": true,
+      "featured": false,
       "own": "commercial",
       "type": "product",
       "status": "building",
@@ -30,7 +30,7 @@
     {
       "slug": "my-tale",
       "name": "My Tale",
-      "featured": true,
+      "featured": false,
       "own": "personal",
       "type": "product",
       "status": "building",
@@ -46,7 +46,7 @@
       },
       "feat": "artem-lukyanovich",
       "company": null,
-      "published": true
+      "published": false
     },
     {
       "slug": "mluk-dev",
@@ -93,7 +93,7 @@
     {
       "slug": "work-agent-tools",
       "name": "work-agent-tools",
-      "featured": false,
+      "featured": true,
       "own": "personal",
       "type": "oss",
       "status": "live",
@@ -114,7 +114,7 @@
     {
       "slug": "expera",
       "name": "Expera",
-      "featured": false,
+      "featured": true,
       "own": "personal",
       "type": "product",
       "status": "closed",
@@ -160,8 +160,8 @@
       "published": true
     },
     {
-      "slug": "construction-platform",
-      "name": "Construction platform",
+      "slug": "home-services-platform",
+      "name": "Home services platform",
       "featured": false,
       "own": "commercial",
       "type": "product",
@@ -173,7 +173,7 @@
         "CometChat",
         "Storybook"
       ],
-      "description": "A platform for construction professionals in Western Europe: a marketplace where AI matches homeowners with vetted pros, and a worksite app with planning, invoicing and chat. Built in an AI-native process.",
+      "description": "A platform for home renovation and related trades in Western Europe: a marketplace where AI matches homeowners with vetted pros, from plumbers and roofers to gardeners, and an app for the pros with worksites, planning, invoicing and chat. Built in an AI-native process.",
       "year": "2026",
       "role": "Senior Frontend Developer",
       "team": "9 people",
@@ -216,7 +216,7 @@
       "status": null,
       "stack": ["Vue 3", "Vuex", "GraphQL", "Firebase", "Mixpanel"],
       "description": "Medical guideline search with a GPT model under the hood: filters, search modes by subscription plan and product analytics. The frontend moved from Vue 2 to Vue 3 with a redesign.",
-      "year": "2024",
+      "year": "2023 — 2024",
       "role": "Frontend Developer",
       "team": "4 people",
       "cover": null,

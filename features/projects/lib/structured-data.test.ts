@@ -107,6 +107,7 @@ describe("caseJsonLd", () => {
       author: { "@id": "https://mluk.dev/#person" },
       inLanguage: "ru",
       mainEntityOfPage: "https://mluk.dev/ru/projects/project-2",
+      image: "https://mluk.dev/ru/projects/project-2/cover.png",
     });
   });
 

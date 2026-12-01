@@ -4,6 +4,7 @@ import {
   caseLocales,
   caseNeighbours,
   caseParams,
+  generateCaseCoverParams,
   generateCaseParams,
   getCase,
   noneParam,
@@ -113,6 +114,21 @@ describe("by locale", () => {
   it("generates the placeholder for an unknown locale", () => {
     expect(generateCaseParams({ params: { lang: "de" } })).toEqual([
       { slug: noneParam },
+    ]);
+  });
+
+  it("lists every locale's cases for the case picture", () => {
+    vi.mocked(getProjects).mockImplementation((locale) =>
+      locale === "en"
+        ? [
+            testProject(1, "personal", "product", { hasCase: true }),
+            testProject(2, "personal", "oss"),
+          ]
+        : [],
+    );
+    expect(generateCaseCoverParams()).toEqual([
+      { lang: "en", slug: "project-1" },
+      { lang: "ru", slug: noneParam },
     ]);
   });
 

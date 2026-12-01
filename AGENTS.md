@@ -183,8 +183,9 @@ conflict between two sources, show it to the owner — never pick one silently.
 - **Route handlers that prerender.** A handler that `await`s a file read is
   dynamic under Cache Components; synchronous I/O (`readFileSync`) is
   prerendered. An Open Graph image under a dynamic segment is a route handler
-  of its own (`[slug]/cover.png`), not `opengraph-image`: the file convention
-  hashes that URL, and the page cannot link to it.
+  of its own (`[slug]/cover.png` — a post's, and a case's, which its page
+  links when the project has no cover), not `opengraph-image`: the file
+  convention hashes that URL, and the page cannot link to it.
 - **MDX under Turbopack.** Plugins are strings in
   `features/blog/mdx/options.mjs` — `next.config.ts` and the tests read the
   same list. `@next/mdx` resolves a string from the directory of the `.mdx`

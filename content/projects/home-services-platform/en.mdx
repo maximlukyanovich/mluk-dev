@@ -1,0 +1,36 @@
+## Task
+
+Two products for home renovation and the trades around it in Western Europe — from plumbers and roofers to gardeners. The first is a public marketplace where a homeowner finds a vetted professional: a request form in ten steps, in which an AI asks follow-up questions and qualifies the request. The second is an app for the professionals themselves: worksites, planning, invoicing and messages.
+
+The client's own developers worked in the same codebases. The process was AI-native, with a rule that no code is written by hand — my first project with that rule — and a high bar for speed.
+
+## My part
+
+I worked on both products at once, in two stacks.
+
+- **The marketplace, Next.js.** The AI chat on the frontend that takes the homeowner's request — the backend was not mine — the home page sections, the header and footer from the CMS, the professional's profile with its summary and photo gallery, reviews with guest posting and sign-in inside the dialog, favourites, the language switch, the design tokens and a refactoring for quality.
+- **The app for professionals, Nuxt 3.** A trust-score card, the reviews tab with an AI-assisted reply, the messages inbox, sectors and specialty checklists, cropping of the logo and the cover, and guards against losing unsaved changes.
+
+## Solution
+
+### The marketplace
+
+Next.js 16 and React 19 with TanStack Query, react-hook-form with zod, zustand, Radix and next-intl; content from a headless CMS; Sentry and product analytics; Storybook, Vitest and Playwright.
+
+### The app for professionals
+
+A Nuxt 3 single-page app with Pinia and Tailwind over a JSON:API backend.
+
+### Messages in both products
+
+The chat runs on CometChat in both apps. The inbox gathers every conversation in one place, opens a conversation only after the request is qualified, offers quick replies, shows the request the conversation belongs to and marks the unread ones.
+
+## Challenges
+
+### An agent that follows the design
+
+With no code written by hand, the agent had to reproduce the design from Figma through Figma MCP exactly, and it did not always. I started writing my own skills and commands for it, developed them further on the next project, the [clinical trials platform](/en/projects/clinical-trials-platform), and later turned them into my plugin libraries; by then the problem of the agent drifting from the design was almost entirely solved. Following the specification was hard only where the client's specification contradicted itself.
+
+## Result
+
+About four months on both products and over 400 of my commits across the two repositories.

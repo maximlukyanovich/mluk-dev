@@ -26,7 +26,7 @@ both.
 | Path class                                          | Command                                                                                                                      |
 | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | `*.ts`, `*.tsx`, `*.mjs`, `*.js` outside `scripts/` | `pnpm exec prettier --check <files> && pnpm exec eslint <files> && pnpm typecheck && pnpm exec vitest related --run <files>` |
-| `scripts/**`                                        | `pnpm exec prettier --check <files> && pnpm exec eslint <files> && pnpm test`                                                |
+| `scripts/**`                                        | `pnpm exec prettier --check --ignore-unknown <files> && pnpm exec eslint <files> && pnpm test`                               |
 | `*.md` outside `content/`, `.claude/**`             | `pnpm exec prettier --check <files>` — `pnpm format:check` reads them                                                        |
 
 Shared configuration (`package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`,

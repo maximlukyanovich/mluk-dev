@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="card.css"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1737px;height:906px;background:radial-gradient(ellipse at 50% 45%,#3a3a3a 0%,#262626 55%,#1c1c1c 100%);font-family:"Segoe UI","Noto Sans","Helvetica Neue",Arial,sans-serif;color:#e8e8e8;position:relative;overflow:hidden}
+@font-face{font-family:OSL;font-weight:300;src:url(fonts/open-sans-latin-300-normal.woff2)}
+.label{font-family:OSL,OS,sans-serif;position:absolute;top:88px;width:100%;text-align:center;font-size:27px;font-weight:300;color:#d8d8d8;letter-spacing:.2px}
+.stem{position:absolute;left:867px;top:136px;width:2px;height:38px;background:#1e88e5}
+.dot{position:absolute;left:862px;top:170px;width:12px;height:12px;border-radius:50%;background:#1e88e5}
+.bg{position:absolute;border-radius:14px;background:#2f2f2f;box-shadow:0 20px 60px rgba(0,0,0,.5);filter:blur(1.6px);opacity:.75}
+.left{left:52px;top:158px;width:420px;height:495px;transform:perspective(1200px) rotateY(8deg)}
+.right{left:1425px;top:225px;width:280px;height:400px;transform:perspective(1200px) rotateY(-10deg)}
+.lights{position:absolute;top:18px;left:20px;display:flex;gap:9px}.lights i{width:13px;height:13px;border-radius:50%;background:#5a5a5a;display:block}
+.right .lights i:nth-child(1){background:#c0504d}.right .lights i:nth-child(2){background:#c9a43a}.right .lights i:nth-child(3){background:#5aa05a}
+.side{position:absolute;left:22px;top:70px;width:40px}.side i{display:block;width:26px;height:26px;border-radius:6px;background:#4a4a4a;margin:0 0 26px}
+.side i.on{background:#1e5fa0}
+.bubble{position:absolute;left:110px;height:14px;border-radius:7px;background:#3d3d3d}
+.code{position:absolute;left:24px;top:90px;font:22px "Consolas",monospace;color:#8a8a8a;line-height:41px}
+.code b{color:#5aa05a;font-weight:400}
+</style></head><body>
+<div class="bg left"><div class="lights"><i></i><i></i><i></i></div><div class="side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+<div class="bubble" style="top:150px;width:90px"></div><div class="bubble" style="top:200px;width:220px"></div><div class="bubble" style="top:230px;width:170px"></div><div class="bubble" style="top:300px;width:120px"></div><div class="bubble" style="top:330px;width:240px"></div><div class="bubble" style="top:400px;width:150px"></div></div>
+<div class="bg right"><div class="lights"><i></i><i></i><i></i></div><div class="code">&gt; design: chat.jsx<br><b>✓</b> messages<br><b>✓</b> composer<br><span style="color:#c9a43a">?</span> loading<br><span style="color:#c9a43a">?</span> empty</div></div>
+<div class="label">Not in the mockup. The agent asks.</div><div class="stem"></div><div class="dot"></div>
+<div class="card" style="left:324px;top:188px;transform:scale(1.6);transform-origin:0 0">
+<span class="tab">Chat loading</span><span class="ul" style="width:76px"></span>
+<svg class="ic" style="left:612px;top:15px" width="12" height="12" viewBox="0 0 12 12"><path d="M1.5 4l4.5 4.5L10.5 4" fill="none" stroke="#c5c5c5" stroke-width="1.2"/></svg>
+<svg class="ic" style="left:651px;top:14px" width="12" height="12" viewBox="0 0 12 12"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" fill="none" stroke="#c5c5c5" stroke-width="1.2"/></svg>
+<span class="q">What does the user see while the chat history is loading?</span>
+<span class="rad on" style="top:97px"></span><span class="t" style="top:89px">Skeleton of the feed rows (Recommended)</span><span class="d" style="top:107px">Keeps the layout of the list; nothing jumps when the messages arrive.</span>
+<span class="rad" style="top:143px"></span><span class="t" style="top:135px">Spinner in the middle of the feed</span><span class="d" style="top:153px">Simpler, but the screen changes shape when the history appears.</span>
+<span class="rad" style="top:189px"></span><span class="t" style="top:181px">Ask the designer first</span><span class="d" style="top:199px">A placeholder stays in the code until there is an answer.</span>
+<span class="rad" style="top:227px"></span><span class="t" style="top:227px">Other</span>
+<span class="btn"><span><b style="position:static;font-weight:700;opacity:.6">1</b>&nbsp;&nbsp;Submit answers</span></span><span class="esc">Esc to cancel</span>
+</div>
+</body></html>

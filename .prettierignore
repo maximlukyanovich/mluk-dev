@@ -9,3 +9,7 @@ scripts/lib/agent-plugins.test.mjs
 
 # The kit stylesheet, kept verbatim so it diffs against the Design System artifact
 shared/ui/styles/kit.css
+
+# The content pictures' markup, measured to the pixel and kept as written
+scripts/pictures/**/*.html
+scripts/pictures/**/*.css

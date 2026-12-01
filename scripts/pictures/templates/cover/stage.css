@@ -1,0 +1,26 @@
+/* The cover stage, 1737×906 CSS px: background, caption with an arrow, blurred background windows. The centre is a question card or a chat panel. */
+@font-face{font-family:OSL;font-weight:300;src:url(../question-card/fonts/open-sans-latin-300-normal.woff2)}
+@font-face{font-family:OSL;font-weight:300;src:url(../chat-panel/fonts/open-sans-cyrillic-400-normal.woff2);unicode-range:U+0400-04FF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1737px;height:906px;background:radial-gradient(ellipse at 50% 45%,#3a3a3a 0%,#262626 55%,#1c1c1c 100%);color:#e8e8e8;position:relative;overflow:hidden;font-family:OSL,sans-serif}
+/* Caption and the arrow to the centre's top edge */
+.label{position:absolute;top:88px;width:100%;text-align:center;font-size:27px;font-weight:300;color:#d8d8d8;letter-spacing:.2px;z-index:3}
+.stem{position:absolute;left:867px;top:136px;width:2px;height:38px;background:#1e88e5;z-index:3}
+.dot{position:absolute;left:862px;top:170px;width:12px;height:12px;border-radius:50%;background:#1e88e5;z-index:3}
+/* A background window: blurred and turned so it does not compete with the centre */
+.bg{position:absolute;border-radius:14px;background:#2f2f2f;box-shadow:0 20px 60px rgba(0,0,0,.5);filter:blur(1.6px);opacity:.75;overflow:hidden}
+.bg.left{left:52px;top:158px;width:420px;height:495px;transform:perspective(1200px) rotateY(8deg)}
+.bg.right{left:1425px;top:225px;width:280px;height:400px;transform:perspective(1200px) rotateY(-10deg)}
+.lights{position:absolute;top:18px;left:20px;display:flex;gap:9px}.lights i{width:13px;height:13px;border-radius:50%;background:#5a5a5a;display:block}
+.lights.mac i:nth-child(1){background:#c0504d}.lights.mac i:nth-child(2){background:#c9a43a}.lights.mac i:nth-child(3){background:#5aa05a}
+/* Elements inside the windows */
+.side{position:absolute;left:22px;top:70px;width:40px}.side i{display:block;width:26px;height:26px;border-radius:6px;background:#4a4a4a;margin:0 0 26px}.side i.on{background:#1e5fa0}
+.bar{position:absolute;height:14px;border-radius:7px;background:#3d3d3d}
+.urlbar{position:absolute;left:110px;right:20px;top:14px;height:22px;border-radius:11px;background:#3a3a3a}
+.skel{position:absolute;border-radius:6px;background:linear-gradient(90deg,#383838,#434343,#383838)}
+.code{position:absolute;left:24px;top:70px;font:21px/41px "JetBrains Mono",Consolas,monospace;color:#8a8a8a;white-space:pre}
+.ok{color:#5aa05a}.warn{color:#c9a43a}.err{color:#c0504d}.key{color:#569cd6}.str{color:#ce9178}
+/* Centre */
+.center{position:absolute;z-index:2}
+.center.panel{left:342px;top:188px;border-radius:10px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55);border:1px solid #474747;transform-origin:0 0}
+.center.panel iframe{display:block;border:0;width:1052px}

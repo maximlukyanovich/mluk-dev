@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "node scripts/next.mjs start",
     "cv:pdf": "node scripts/cv-pdf.mjs",
+    "pictures": "node scripts/pictures/build.mjs",
     "lint": "eslint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

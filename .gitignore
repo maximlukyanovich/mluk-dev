@@ -63,3 +63,6 @@ docs/local/*
 
 # Playwright MCP output (snapshots, screenshots, console logs of live checks)
 /.playwright-mcp/
+
+# a template's single render (scripts/pictures/templates/*/render.mjs)
+/scripts/pictures/**/*.png

@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="stage.css">
+<style>
+/* The case picture's stage: the cover background without the caption and arrow, the panel nearly full width, windows peeking from the edges */
+body{width:1244px;height:var(--h)}
+.bg.left{left:26px;top:26px;width:380px;height:62%}
+.bg.right{left:auto;right:22px;top:108px;width:300px;height:52%;transform:perspective(1200px) rotateY(-10deg)}
+.bg.right .code{left:24px;right:22px;text-align:right}
+.center.panel{left:96px;top:56px}
+</style></head><body>
+<!-- Left: an editor window — title bar and sidebar -->
+<div class="bg left"><div class="lights"><i></i><i></i><i></i></div>
+<div class="side"><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div></div>
+<!-- Right: a terminal — worktree and slices -->
+<div class="bg right"><div class="lights mac"><i></i><i></i><i></i></div><div class="code">new branch <span class="ok">✓</span>
+worktree <span class="ok">✓</span>
+slice 1 <span class="ok">✓</span>
+slice 2 <span class="warn">○</span></div></div>
+<div class="center panel"><iframe></iframe></div>
+<script>
+const q = new URLSearchParams(location.search), h = +q.get("h");
+document.querySelector("iframe").src = q.get("panel");
+document.querySelector("iframe").style.height = h + "px";
+document.body.style.setProperty("--h", h + 56 + 72 + "px");
+</script>
+</body></html>

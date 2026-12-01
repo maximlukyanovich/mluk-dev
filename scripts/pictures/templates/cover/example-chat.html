@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="stage.css"></head><body>
+<!-- Background, left: a tracker task window (bars of text) -->
+<div class="bg left"><div class="lights"><i></i><i></i><i></i></div>
+<div class="bar" style="left:24px;top:70px;width:160px;height:18px;background:#454545"></div>
+<div class="bar" style="left:24px;top:115px;width:340px"></div><div class="bar" style="left:24px;top:145px;width:300px"></div><div class="bar" style="left:24px;top:175px;width:320px"></div>
+<div class="bar" style="left:24px;top:235px;width:120px;background:#454545"></div>
+<div class="bar" style="left:24px;top:270px;width:280px"></div><div class="bar" style="left:24px;top:300px;width:330px"></div><div class="bar" style="left:24px;top:330px;width:200px"></div></div>
+<!-- Background, right: a terminal with git -->
+<div class="bg right"><div class="lights mac"><i></i><i></i><i></i></div><div class="code">$ git switch
+  -c feature/…
+<span class="ok">✓</span> worktree
+<span class="ok">✓</span> slice 1
+<span class="warn">○</span> slice 2</div></div>
+<div class="label">One phase, one session. The next prompt is ready.</div><div class="stem"></div><div class="dot"></div>
+<!-- Centre: the chat panel. The iframe's height = the body height in the panel's file; the scale keeps the centre within 880 px of height -->
+<div class="center panel" style="transform:scale(.92);left:384px"><iframe src="../chat-panel/example-thread-en.html" style="height:556px"></iframe></div>
+</body></html>

@@ -19,15 +19,16 @@ pnpm dev          # http://localhost:3000
 The port of `pnpm dev` and `pnpm start` is `PORT` in `.env.local` (see
 `.env.example`); a `PORT` in the environment wins.
 
-| Script                              | What it does                                                 |
-| ----------------------------------- | ------------------------------------------------------------ |
-| `pnpm lint`                         | ESLint                                                       |
-| `pnpm format` / `pnpm format:check` | Prettier, with the Tailwind class-order plugin               |
-| `pnpm typecheck`                    | `next typegen && tsc --noEmit`                               |
-| `pnpm test`                         | Vitest over the app, then Node's test runner over `scripts/` |
-| `pnpm build`                        | Production build                                             |
-| `pnpm validate`                     | All of the above — the gate before a pull request            |
-| `pnpm cv:pdf [baseUrl]`             | Print the CV of a running site into `public/cv/*.pdf`        |
+| Script                              | What it does                                                                            |
+| ----------------------------------- | --------------------------------------------------------------------------------------- |
+| `pnpm lint`                         | ESLint                                                                                  |
+| `pnpm format` / `pnpm format:check` | Prettier, with the Tailwind class-order plugin                                          |
+| `pnpm typecheck`                    | `next typegen && tsc --noEmit`                                                          |
+| `pnpm test`                         | Vitest over the app, then Node's test runner over `scripts/`                            |
+| `pnpm build`                        | Production build                                                                        |
+| `pnpm validate`                     | All of the above — the gate before a pull request                                       |
+| `pnpm cv:pdf [baseUrl]`             | Print the CV of a running site into `public/cv/*.pdf`                                   |
+| `pnpm pictures [case.html…]`        | Build the case pictures into `content/projects/*/*.webp` (`scripts/pictures/README.md`) |
 
 The CV PDFs are committed. After editing `content/cv/`, print them again —
 `pnpm test` fails until you do:

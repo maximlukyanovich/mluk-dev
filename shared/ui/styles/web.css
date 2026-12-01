@@ -79,6 +79,12 @@
   .mk-fade-in[data-pending] {
     opacity: 0;
   }
+  /* web-only: in the full-size view the picture is its own placeholder —
+     its frame is the dialog — so it stays visible while pending, its ph
+     fill pulsing in the box its width and height reserve (kit.css). */
+  .mk-lightbox .mk-fade-in[data-pending] {
+    opacity: 1;
+  }
 }
 
 /* web-only: list markers in article text. Tailwind's preflight sets

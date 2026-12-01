@@ -20,7 +20,8 @@ mluk.dev — a personal site. The first wave is the blog with RSS, About/CV
 (with a PDF), Projects and Contact; the second wave adds comments (Giscus),
 likes (Upstash Redis), share links, `/now`, `/uses`, notes, search and a
 newsletter. One repository, no siblings. The site is bilingual (en, ru) and
-deploys to Vercel from `main`. No phase restriction: production code may be
+deploys to Vercel from `main` — what is connected and what waits for launch:
+`docs/deployment.md`, Status. No phase restriction: production code may be
 written now.
 
 ## 2. Commands
@@ -78,7 +79,8 @@ database; Vercel hosting with Cloudflare DNS.
   comes from the en and ru dictionaries; none is written into JSX or metadata.
   Both dictionaries change in the same commit.
 - **Branches** — `feature/* → main`, `main` takes pull requests only; Vercel's
-  preview deployment of the pull request is the staging check.
+  preview deployment of the pull request is the staging check, open to the
+  owner signed in to Vercel (`docs/deployment.md`).
 - **Commits** — preset `gitmoji-conventional`, by the `mluk-repo:commit-conventions`
   skill; git safety by `mluk-repo:git-safety`; PRs by `mluk-repo:pr-conventions`.
 - **Formatting and lint** — `[lint]` Prettier and ESLint decide; their output
@@ -131,7 +133,8 @@ conflict between two sources, show it to the owner — never pick one silently.
   returns every segment below it, and a locale with none of its pages gets a
   `__none__` placeholder its page turns into `notFound()`: an empty list fails
   the build. An unknown slug, tag or page gets the localized 404 page with
-  `noindex` under HTTP 200: the shell is sent before the check.
+  `noindex` — under HTTP 404 on Vercel, under HTTP 200 from a local
+  `next start`: the shell is sent before the check.
 - **The hidden previous page.** After a client navigation Next keeps the
   previous page in the DOM inside `<Activity mode="hidden">`, so an `id` can
   appear twice; the visible page comes first. Its React state and DOM live
@@ -236,8 +239,9 @@ conflict between two sources, show it to the owner — never pick one silently.
   - _Git hooks, commitlint_ — the commit format is an agreement;
     `/mluk-repo:commit` runs the targeted checks. Add them when a commit gets
     past the agreement.
-  - _CI_ — the gate runs locally. Add a workflow when a second contributor
-    arrives or a red `main` reaches Vercel.
+  - _CI_ — the gate runs locally; Vercel's check on a pull request is its
+    build alone. Add a workflow when a second contributor arrives or a red
+    `main` reaches Vercel.
   - _Gate fingerprinting and the heavy-run lock_ — each part of the gate reads
     nearly the whole tree, and Vitest runs the app's suite in under a second.
     Revisit when the suite takes longer than the build.

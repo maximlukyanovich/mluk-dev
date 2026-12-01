@@ -10,11 +10,11 @@ both.
 - platform: `github` with `gh`
 - remote account: `personal`
 - base branch: `main`
-- chain: `feature/* → main` — one author; Vercel's preview deployment of each pull request is the staging step, so no `develop`
+- chain: `feature/* → main` — one author; Vercel's preview deployment of each pull request is the staging step (`docs/deployment.md`, Status), so no `develop`
 - protected: `main`
 - upstream: none
 - validate: `pnpm validate`
-- full gate: `local` — no CI
+- full gate: `local` — no CI; Vercel's check on a pull request is its build alone
 - commit preset: `gitmoji-conventional` — an agreement, no commit-msg hook
 - commit confirm: `ask`
 - merge method: `merge`
@@ -42,13 +42,13 @@ Shared configuration (`package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`,
 - roadmap: none yet — the waves are in `AGENTS.md` §1
 - techdebt: none yet
 
-| Change                               | Document                                              |
-| ------------------------------------ | ----------------------------------------------------- |
-| A command, script or dependency rule | `AGENTS.md` §2, `README.md` «Getting started»         |
-| A new top-level path or import rule  | `AGENTS.md` §3                                        |
-| A convention or working agreement    | `AGENTS.md` §4 or §6                                  |
-| A plugin, command, hook or layer     | `AGENTS.md` §7, `.claude/COMMANDS.md`                 |
-| Deployment, domain, DNS              | `docs/README.md` (a deployment page, when one exists) |
+| Change                               | Document                                                        |
+| ------------------------------------ | --------------------------------------------------------------- |
+| A command, script or dependency rule | `AGENTS.md` §2, `README.md` «Getting started»                   |
+| A new top-level path or import rule  | `AGENTS.md` §3                                                  |
+| A convention or working agreement    | `AGENTS.md` §4 or §6                                            |
+| A plugin, command, hook or layer     | `AGENTS.md` §7, `.claude/COMMANDS.md`                           |
+| Deployment, domain, DNS              | `docs/deployment.md`, its Status when what is connected changes |
 
 ## Task
 

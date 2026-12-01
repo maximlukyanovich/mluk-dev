@@ -9,6 +9,19 @@ Cloudflare, the registration stays with the registrar (Hostinger).
 | A pull request          | A preview deployment of its branch, linked from the PR; `noindex` always |
 | Need to undo            | Vercel → Deployments → the last good one → Instant Rollback              |
 
+## Status
+
+The one place that says what is connected; `AGENTS.md`, the project profile
+and `README.md` point here. Checked live on 2026-12-01.
+
+- **Working:** the Vercel project; production from `main` at
+  `https://mluk.dev` (a Let's Encrypt certificate, functions in `fra1`);
+  `www.mluk.dev` → `mluk.dev`, 308; a preview and a Vercel check on every
+  pull request; the zone on Cloudflare, DNS only.
+- **Not yet:** indexing — `ALLOW_INDEXING` waits for launch (below), so every
+  response is `noindex`. Analytics and search-engine verification are
+  queued, not started.
+
 ## Vercel project
 
 Imported from GitHub (`maximlukyanovich/mluk-dev`); the GitHub App sees this

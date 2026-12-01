@@ -1,6 +1,6 @@
 /*
  * kit.css — the kit's project/components/bundle.css, verbatim from its line 2
- * on (version 1795900975-771a, 2026-11-29). Line 1, the Google Fonts @import,
+ * on (version 1796148180-30bf, 2026-12-01). Line 1, the Google Fonts @import,
  * is dropped: next/font serves the same families (shared/ui/fonts.ts).
  * Prettier skips this file so it stays diffable against the kit:
  *   diff <(tail -n +2 bundle.css) <(tail -n +9 kit.css)
@@ -316,6 +316,13 @@ dialog.mk-lightbox::backdrop { background: color-mix(in oklab, var(--bg) 92%, tr
 html:has(dialog.mk-lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; }
 @keyframes mk-fade { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { dialog.mk-lightbox[open] { animation: none; } }
+@media (max-width: 640px) { dialog.mk-lightbox { padding-inline: 8px; } }
+/* Loading: a picture still loading (img[data-pending], set by the app's script) leaves its frame the ph placeholder, pulsing; the first screen's cover keeps a still one. */
+:is(.mk-figure-zoom, .mk-card-media, .mk-embed-frame):has(> img[data-pending]), .mk-lightbox img[data-pending] { background-color: var(--ph); }
+.mk-lightbox img[data-pending] { width: 100%; }
+.mk-figure-cover img { background-color: var(--ph); }
+@keyframes mk-ph-pulse { 50% { background-color: color-mix(in oklab, var(--ph) 50%, transparent); } }
+@media (prefers-reduced-motion: no-preference) { :is(.mk-figure-zoom, .mk-card-media, .mk-embed-frame):has(> img[data-pending]), .mk-lightbox img[data-pending] { animation: mk-ph-pulse 1.6s ease-in-out infinite; } }
 
 /* ── Embed: a YouTube or Vimeo video behind a facade; the player loads on click ── */
 .mk-embed { margin: 24px 0 0; }

@@ -6,6 +6,7 @@ import type { CSSProperties } from "react";
 import type { Dictionary } from "@/shared/i18n/dictionaries";
 import { buttonVariants } from "@/shared/ui/button";
 import { ExternalLink } from "@/shared/ui/external-link";
+import { FadeImage } from "@/shared/ui/fade-image";
 import { Feat } from "@/shared/ui/feat";
 
 import type { Project } from "../lib/types";
@@ -117,13 +118,25 @@ export function ProjectCard({
   );
   const media = project.cover ? (
     <span className="mk-card-media">
-      <Image
-        src={project.cover}
-        alt=""
-        fill
-        sizes={coverSizes[variant]}
-        loading={eager ? "eager" : "lazy"}
-      />
+      {/* A first-screen cover shows as it arrives: a fade would hold back
+          the page's largest paint. */}
+      {eager ? (
+        <Image
+          src={project.cover}
+          alt=""
+          fill
+          sizes={coverSizes[variant]}
+          loading="eager"
+        />
+      ) : (
+        <FadeImage
+          src={project.cover}
+          alt=""
+          fill
+          sizes={coverSizes[variant]}
+          loading="lazy"
+        />
+      )}
     </span>
   ) : (
     <span className="mk-card-media" aria-hidden="true">

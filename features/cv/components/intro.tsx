@@ -4,7 +4,6 @@ import type { Dictionary } from "@/shared/i18n/dictionaries";
 import { localePath, type Locale } from "@/shared/i18n/locales";
 import { buttonVariants } from "@/shared/ui/button";
 
-import { cvPdfPath } from "../lib/pdf";
 import type { Profile } from "../lib/types";
 import { ProfileLinks } from "./profile-links";
 
@@ -44,13 +43,12 @@ export function Intro({ locale, profile, copy, newTab }: IntroProps) {
           >
             {copy.readBlog} <span aria-hidden="true">↗</span>
           </Link>
-          <a
+          <Link
             className={buttonVariants({ variant: "secondary" })}
-            href={cvPdfPath(locale)}
-            download
+            href={localePath(locale, "/cv")}
           >
-            {copy.cvPdf}
-          </a>
+            {copy.cv}
+          </Link>
         </div>
         <ProfileLinks label={copy.profiles} newTab={newTab} />
       </div>

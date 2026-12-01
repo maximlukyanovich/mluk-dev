@@ -3,11 +3,11 @@ import type { ComponentProps, ReactNode } from "react";
 
 import type { Dictionary } from "@/shared/i18n/dictionaries";
 import { ExternalLink } from "@/shared/ui/external-link";
+import { FadeImage } from "@/shared/ui/fade-image";
 
 import { videoUrls, type VideoService } from "../lib/embed";
 import { videoPoster } from "../lib/video-poster";
 import { EmbedPlayer } from "./embed-player";
-import { FadeImage } from "./fade-image";
 import { ZoomableFigure } from "./zoomable-figure";
 
 type Copy = Dictionary["media"];

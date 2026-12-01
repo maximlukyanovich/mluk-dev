@@ -12,10 +12,14 @@ export function proxy(request: NextRequest) {
     search: request.nextUrl.search,
     cookie: request.cookies.get(localeCookie)?.value,
     acceptLanguage: request.headers.get("accept-language"),
+    userAgent: request.headers.get("user-agent"),
   });
 
   if ("redirect" in decision) {
     return NextResponse.redirect(new URL(decision.redirect, request.url), 307);
+  }
+  if ("rewrite" in decision) {
+    return NextResponse.rewrite(new URL(decision.rewrite, request.url));
   }
 
   const response = NextResponse.next();

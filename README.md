@@ -4,7 +4,7 @@ A personal site in English and Russian, built with Next.js 16 (App Router,
 Cache Components), React 19 and Tailwind 4, hosted on Vercel. The first wave:
 a blog with RSS, About/CV, Projects and Contact, with content in git. Visiting
 `/` redirects to `/en` or `/ru` by the remembered choice, then the
-browser's language.
+browser's language; a link-preview bot gets that page at `/` itself.
 
 ## Getting started
 

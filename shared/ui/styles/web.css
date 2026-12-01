@@ -67,9 +67,10 @@
   scroll-margin-top: calc(12px + var(--header-reach, 0px));
 }
 
-/* web-only: a picture in a post fades in once it has loaded (owner,
-   2026-11-21) — opacity only, over duration-base. Hydration marks one still
-   loading as pending and its load or error clears the mark (features/blog
+/* web-only: a picture in a post, and a project card's cover below the
+   first screen, fades in once it has loaded (owner, 2026-11-21 and
+   2026-12-01) — opacity only, over duration-base. Hydration marks one still
+   loading as pending and its load or error clears the mark (shared/ui
    FadeImage), so without scripts — or with a chunk that failed — and under
    reduced motion, pictures show as they arrive. */
 @media (prefers-reduced-motion: no-preference) {

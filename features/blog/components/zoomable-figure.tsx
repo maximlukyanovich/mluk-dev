@@ -4,7 +4,7 @@ import { Maximize2, X } from "lucide-react";
 import type { StaticImageData } from "next/image";
 import { useLayoutEffect, useRef } from "react";
 
-import { FadeImage } from "./fade-image";
+import { FadeImage } from "@/shared/ui/fade-image";
 
 type ZoomableFigureProps = {
   src: StaticImageData;

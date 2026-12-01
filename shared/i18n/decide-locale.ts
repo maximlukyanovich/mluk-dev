@@ -15,11 +15,15 @@ export type LocaleRequest = {
   cookie?: string;
   /** The raw `Accept-Language` header, if any. */
   acceptLanguage?: string | null;
+  /** The raw `User-Agent` header, if any. */
+  userAgent?: string | null;
 };
 
 export type LocaleDecision =
   /** Send the visitor to the same path under a locale (307). */
   | { redirect: string }
+  /** Serve the same path under a locale in place, the URL kept. */
+  | { rewrite: string }
   /** Serve the path; remember its locale when the cookie says otherwise. */
   | { next: true; setCookie?: Locale };
 
@@ -27,13 +31,15 @@ export type LocaleDecision =
  * What the proxy does with a request. A path with a locale prefix is served
  * and its locale becomes the remembered one; a path without one is redirected
  * under the remembered locale, else the best `Accept-Language` match, else
- * the default.
+ * the default. A link-preview bot gets that page in place: Telegram's does
+ * not follow the redirect and shows no preview of a bare `mluk.dev`.
  */
 export function decideLocale({
   pathname,
   search = "",
   cookie,
   acceptLanguage,
+  userAgent,
 }: LocaleRequest): LocaleDecision {
   const prefixed = pathLocale(pathname);
   if (prefixed) {
@@ -45,8 +51,20 @@ export function decideLocale({
   const locale = hasLocale(cookie)
     ? cookie
     : (negotiate(acceptLanguage) ?? defaultLocale);
-  return { redirect: localePath(locale, pathname) + search };
+  const target = localePath(locale, pathname) + search;
+  return userAgent && previewBot.test(userAgent)
+    ? { rewrite: target }
+    : { redirect: target };
 }
+
+/**
+ * Link-preview services, which read a page's Open Graph tags for a card.
+ * Search crawlers are not here: they follow the redirect, and the locale's
+ * page carries the canonical URL. Next's own bot list is internal, holds the
+ * crawlers and lacks Telegram and Viber.
+ */
+const previewBot =
+  /TelegramBot|WhatsApp|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|Discordbot|vkShare|SkypeUriPreview|redditbot|Pinterestbot|Viber|Iframely|Embedly|Mastodon|Bluesky|Cardyb/i;
 
 /**
  * The supported locale an `Accept-Language` header prefers most: entries by

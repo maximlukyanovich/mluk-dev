@@ -17,8 +17,15 @@ describe("contactPageJsonLd", () => {
           "https://www.linkedin.com/in/mlukyanovich",
           "https://github.com/maximlukyanovich",
         ],
+        email: "hello@mluk.dev",
       },
     });
+  });
+
+  it("leaves the email out without an address", () => {
+    expect(contactPageJsonLd("en", null).mainEntity).not.toHaveProperty(
+      "email",
+    );
   });
 
   it("gives the email once there is a real address", () => {

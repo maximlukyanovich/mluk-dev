@@ -130,14 +130,15 @@ describe("the content", () => {
     );
   });
 
-  it("shows Telegram, LinkedIn and GitHub while the rest have no address", () => {
+  it("shows Email, Telegram, LinkedIn and GitHub while the rest have no address", () => {
     for (const locale of ["en", "ru"] as const) {
       expect(
         visibleChannels(locale).map(({ id, number }) => [id, number]),
       ).toEqual([
-        ["telegram", 1],
-        ["linkedin", 2],
-        ["github", 3],
+        ["email", 1],
+        ["telegram", 2],
+        ["linkedin", 3],
+        ["github", 4],
       ]);
     }
   });

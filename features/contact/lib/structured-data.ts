@@ -8,10 +8,10 @@ import {
   type ChannelId,
 } from "@/shared/lib/site";
 
-// Widened: `channels` holds the literal `null` until the address is chosen.
+// Widened: a channel's `href` is the literal `null` while it has no address.
 const known: Readonly<Record<ChannelId, Channel>> = channels;
 
-/** The owner's address for JSON-LD: none while it is a placeholder. */
+/** The owner's address for JSON-LD: none while the email has no link. */
 const ownerAddress = known.email.href?.replace(/^mailto:/, "") ?? null;
 
 /**

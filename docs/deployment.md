@@ -12,12 +12,14 @@ Cloudflare, the registration stays with the registrar (Hostinger).
 ## Status
 
 The one place that says what is connected; `AGENTS.md`, the project profile
-and `README.md` point here. Checked live on 2026-12-01.
+and `README.md` point here. Checked live on 2026-12-01, mail on 2026-12-02.
 
 - **Working:** the Vercel project; production from `main` at
   `https://mluk.dev` (a Let's Encrypt certificate, functions in `fra1`);
   `www.mluk.dev` → `mluk.dev`, 308; a preview and a Vercel check on every
-  pull request; the zone on Cloudflare, DNS only.
+  pull request; the zone on Cloudflare, DNS only; mail to `hello@mluk.dev`,
+  received only, through Cloudflare Email Routing — any other address on the
+  domain is refused (Mail, below).
 - **Not yet:** indexing — `ALLOW_INDEXING` waits for launch (below), so every
   response is `noindex`. Analytics and search-engine verification are
   queued, not started.
@@ -60,19 +62,47 @@ In Vercel → Settings → Domains:
 The zone `mluk.dev` on the Free plan; the registrar points at Cloudflare's two
 nameservers.
 
-| Name  | Type    | Value                    | Proxy    |
-| ----- | ------- | ------------------------ | -------- |
-| `@`   | `A`     | the address Vercel shows | DNS only |
-| `www` | `CNAME` | the target Vercel shows  | DNS only |
+| Name                  | Type    | Value                                             | Proxy    |
+| --------------------- | ------- | ------------------------------------------------- | -------- |
+| `@`                   | `A`     | the address Vercel shows                          | DNS only |
+| `www`                 | `CNAME` | the target Vercel shows                           | DNS only |
+| `@`                   | `MX` ×3 | `route1`–`route3.mx.cloudflare.net`               | DNS only |
+| `@`                   | `TXT`   | SPF: `v=spf1 include:_spf.mx.cloudflare.net ~all` | DNS only |
+| `cf2024-1._domainkey` | `TXT`   | DKIM, the key Email Routing shows                 | DNS only |
+| `_dmarc`              | `TXT`   | `v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s`  | DNS only |
 
-- Values come from the Vercel domain page, not from memory: Vercel gives
-  projects their own targets.
+- Values come from the Vercel domain page and Email Routing, not from
+  memory: Vercel gives projects their own targets, and Email Routing writes
+  and locks its own MX, SPF and DKIM records.
 - **DNS only** (grey cloud): Vercel is a CDN already, and Cloudflare's proxy
-  in front of it breaks Vercel's certificates.
+  in front of it breaks Vercel's certificates; mail cannot go through the
+  proxy at all. The dashboard's banner asking to proxy the records does not
+  apply.
 - No CAA record: without one any CA may issue, Let's Encrypt among them,
   which Vercel's certificates come from.
-- No mail records yet. Mail on the domain (Cloudflare Email Routing) adds
-  MX, SPF, DKIM and DMARC as DNS only.
+
+## Mail
+
+`hello@mluk.dev` — the address the site and the CV's PDF publish
+(`ownerEmail` in `shared/lib/site.ts`) — receives mail only.
+
+- **Cloudflare Email Routing** (Email → Email Routing → `mluk.dev`) forwards
+  it to the owner's personal mailbox, a verified destination address. The
+  personal address is never published, here included.
+- **One rule, catch-all disabled**: mail to any other address on the domain
+  is refused, so a guessed or harvested address gets nowhere.
+- **Nothing is sent from the domain**: replies go from the personal mailbox.
+  That is why DMARC is `p=reject` from the start — no legitimate mail can
+  fail it, and mail forged as `@mluk.dev` is rejected. No `rua`: the reports
+  would only list forgeries. Sending from the domain later needs a sender
+  with DKIM on `mluk.dev` first (Cloudflare Email Sending sends only to
+  verified addresses on the Free plan), with DMARC at `p=none` until its
+  mail passes.
+- **Changing the address** — after spam, say: a new routing rule first,
+  then `ownerEmail` and `pnpm cv:pdf` in one commit, then the old rule
+  removed once the deployment is live.
+- **Check:** Email Routing → Activity log shows each message forwarded or
+  refused; `dig MX mluk.dev @1.1.1.1` and `dig TXT _dmarc.mluk.dev @1.1.1.1`.
 
 ## Indexing before launch
 

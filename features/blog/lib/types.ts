@@ -7,6 +7,11 @@ export type PostMeta = {
   date: string;
   updated?: string;
   tags: string[];
+  /**
+   * A `.webp` file in the post's folder, by name: the picture the post shows
+   * outside its article (`cardPicture`). Open Graph keeps the generated one.
+   */
+  cover?: string;
 };
 
 /** A section of a post: an h2 with the id `rehype-slug` gives it. */

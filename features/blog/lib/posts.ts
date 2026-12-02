@@ -4,9 +4,11 @@ import path from "node:path";
 import matter from "gray-matter";
 import { CORE_SCHEMA, load } from "js-yaml";
 
+import projectsEn from "@/content/projects/en.json";
+import projectsRu from "@/content/projects/ru.json";
 import { hasLocale, locales, type Locale } from "@/shared/i18n/locales";
 
-import { excerpt } from "./excerpt";
+import { excerpt, type ProjectName } from "./excerpt";
 import { parseFrontmatter, tagPattern } from "./frontmatter";
 import { headings } from "./headings";
 import { parseBody } from "./markdown";
@@ -23,6 +25,22 @@ export const postsDir = path.join(process.cwd(), "content", "posts");
  * template with no file to match.
  */
 export const templateDir = path.join(postsDir, "_template");
+
+const projectsContent: Record<
+  Locale,
+  { projects: readonly { slug: string; name: string }[] }
+> = { en: projectsEn, ru: projectsRu };
+
+/**
+ * A project's name for the excerpt's `<Project slug>`, read from the content:
+ * the blog may not import `features/projects`. Whether the slug is published
+ * in the locale is the projects' content test.
+ */
+const projectName =
+  (locale: Locale): ProjectName =>
+  (slug) =>
+    projectsContent[locale].projects.find((project) => project.slug === slug)
+      ?.name;
 
 /** Slugs that would shadow a route under `/writing/` (`page/2`, `tag/x`). */
 export const reservedSlugs: readonly string[] = ["page", "tag"];
@@ -99,6 +117,14 @@ export function buildPosts(sources: readonly PostSource[]): Post[] {
 
     const { data, content } = matter(source, { engines: { yaml } });
     const meta = parseFrontmatter(data, file);
+    if (
+      meta.cover !== undefined &&
+      !existsSync(path.join(path.dirname(file), meta.cover))
+    ) {
+      throw new Error(
+        `${file}: frontmatter \`cover\` ${meta.cover} is not in the post's folder`,
+      );
+    }
     let tree;
     try {
       tree = parseBody(content);
@@ -111,7 +137,7 @@ export function buildPosts(sources: readonly PostSource[]): Post[] {
       ...meta,
       slug,
       locale,
-      excerpt: excerpt(tree),
+      excerpt: excerpt(tree, undefined, projectName(locale)),
       readingTime: readingTime(tree),
       headings: headings(tree),
     };

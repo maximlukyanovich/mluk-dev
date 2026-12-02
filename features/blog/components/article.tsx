@@ -1,12 +1,10 @@
+import type { MDXComponents } from "mdx/types";
+
 import type { Dictionary } from "@/shared/i18n/dictionaries";
 import { localePath, type Locale } from "@/shared/i18n/locales";
 import { Breadcrumbs } from "@/shared/ui/breadcrumbs";
-import { ogSize } from "@/shared/ui/og-cover";
 import { PrevNext } from "@/shared/ui/prev-next";
 
-import Image from "next/image";
-
-import { coverPath } from "../lib/cover";
 import { getPosts, postLocales } from "../lib/posts";
 import type { Post } from "../lib/types";
 import { AuthorBox, type Author } from "./author-box";
@@ -25,6 +23,8 @@ type ArticleProps = {
   dictionary: Dictionary;
   /** From the CV; the article links to it. */
   author: Omit<Author, "href">;
+  /** The text's elements another section draws (`PostBody`). */
+  slots?: MDXComponents;
 };
 
 /**
@@ -39,6 +39,7 @@ export async function Article({
   locale,
   dictionary,
   author,
+  slots,
 }: ArticleProps) {
   const copy = dictionary.article;
   const writing = localePath(locale, "/writing");
@@ -106,24 +107,15 @@ export async function Article({
         )}
 
         <div className="mt-9 wide:col-start-2 wide:row-start-2 wide:mt-10">
+          {/* The text starts at once: the generated cover is the Open Graph
+              picture only, and a picture before the first paragraph is a
+              Figure in the MDX (owner, 2026-12-02). */}
           <div className="mk-prose mk-prose-numbered">
-            {/* The cover is the post's Open Graph picture (kit Figure, OgCover):
-                at the top, eager, since it is the first screen's image. */}
-            <figure className="mk-figure mk-figure-cover">
-              <Image
-                src={coverPath(locale, post.slug)}
-                alt={post.title}
-                width={ogSize.width}
-                height={ogSize.height}
-                sizes="(min-width: 790px) 740px, 100vw"
-                loading="eager"
-                fetchPriority="high"
-              />
-            </figure>
             <PostBody
               slug={post.slug}
               locale={locale}
               dictionary={dictionary}
+              slots={slots}
             />
           </div>
           <PostTags

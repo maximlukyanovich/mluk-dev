@@ -1,0 +1,93 @@
+---
+title: "Where an agent's mistake stays silent"
+description: "Which decisions I leave to the agent, which it must bring to me, and how that line is written into its instructions."
+date: 2026-12-02
+tags: [ai-agents, claude-code, workflow]
+cover: ./flow-step.en.webp
+---
+
+import anythingToAdd from "./anything-to-add.en.webp";
+import chatLoading from "./chat-loading.en.webp";
+import flowStep from "./flow-step.en.webp";
+
+An agent that writes most of the code doesn't tell you where it didn't know something. It fills a gap in the requirements with a decision of its own, and in the report that decision sounds as confident as everything else. Checking every line after it makes no sense: it would be faster to write the code myself. So when I set up work with an agent on a project, I start not with "how do I check it" but with "which of its mistakes will surface without me".
+
+## Mistakes that surface on their own
+
+Most mistakes in code are caught by tests, as long as the tests check the decision rather than what a mock returned, and are written before the work is declared done. A miss in the interface shows the first time the screen opens, and the agent can be the first to look. My instructions have it open the screen in a real browser, at phone and desktop width, in both themes, and bring every state into view: a slow network for loading, a broken request for an error, an empty account for the empty screen.
+
+I leave to the agent the decisions whose mistakes a check will catch. When there are several reasonable options, it picks one and names the others, and I can change my mind without losing anything: a mistake would have shown up in a check, not in front of a user.
+
+## Silent mistakes
+
+Worse are the mistakes that get past the tests, the eye and even review. I distinguish three main kinds:
+
+| What                      | Why it won't surface                                                                             | What I require from the agent                                            |
+| ------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| Outdated knowledge        | the old approach works and passes the usual checks                                               | versions and APIs from current documentation, not from memory            |
+| A gap in the requirements | a test checks only what someone thought of when writing it                                       | notice that there is a choice and bring options with a recommendation    |
+| A gap in the design       | the mockup is drawn at the moment when everything has already arrived and been entered correctly | don't implement what isn't in the mockup; leave the decision to a person |
+
+Outdated knowledge is the most insidious, because to the agent it isn't a mistake. For a while my agent confidently relied on what it knew about the previous version of Next.js, and the code it wrote that way built, ran and passed the tests. Now the framework itself accounts for this: when the dev server starts, Next.js 16 adds a block to the agent's instructions that warns about exactly that.
+
+```md title="AGENTS.md"
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all
+differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/`
+[...] before writing any code. Heed deprecation notices.
+```
+
+With a gap in the requirements, tests help only partly. My rules make a test mandatory where a mistake is costly and quiet: money, data written or deleted, access, logic that branches on its input. But a test pins down a decision that has already been made, and if nobody formulated the rule, the agent will make it up and write a green test for it as well. So on the backend of my own project I asked the agent not to close such places but to look for them: where behaviour isn't described, where there are two reasonable options, where an edge case is left without an answer.
+
+## How it's written into the instructions
+
+Telling the agent "ask if anything is unclear" doesn't work: to the agent, almost everything is clear. What works is a procedure that runs before the plan and sets the shape of a question. Here is part of it from <Project slug="agent-tools" />, my library of Claude Code plugins:
+
+```md title="plugins/mluk-repo/skills/kickoff/SKILL.md"
+2. **Explore before asking.** Everything visible from code, config, git history
+   and the design source is not a question. [...] Verify library versions
+   and APIs through the docs tool rather than memory. [...]
+
+3. **Ask what the code cannot answer** — with the questionnaire tool, not as
+   prose in chat:
+   - **The recommendation goes first and is marked** `(Recommended)`. [...]
+   - **At most four questions a round.** [...]
+   - **A closing "anything to add?" question ends the first round, always.** [...]
+```
+
+Each point closes a specific problem. Explore first, so that questions whose answer is already in the code never reach me. The recommendation first, so that answering takes one click when I agree, and so that the agent can't ask without having thought it through. No more than four a round, because a wall of fifteen questions gets answered without reading. And the closing question is there because some requirements exist only in my head, and without it I would have to interrupt the work to add them.
+
+<Figure
+  src={anythingToAdd}
+  alt="The agent's question window on the last tab of a round, after Loading and Errors: “Anything to add before I write the plan?” with the options “No, all covered” and “Yes, I'll describe it in chat”"
+  caption="Before the plan, room for what the code can't show."
+/>
+
+## An example: a step the mockup doesn't have
+
+Design gaps show best how a silent mistake happens, because they are easy to miss in review. Leave an agent's work unattended and approve everything without looking, and it may build an entire step of a flow that exists in neither the design nor the spec. Once, the payment mockup had only a line saying the address is entered on the next step, and the step itself wasn't there. The agent assembled it from the fields of a neighbouring screen, and the step looked so natural that the question "who decided this?" might never have come up.
+
+<Figure
+  src={flowStep}
+  alt="Three screens of a checkout: the mockup's Payment, with the line “Delivery address is entered on the next step”, and Order placed; between them a Delivery address step that is not in the mockup, assembled by the agent from the fields of a neighbouring screen"
+  caption="One line in the mockup became a whole step in the code."
+/>
+
+The same happens with individual states, only less visibly: on the projects I worked on, what mockups most often lacked was loading and validation errors.
+
+The frontend rule requires every screen that fetches data to have all its states: default, loading, empty and error. And if the design doesn't draw one of them, it is a question for the designer and a placeholder built from existing components, named in the task report. The rule gave more than I expected: the agent checks every screen against every scenario that follows from it, and the gaps in a mockup surface at the planning stage, as a list of questions with proposed answers, rather than in testing, where each of them would send the task back.
+
+<Figure
+  src={chatLoading}
+  alt="The agent's question “What does the user see while the chat history is loading?”: a skeleton of the feed rows is recommended, a spinner in the middle of the feed and asking the designer first are the other options"
+  caption="Not in the mockup. The agent asks."
+/>
+
+On each such item the decision stays with a person: ask the designer, accept the proposed option as a conscious departure from the mockup, or leave a placeholder until there's an answer.
+
+## What stays with a person
+
+A question with a ready recommendation costs a minute. A silent mistake costs a returned task if a tester finds it, and more if a user does. So I understand control over an agent not as checking everything but as marking out the ground: where the agent decides on its own because a check will catch its mistake, and where it must stop because nothing will. Only someone who knows the technology and the product can draw that line. Experience is now needed less for writing code than for knowing where the agent should stop.
+
+The rules from this article live in my two libraries of Claude Code plugins: <Project slug="agent-tools" /> for personal projects and <Project slug="work-agent-tools" /> for team projects with an issue tracker. The questions before the plan are in both; the screen rules and the browser check are in agent-tools' `mluk-fe` plugin.

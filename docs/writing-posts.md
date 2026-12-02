@@ -2,8 +2,9 @@
 
 A post is a folder under `content/posts/` with one MDX file per locale. Start
 one by copying `content/posts/_template/` to `content/posts/<slug>/`. The
-reference post `content/posts/post-elements/` uses every element below; copy
-from its source.
+reference `content/posts/_elements/` uses every element below; copy from its
+source. Like the template, it is not published: the build compiles it, and a
+test checks its frontmatter.
 
 ## Files
 
@@ -18,7 +19,8 @@ content/posts/<slug>/
   Latin letters, digits and hyphens. `page` and `tag` are reserved.
 - A folder whose name starts with `_` is not a post. `_template` stays in the
   repository even when no post exists: the build needs one `.mdx` under
-  `content/posts/` to compile the blog's import of a post.
+  `content/posts/` to compile the blog's import of a post — and
+  `_elements/cover.webp` one `.webp` for the import of a post's cover.
 - A post without a translation is fine: the language switch on it leads to the
   other locale's blog, and the post shows no «Русский ↗» / «English ↗» pill.
 - Both locales of a post change in the same commit, like the dictionaries.
@@ -32,6 +34,7 @@ description: "One sentence: the lead under the title, the card text, RSS, Open G
 date: 2026-11-18
 updated: 2026-11-19 # optional, not earlier than date
 tags: [nextjs, i18n] # lowercase Latin slugs
+cover: ./intro.en.webp # optional, a .webp beside the post
 ---
 ```
 
@@ -40,6 +43,14 @@ A missing or unknown field (`draft:` is not one), a date that is not
 build with the file's path. Give a translation the same tags: nothing checks
 it, and a tag one locale lacks sends the language switch to the list. The excerpt, reading time and
 table of contents are computed from the text.
+
+The article starts with text: a picture before the first paragraph is a
+`<Figure>` at the top of the MDX, like any other. `cover` names the picture
+the post shows outside its article — the latest-post card on Writing,
+cropped to 1200:630, and the thumbnail of its badge — a `.webp` in the
+post's folder, its own in each locale; a missing file fails the build.
+Without it both show the generated cover, which stays the Open Graph
+picture either way.
 
 ## Text
 
@@ -75,6 +86,9 @@ import shot from "./shot.png";
 
 <YouTube id="aqz-KE-bpKQ" title="Video title" caption="Optional caption" />
 <Vimeo id="1084537" title="Video title" />
+
+Rules live in <Project slug="agent-tools" />, my library of plugins.
+It grew out of <Project slug="clinical-trials-platform">that platform</Project>.
 ```
 
 - **`Figure`** — a picture with an optional caption; a click opens it full
@@ -87,6 +101,18 @@ import shot from "./shot.png";
   nothing from the service until the reader presses play. A `poster={image}`
   of your own, imported beside the post, replaces it. The caption always
   ends with a link to the video on its service.
+- **`Project`** — a project of `content/projects/` named inside a sentence,
+  by its slug: the kit's Badge with the round cover — without a cover, the
+  plain Badge, no thumbnail — linking to its case, or to Projects when it has
+  none. With words inside (`<Project slug="…">that platform</Project>`) it is
+  a plain link of those words to the same page, no badge: for a name that
+  takes a case ending, or a phrase; the excerpt reads the words. Before
+  choosing the words form over a badge — a long name would break the line —
+  the agent asks the owner whether a card under the paragraph would serve
+  better: the kit's Mini, as How I work's project ribbon draws it, not
+  inline (owner, 2026-12-02). Name a
+  published project only: a hidden one would leave a hole in the sentence
+  (its words alone stay, unlinked), and the tests fail on it.
 
 ## A project case
 
@@ -109,7 +135,7 @@ The sections, in this order (ru in brackets):
 | `## Result` (`Результат`)     | yes      | The product's state, numbers where there are any                    |
 
 - Any section may hold `###` subsections and the post's elements: `Figure`,
-  `Note`, `YouTube`, `Vimeo`, code blocks. Pictures lie beside the case, as a
+  `Note`, `YouTube`, `Vimeo`, `Project`, code blocks. Pictures lie beside the case, as a
   post's do.
 - A case has no table of contents: the facts panel takes the place beside the
   text.

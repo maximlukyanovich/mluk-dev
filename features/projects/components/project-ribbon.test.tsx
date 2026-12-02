@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { dictionaryFor } from "@/shared/i18n/dictionaries";
 
 import { testProject } from "../lib/test-projects";
-import { ProjectBadge, ProjectRibbon } from "./project-ribbon";
+import { ProjectBadge, ProjectMention, ProjectRibbon } from "./project-ribbon";
 
 const withCase = testProject(1, "personal", "site", {
   slug: "with-case",
@@ -40,6 +40,12 @@ const ribbon = (slugs: string[]) =>
   );
 const badge = (slug: string) =>
   renderToStaticMarkup(<ProjectBadge locale="en" slug={slug} />);
+const mention = (slug: string, words?: string) =>
+  renderToStaticMarkup(
+    <ProjectMention locale="en" slug={slug}>
+      {words}
+    </ProjectMention>,
+  );
 
 const hrefs = (html: string) =>
   [...html.matchAll(/<a [^>]*href="([^"]*)"/g)].map((match) => match[1]);
@@ -88,5 +94,29 @@ describe("ProjectBadge", () => {
 
   it("refuses an unknown project", () => {
     expect(() => badge("nope")).toThrow('Unknown project "nope"');
+  });
+});
+
+describe("ProjectMention", () => {
+  it("is the badge without words of its own", () => {
+    expect(mention("with-case")).toBe(badge("with-case"));
+    expect(mention("hidden")).toBe("");
+  });
+
+  it("links its words to the case, or to Projects without one", () => {
+    expect(mention("with-case", "the site")).toBe(
+      '<a href="/en/projects/with-case">the site</a>',
+    );
+    expect(mention("without-case", "the product")).toBe(
+      '<a href="/en/projects">the product</a>',
+    );
+  });
+
+  it("keeps the words of an unpublished project, unlinked", () => {
+    expect(mention("hidden", "a secret")).toBe("a secret");
+  });
+
+  it("refuses an unknown project", () => {
+    expect(() => mention("nope", "words")).toThrow('Unknown project "nope"');
   });
 });

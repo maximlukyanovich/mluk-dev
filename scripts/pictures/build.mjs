@@ -1,9 +1,12 @@
-// Build the case pictures: each `cases/<library>/<name>.html` — a chat panel
-// (templates/chat-panel/recipe.md) — is rendered on the case stage
-// (templates/cover/case.html) into `content/projects/<library>/<name>.webp`,
-// 1600 px wide at quality 80. The pictures are committed.
+// Build the content pictures, 1600 px wide at quality 80; they are committed.
+// - A case's `cases/<library>/<name>.html` — a chat panel
+//   (templates/chat-panel/recipe.md) — is rendered on the case stage
+//   (templates/cover/case.html) into `content/projects/<library>/<name>.webp`.
+// - A post's `posts/<slug>/<name>.html` is a whole stage
+//   (templates/cover/post.css, templates/flow/) rendered at its own size into
+//   `content/posts/<slug>/<name>.webp`.
 //
-//   pnpm pictures [case.html…]    every case, or only the given ones
+//   pnpm pictures [source.html…]    every picture, or only the given ones
 //
 // Chromium renders the stage at twice its CSS size, scales it down and encodes
 // the WebP itself, so the build needs no image library. Chromium comes from
@@ -14,7 +17,13 @@ import { pathToFileURL } from "node:url";
 
 import { chromium } from "playwright";
 
-import { caseTarget, listCases, panelHeight } from "./lib/cases.mjs";
+import {
+  isPostPicture,
+  listPictures,
+  panelHeight,
+  pictureTarget,
+  stageSize,
+} from "./lib/cases.mjs";
 
 const root = path.resolve(import.meta.dirname, "..", "..");
 const stage = path.join(import.meta.dirname, "templates", "cover", "case.html");
@@ -29,14 +38,23 @@ try {
   const files =
     process.argv.length > 2
       ? process.argv.slice(2).map((file) => path.resolve(file))
-      : listCases();
-  // Every target and height is read before Chromium starts: a bad case fails
+      : listPictures();
+  // Every target and size is read before Chromium starts: a bad source fails
   // the run before anything is written.
-  jobs = files.map((file) => ({
-    file,
-    target: caseTarget(root, file),
-    height: panelHeight(readFileSync(file, "utf8"), file),
-  }));
+  jobs = files.map((file) => {
+    const html = readFileSync(file, "utf8");
+    return isPostPicture(file)
+      ? {
+          file,
+          target: pictureTarget(root, file),
+          stage: stageSize(html, file),
+        }
+      : {
+          file,
+          target: pictureTarget(root, file),
+          height: panelHeight(html, file),
+        };
+  });
 } catch (error) {
   console.error(`pictures: ${error.message}`);
   process.exit(1);
@@ -50,16 +68,21 @@ try {
   });
   const encoder = await browser.newPage();
 
-  for (const { file, target, height } of jobs) {
-    await shooter.setViewportSize({
-      width: STAGE_WIDTH,
-      height: height + STAGE_MARGIN,
-    });
-    const url = pathToFileURL(stage);
-    url.searchParams.set("h", String(height));
-    url.searchParams.set("panel", pathToFileURL(file).href);
-    await shooter.goto(url.href);
-    await shooter.waitForFunction(() => document.querySelector("iframe").src);
+  for (const { file, target, height, stage: own } of jobs) {
+    if (own) {
+      await shooter.setViewportSize(own);
+      await shooter.goto(pathToFileURL(file).href);
+    } else {
+      await shooter.setViewportSize({
+        width: STAGE_WIDTH,
+        height: height + STAGE_MARGIN,
+      });
+      const url = pathToFileURL(stage);
+      url.searchParams.set("h", String(height));
+      url.searchParams.set("panel", pathToFileURL(file).href);
+      await shooter.goto(url.href);
+      await shooter.waitForFunction(() => document.querySelector("iframe").src);
+    }
     await shooter.waitForLoadState("load");
     for (const frame of shooter.frames()) {
       await frame.evaluate(() => document.fonts.ready);

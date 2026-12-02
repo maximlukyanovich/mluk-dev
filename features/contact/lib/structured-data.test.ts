@@ -13,12 +13,20 @@ describe("contactPageJsonLd", () => {
         "@type": "Person",
         "@id": "https://mluk.dev/#person",
         sameAs: [
-          "https://t.me/MaximLukyanovich",
           "https://www.linkedin.com/in/mlukyanovich",
           "https://github.com/maximlukyanovich",
+          "https://t.me/MaximLukyanovich",
+          "https://www.instagram.com/m.lukyanovich.94/",
         ],
+        email: "hello@mluk.dev",
       },
     });
+  });
+
+  it("leaves the email out without an address", () => {
+    expect(contactPageJsonLd("en", null).mainEntity).not.toHaveProperty(
+      "email",
+    );
   });
 
   it("gives the email once there is a real address", () => {

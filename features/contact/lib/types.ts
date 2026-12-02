@@ -2,10 +2,15 @@ import type { ChannelId } from "@/shared/lib/site";
 
 /** One tile of `content/contact/<locale>.json`: what a channel is for. */
 export type ChannelSource = {
-  /** The tile's meta line: "Quick questions". */
+  /** The tile's meta line: "Personal contacts". */
   purpose: string;
   /** The tile's last line: "Open", "Write". */
   action: string;
+  /**
+   * The channel the owner prefers: its purpose shows as the kit's lime
+   * badge (owner, 2026-12-02). One at most, the same in every locale.
+   */
+  preferred?: boolean;
 };
 
 /** The contact page's content in one locale. */
@@ -31,4 +36,5 @@ export type VisibleChannel = {
   href: string;
   purpose: string;
   action: string;
+  preferred: boolean;
 };

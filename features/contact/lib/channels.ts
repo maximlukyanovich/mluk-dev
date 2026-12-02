@@ -35,7 +35,7 @@ export function joinChannels(
     if (!Object.hasOwn(source, id)) continue;
     const { name, handle, href } = known[id];
     if (href === null) continue;
-    const { purpose, action } = source[id];
+    const { purpose, action, preferred = false } = source[id];
     shown.push({
       id,
       number: shown.length + 1,
@@ -44,6 +44,7 @@ export function joinChannels(
       href,
       purpose,
       action,
+      preferred,
     });
   }
   return shown;

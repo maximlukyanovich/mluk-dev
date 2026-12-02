@@ -9,15 +9,14 @@ export const personId = `${siteUrl}/#person`;
 
 /**
  * The owner's public address — the CV's PDF header and the contact channels.
- * A placeholder until the address is chosen (a domain alias; the personal
- * mailbox is not published): `mailHref` gives it no link, so the email
- * channel is hidden. The PDF header prints the value as plain text whatever
- * it holds, so a real address is no link there either. A real address shows
- * the email channel on its own, but the PDF header prints it too: run
- * `pnpm cv:pdf` in the same commit — `cv-pdf.test` hashes only
- * `content/cv/`, so a stale PDF stays green.
+ * A domain alias that Cloudflare Email Routing forwards to the personal
+ * mailbox, which is not published (`docs/deployment.md`, Mail). The PDF
+ * header prints it as plain text, no link. A change of the address is a new
+ * routing rule first, then this value, then `pnpm cv:pdf` in the same
+ * commit — `cv-pdf.test` hashes only `content/cv/`, so a stale PDF stays
+ * green.
  */
-export const ownerEmail = "[email]";
+export const ownerEmail = "hello@mluk.dev";
 
 /** A `mailto:` link to `address`, or `null` while it is a `[placeholder]`. */
 export function mailHref(address: string): string | null {
@@ -28,14 +27,15 @@ export function mailHref(address: string): string | null {
  * The channels' one order — every list of them follows it: the contact
  * tiles, the home page's strip, How I work's offer, the profile links, the
  * PDF header and `sameAs`. A consumer picks which channels, never their
- * order: "LinkedIn first" means before GitHub (owner, 2026-11-29).
+ * order. Work before personal: email, LinkedIn, GitHub, then the
+ * messengers, then Instagram (owner, 2026-12-02).
  */
 export const channelOrder = [
   "email",
-  "telegram",
-  "whatsapp",
   "linkedin",
   "github",
+  "telegram",
+  "whatsapp",
   "instagram",
 ] as const;
 
@@ -79,12 +79,16 @@ export const channels = {
     handle: "@maximlukyanovich",
     href: "https://github.com/maximlukyanovich",
   },
-  instagram: { name: "Instagram", handle: "[@handle]", href: null },
+  instagram: {
+    name: "Instagram",
+    handle: "@m.lukyanovich.94",
+    href: "https://www.instagram.com/m.lukyanovich.94/",
+  },
 } as const satisfies Record<ChannelId, Channel>;
 
 /**
  * The owner's profiles elsewhere — the Person's `sameAs`, in `channelOrder`;
- * a profile without an address (Instagram for now) is left out.
+ * a profile without an address is left out.
  */
 export const profileLinks: readonly string[] = inChannelOrder([
   "telegram",

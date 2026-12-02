@@ -103,7 +103,7 @@ export type HowIWorkContent = {
     channels: ChannelId[];
     /**
      * The line under the tiles, with `{replies}` — the contact page's value.
-     * In Russian that value is written in the genitive ("[2 дней]"), as the
+     * In Russian that value is written in the genitive ("2 дней"), as the
      * contact page's own "в течение {replies}" needs.
      */
     reply: string;

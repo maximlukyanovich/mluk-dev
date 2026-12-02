@@ -433,6 +433,23 @@ html:has(dialog.mk-lightbox[open]) { overflow: hidden; scrollbar-gutter: stable;
 .mk-tile > .mk-card-title { margin-top: 18px; }
 .mk-tile-handle { color: var(--muted); }
 .mk-tile-action { margin-top: 12px; font-weight: 700; color: var(--peri); }
+/* The preferred channel (owner, 2026-12-02): its purpose as a lime pill, the look of Done in the meta row's type; the negative margin keeps the row's height. */
+.mk-tile-badge { margin-block: -2px; padding: 2px 8px; border-radius: var(--radius-pill); background: var(--lime); color: var(--on-lime); font-weight: 600; }
+/* Phone, one column (owner, 2026-12-02): the action beside the name, the handle under both — about 125px instead of 200; the tiles 12px apart. */
+.mk-tile.is-compact { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 4px 16px; padding: 16px 18px; }
+.mk-tile.is-compact > .mk-card-meta { grid-column: 1 / -1; }
+.mk-tile.is-compact > .mk-card-title { margin-top: 10px; }
+.mk-tile.is-compact > .mk-tile-handle { grid-column: 1 / -1; grid-row: 3; overflow-wrap: anywhere; }
+.mk-tile.is-compact > .mk-tile-action { grid-column: 2; grid-row: 2; margin-top: 0; }
+.mk-tiles.is-compact { gap: 12px; }
+@media (max-width: 640px) {
+  .mk-tile { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 4px 16px; padding: 16px 18px; }
+  .mk-tile > .mk-card-meta { grid-column: 1 / -1; }
+  .mk-tile > .mk-card-title { margin-top: 10px; }
+  .mk-tile > .mk-tile-handle { grid-column: 1 / -1; grid-row: 3; overflow-wrap: anywhere; }
+  .mk-tile > .mk-tile-action { grid-column: 2; grid-row: 2; margin-top: 0; }
+  .mk-tiles { gap: 12px; }
+}
 .mk-status-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin: 0; padding: 16px 28px; list-style: none; border-radius: var(--radius-pill); font-family: var(--font-mono); font-size: 13px; line-height: 1.6; }
 .mk-status-row-lead { display: inline-flex; align-items: center; gap: 10px; }
 .mk-status-row-label { color: var(--muted); }

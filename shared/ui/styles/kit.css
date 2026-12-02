@@ -1,6 +1,6 @@
 /*
  * kit.css — the kit's project/components/bundle.css, verbatim from its line 2
- * on (version 1796148180-30bf, 2026-12-01). Line 1, the Google Fonts @import,
+ * on (version 1796240979-8ef0, 2026-12-02). Line 1, the Google Fonts @import,
  * is dropped: next/font serves the same families (shared/ui/fonts.ts).
  * Prettier skips this file so it stays diffable against the kit:
  *   diff <(tail -n +2 bundle.css) <(tail -n +9 kit.css)
@@ -162,26 +162,44 @@ a.mk-chip { text-decoration: none; }
 .mk-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
 /* ── Post list ────────────────────────────────────────── */
+/* Decisions 3 · Е and 4 · Б (home page canvas, owner, 2026-12-02): every row shows the post's picture with its date under it; the lime arrow is gone. Hover fills the row and zooms the picture; a press goes a step deeper and 1px down, as a menu item does. */
 .mk-postlist { list-style: none; margin: 0; padding: 8px; border-radius: var(--radius-panel); }
 .mk-postlist > li { position: relative; }
 .mk-postlist > li + li::before { content: ""; position: absolute; top: 0; left: 20px; right: 20px; border-top: 1px solid var(--line); transition: opacity var(--duration-fast, 150ms) ease; }
 .mk-postlist > li:hover::before, .mk-postlist > li:hover + li::before, .mk-postlist > li.is-hover::before, .mk-postlist > li.is-hover + li::before { opacity: 0; }
-.mk-post { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; padding: 18px 20px; border-radius: var(--radius-media); color: var(--fg); text-decoration: none; transition: background-color var(--duration-fast, 150ms) ease; }
+.mk-post { display: flex; align-items: center; gap: 24px; padding: 16px 20px; border-radius: var(--radius-media); color: var(--fg); text-decoration: none; transition: background-color var(--duration-fast, 150ms) ease, transform var(--duration-fast, 150ms) ease; }
 .mk-post:hover, .mk-postlist > li.is-hover .mk-post { background: var(--ph); }
-.mk-post-date { flex: 0 0 96px; font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+.mk-post:is(:active, .is-pressed) { background: var(--line); transform: translateY(1px); }
+.mk-post-pic { flex: 0 0 120px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.mk-post-thumb { display: block; aspect-ratio: 1200 / 630; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-inner); background: var(--ph); }
+.mk-post-thumb > img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--duration-base, 200ms) ease; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .mk-post:hover .mk-post-thumb > img, .mk-postlist > li.is-hover .mk-post-thumb > img { transform: scale(1.03); } }
+.mk-post-date { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+.mk-post-body { flex: 1 1 0; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 24px; }
 .mk-post-title { flex: 1 1 300px; min-width: 0; font-size: 19px; font-weight: 700; line-height: 1.35; }
+/* Tags and read time sit beside the title while they fit; wider, they take a line of their own and shrink to it, the tags wrapping. */
+.mk-post-meta { flex: 0 1 auto; min-width: 0; display: flex; align-items: center; gap: 6px 24px; }
 .mk-post-read { flex: 0 0 56px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); text-align: right; }
-/* Decision 5 · Б: a lime "read" arrow fades in on the hovered or focused row; its slot is always there, so nothing shifts. */
-.mk-post-go { flex: 0 0 28px; align-self: center; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--lime); color: var(--on-lime); font-size: 14px; font-weight: 700; line-height: 1; opacity: 0; transform: translateX(-4px); transition: opacity var(--duration-fast, 150ms) ease, transform var(--duration-fast, 150ms) ease; }
-.mk-post:hover .mk-post-go, .mk-post:focus-visible .mk-post-go, .mk-postlist > li.is-hover .mk-post-go { opacity: 1; transform: none; }
-.mk-post-excerpt { flex: 1 1 100%; max-width: 760px; margin: 2px 52px 4px 120px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-line; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.mk-post-excerpt { max-width: 760px; margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-line; font-size: 15px; line-height: 1.6; color: var(--muted); }
+/* The top post on the home page: a 240px picture; the title, the excerpt (3 lines), the tag and the read time stacked beside it. */
+.mk-post.mk-post-lead { align-items: flex-start; gap: 28px; padding: 20px; }
+.mk-post-lead .mk-post-pic { flex-basis: 240px; }
+.mk-post-lead .mk-post-thumb { border-radius: var(--radius-media); }
+.mk-post-lead .mk-post-body { flex-direction: column; align-items: stretch; gap: 12px; padding-top: 4px; }
+.mk-post-lead .mk-post-title { flex: none; font-size: 22px; }
+.mk-post-lead .mk-post-meta, .mk-post-lead .mk-post-read { gap: 4px 12px; flex: none; text-align: left; }
 @media (max-width: 640px) {
-  .mk-post { gap: 6px 12px; padding: 16px 12px; }
-  .mk-post-date { flex-basis: auto; }
-  .mk-post-title { flex-basis: 100%; order: -1; }
-  .mk-post-read { flex-basis: auto; margin-left: auto; }
-  .mk-post-go { display: none; }
-  .mk-post-excerpt { margin-left: 0; }
+  .mk-post { align-items: flex-start; gap: 14px; padding: 14px 12px; }
+  .mk-post-pic { flex-basis: 96px; }
+  .mk-post-body { flex-direction: column; align-items: stretch; gap: 8px; }
+  .mk-post-title { flex: none; font-size: 16px; }
+  .mk-post-meta { gap: 4px 12px; }
+  .mk-post-read { flex: none; text-align: left; }
+  .mk-post.mk-post-lead { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px; }
+  .mk-post-lead .mk-post-pic { flex-basis: auto; }
+  .mk-post-lead .mk-post-body { gap: 10px; padding-top: 0; }
+  .mk-post-lead .mk-post-title { font-size: 18px; }
+  .mk-post-lead .mk-post-excerpt { font-size: 14px; }
 }
 
 /* ── Photo and profile ────────────────────────────────── */
@@ -318,11 +336,11 @@ html:has(dialog.mk-lightbox[open]) { overflow: hidden; scrollbar-gutter: stable;
 @media (prefers-reduced-motion: reduce) { dialog.mk-lightbox[open] { animation: none; } }
 @media (max-width: 640px) { dialog.mk-lightbox { padding-inline: 8px; } }
 /* Loading: a picture still loading (img[data-pending], set by the app's script) leaves its frame the ph placeholder, pulsing; the first screen's cover keeps a still one. */
-:is(.mk-figure-zoom, .mk-card-media, .mk-embed-frame):has(> img[data-pending]), .mk-lightbox img[data-pending] { background-color: var(--ph); }
+:is(.mk-figure-zoom, .mk-card-media, .mk-embed-frame, .mk-post-thumb):has(> img[data-pending]), .mk-lightbox img[data-pending] { background-color: var(--ph); }
 .mk-lightbox img[data-pending] { width: 100%; }
 .mk-figure-cover img { background-color: var(--ph); }
 @keyframes mk-ph-pulse { 50% { background-color: color-mix(in oklab, var(--ph) 50%, transparent); } }
-@media (prefers-reduced-motion: no-preference) { :is(.mk-figure-zoom, .mk-card-media, .mk-embed-frame):has(> img[data-pending]), .mk-lightbox img[data-pending] { animation: mk-ph-pulse 1.6s ease-in-out infinite; } }
+@media (prefers-reduced-motion: no-preference) { :is(.mk-figure-zoom, .mk-card-media, .mk-embed-frame, .mk-post-thumb):has(> img[data-pending]), .mk-lightbox img[data-pending] { animation: mk-ph-pulse 1.6s ease-in-out infinite; } }
 
 /* ── Embed: a YouTube or Vimeo video behind a facade; the player loads on click ── */
 .mk-embed { margin: 24px 0 0; }
@@ -359,6 +377,9 @@ html:has(dialog.mk-lightbox[open]) { overflow: hidden; scrollbar-gutter: stable;
 /* A screenshot or cover in the media (owner, 2026-11-25): the picture fills the 16:10 box, cropped, never letterboxed; the box clips it to its radius. */
 .mk-card-media:has(img) { position: relative; overflow: hidden; }
 .mk-card-media img { width: 100%; height: 100%; object-fit: cover; }
+/* Picture zoom (owner, 2026-12-02, as a PostList row's): with a mouse and motion allowed, a card that leads somewhere zooms its cover, or the scheme in its place, to 1.03 inside the box on hover; a card with no link does not. */
+.mk-card-media > :is(img, .mk-scheme) { transition: transform var(--duration-base, 200ms) ease; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { :is(a.mk-card, .mk-card:has(.mk-stretch)):is(:hover, .is-hover) .mk-card-media > :is(img, .mk-scheme) { transform: scale(1.03); } }
 /* No cover (owner, 2026-11-29 · pages canvas, Projects · 1 · Б): a scheme of the project's type in its place — product: an app window with a menu, tiles and a chart; site: a browser with a first screen and cards; oss: an editor and a commit graph. line strokes, one peri accent, one lime detail; the 320×200 drawing is sliced to the 16:10 box at every size, the compact row's 104px included. */
 .mk-card-media:has(.mk-scheme) { position: relative; overflow: hidden; }
 .mk-scheme { display: block; width: 100%; height: 100%; }
@@ -590,9 +611,13 @@ a.mk-pill:hover { border-color: var(--peri); }
   .mk-footer-links > :is(a, span) { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
-/* ── Badge: a project or a post named inside a sentence (How-K2, M-How; owner, 2026-11-27). The label sits on the sentence's baseline, the thumb centred; a project without a cover is .mk-badge-plain, no thumb (owner, 2026-12-02) ── */
-.mk-badge { display: inline-flex; align-items: baseline; gap: 6px; padding: 1px 10px 1px 4px; border: 1px solid var(--line); border-radius: var(--radius-pill); font-family: var(--font-mono); font-size: 0.8em; line-height: 1.6; color: var(--fg); text-decoration: none; vertical-align: baseline; transition: border-color var(--duration-fast, 150ms) ease; }
+/* ── Badge: a project or a post named inside a sentence (How-K2, M-How; owner, 2026-11-27). The label sits on the sentence's baseline, the thumb centred; a project without a cover is .mk-badge-plain, no thumb (owner, 2026-12-02); tint fill and a press (2 · Б, 2026-12-02) ── */
+.mk-badge { display: inline-flex; align-items: baseline; gap: 6px; padding: 1px 10px 1px 4px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--tint); font-family: var(--font-mono); font-size: 0.8em; line-height: 1.6; color: var(--fg); text-decoration: none; vertical-align: baseline; transition: border-color var(--duration-fast, 150ms) ease, background-color var(--duration-fast, 150ms) ease, transform var(--duration-fast, 150ms) ease; }
+/* A link badge outweighs `.mk-prose a` (0,1,1, earlier in this file), so its colour, no underline and its transitions hold inside text; its border at rest is a light peri, well below the hover's full one (owner, 2026-12-02). */
+a.mk-badge { border-color: color-mix(in oklab, var(--peri) 35%, transparent); color: var(--fg); text-decoration: none; transition: border-color var(--duration-fast, 150ms) ease, background-color var(--duration-fast, 150ms) ease, transform var(--duration-fast, 150ms) ease; }
 a.mk-badge:hover, .mk-badge.is-hover { border-color: var(--peri); }
+/* Decision 2 · Б (article canvas, owner, 2026-12-02): a light tint fill, and a press as a button's — the fill a step deeper and 1px down. */
+a.mk-badge:is(:active, .is-pressed) { border-color: var(--peri); background: color-mix(in oklab, var(--peri) 22%, transparent); transform: translateY(1px); }
 .mk-badge-thumb { flex-shrink: 0; align-self: center; width: 16px; height: 16px; overflow: hidden; border-radius: 50%; background: var(--ph); }
 .mk-badge-post .mk-badge-thumb { border-radius: 4px; }
 .mk-badge.mk-badge-plain { padding: 1px 10px; }

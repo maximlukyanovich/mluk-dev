@@ -46,11 +46,12 @@ table of contents are computed from the text.
 
 The article starts with text: a picture before the first paragraph is a
 `<Figure>` at the top of the MDX, like any other. `cover` names the picture
-the post shows outside its article — the latest-post card on Writing,
-cropped to 1200:630, and the thumbnail of its badge — a `.webp` in the
-post's folder, its own in each locale; a missing file fails the build.
-Without it both show the generated cover, which stays the Open Graph
-picture either way.
+the post shows outside its article — the latest-post card on Writing and
+the post's row in the lists of the home page and Writing, cropped to
+1200:630, and the thumbnail of its badge — a `.webp` in the post's folder,
+its own in each locale; a missing file fails the build. Without it they
+all show the generated cover, which stays the Open Graph picture either
+way.
 
 ## Text
 

@@ -32,17 +32,20 @@ export async function LatestCard({ post, locale, copy }: LatestCardProps) {
       {/* The first screen's image on Writing: eager. Decorative: the card is
           one link that names the post in its text. The generated picture
           repeats that title; a cover of its own is an illustration, cropped
-          to the generated one's 1200:630 (owner, 2026-12-02). */}
-      <Image
-        src={await cardPicture(post)}
-        alt=""
-        width={ogSize.width}
-        height={ogSize.height}
-        sizes="(min-width: 1200px) 600px, (min-width: 641px) 50vw, 100vw"
-        loading="eager"
-        fetchPriority="high"
-        className="box-border block aspect-[1200/630] h-auto w-full min-w-0 rounded-media border border-line object-cover sm:flex-[1_1_460px] sm:self-center"
-      />
+          to the generated one's 1200:630 (owner, 2026-12-02). The kit's
+          card media frames it, so it zooms on hover as a project card's
+          cover does (owner, 2026-12-02). */}
+      <span className="mk-card-media box-border aspect-[1200/630] w-full min-w-0 border border-line sm:flex-[1_1_460px] sm:self-center">
+        <Image
+          src={await cardPicture(post)}
+          alt=""
+          width={ogSize.width}
+          height={ogSize.height}
+          sizes="(min-width: 1200px) 600px, (min-width: 641px) 50vw, 100vw"
+          loading="eager"
+          fetchPriority="high"
+        />
+      </span>
       <span className="flex min-w-0 flex-[1_1_340px] flex-col justify-center gap-3.5 px-1.5 pt-1 pb-2 sm:py-3.5 sm:pr-3.5 sm:pl-0">
         <span className="mk-card-meta p-0">
           <span className="mk-card-no">{copy.latest}</span>

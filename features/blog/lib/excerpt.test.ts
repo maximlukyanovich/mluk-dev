@@ -34,6 +34,17 @@ describe("excerpt", () => {
     expect(of(body)).toBe("Only this.");
   });
 
+  it("reads a project named in a sentence as its name, else its slug", () => {
+    const tree = parseBody(
+      'From <Project slug="mluk-dev" />, my site, and <Project slug="gone" />.',
+    );
+    const name = (slug: string) =>
+      slug === "mluk-dev" ? "mluk.dev" : undefined;
+    expect(excerpt(tree, undefined, name)).toBe(
+      "From mluk.dev, my site, and gone.",
+    );
+  });
+
   it("reads list items and quotes as prose", () => {
     expect(of("- one\n- two\n\n> quoted")).toBe("one\ntwo\nquoted");
   });

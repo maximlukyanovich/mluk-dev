@@ -1,6 +1,13 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
+import type { Root } from "mdast";
+import remarkFrontmatter from "remark-frontmatter";
+import remarkGfm from "remark-gfm";
+import remarkMdx from "remark-mdx";
+import remarkParse from "remark-parse";
+import { unified } from "unified";
+import { visit } from "unist-util-visit";
 import { describe, expect, it } from "vitest";
 
 import { locales } from "@/shared/i18n/locales";
@@ -20,6 +27,35 @@ import { testProject } from "./test-projects";
 import type { ProjectSource } from "./types";
 
 const publicDir = path.join(process.cwd(), "public");
+
+const mdx = unified()
+  .use(remarkParse)
+  .use(remarkFrontmatter)
+  .use(remarkMdx)
+  .use(remarkGfm);
+
+/**
+ * Every `<Project>` in an MDX file, as the page compiles it: any quotes,
+ * any attribute order. A slug that is not a string literal is kept as is,
+ * for the test to fail on.
+ */
+function projectMentions(text: string) {
+  const mentions: { slug: unknown; line?: number }[] = [];
+  visit(mdx.parse(text) as Root, (node) => {
+    if (
+      (node.type === "mdxJsxTextElement" ||
+        node.type === "mdxJsxFlowElement") &&
+      node.name === "Project"
+    ) {
+      const slug = node.attributes.find(
+        (attribute) =>
+          attribute.type === "mdxJsxAttribute" && attribute.name === "slug",
+      );
+      mentions.push({ slug: slug?.value, line: node.position?.start.line });
+    }
+  });
+  return mentions;
+}
 
 describe("the content", () => {
   it("has the same structure in en and ru", () => {
@@ -340,10 +376,14 @@ describe("<Project slug> in the MDX", () => {
   it("names a project published in the file's locale", () => {
     for (const { locale, file } of files) {
       const text = readFileSync(file, "utf8");
-      for (const [, slug] of text.matchAll(/<Project\s+slug="([^"]*)"/g)) {
-        const where = `${path.relative(contentDir, file)}: <Project slug="${slug}">`;
-        expect(() => mentionedProject(locale, slug), where).not.toThrow();
-        expect(mentionedProject(locale, slug), where).not.toBeNull();
+      for (const { slug, line } of projectMentions(text)) {
+        const where = `${path.relative(contentDir, file)}:${line}: <Project slug=${typeof slug === "string" ? `"${slug}"` : "{…}"}>`;
+        expect(slug, where).toBeTypeOf("string");
+        expect(
+          () => mentionedProject(locale, slug as string),
+          where,
+        ).not.toThrow();
+        expect(mentionedProject(locale, slug as string), where).not.toBeNull();
       }
     }
   });

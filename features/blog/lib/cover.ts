@@ -38,8 +38,9 @@ const loadPicture: LoadPicture = async (slug, name) =>
   ).default;
 
 /**
- * The picture a post shows outside its article — the latest-post card and
- * the post badge: its frontmatter `cover`, or the generated cover.
+ * The picture a post shows outside its article — the latest-post card, its
+ * row in a post list and the post badge: its frontmatter `cover`, or the
+ * generated cover.
  */
 export async function cardPicture(
   post: Post,

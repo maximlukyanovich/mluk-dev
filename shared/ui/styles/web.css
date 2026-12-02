@@ -80,6 +80,15 @@
   .mk-fade-in[data-pending] {
     opacity: 0;
   }
+  /* web-only: the kit's picture zoom sets its own transition on a card's
+     cover (.mk-card-media > img, 0,2,0) and a post row's picture
+     (.mk-post-thumb > img, 0,1,1), which outweighs .mk-fade-in and would
+     drop the fade; here both run. */
+  :is(.mk-card-media, .mk-post-thumb) > .mk-fade-in {
+    transition:
+      opacity var(--duration-base) ease,
+      transform var(--duration-base) ease;
+  }
   /* web-only: in the full-size view the picture is its own placeholder —
      its frame is the dialog — so it stays visible while pending, its ph
      fill pulsing in the box its width and height reserve (kit.css). */
@@ -116,13 +125,4 @@
 }
 [data-cv-sheet] {
   page: cv;
-}
-
-/* web-only: the kit's Badge in a sentence of the text. `.mk-prose a`
-   (0,1,1) outweighs `.mk-badge` (0,1,0), so a project's badge in a post came
-   in peri and underlined; the kit's fix is to scope its link rule to
-   `a:not(.mk-badge)` or to raise the badge's own. Proposed to the kit. */
-.mk-prose a.mk-badge {
-  color: var(--fg);
-  text-decoration: none;
 }

@@ -5,6 +5,7 @@ import { alternates } from "@/shared/i18n/alternates";
 import { getDictionary, getLocale } from "@/shared/i18n/get-dictionary";
 import { localePath } from "@/shared/i18n/locales";
 
+import { cardPicture } from "../lib/cover";
 import { listPage, listPagePath, listTitle } from "../lib/list";
 import { getPosts } from "../lib/posts";
 import { writingPageLocales } from "../lib/sitemap";
@@ -49,6 +50,9 @@ export async function writingListMetadata(
 export async function BlogIndex({ query = {} }: { query?: WritingQuery }) {
   const { locale, dictionary, list } = await load(query);
   const words = dictionary.writing;
+  const rows = await Promise.all(
+    list.rows.map(async (post) => ({ post, picture: await cardPicture(post) })),
+  );
   const [beforeRss, afterRss] = words.empty.split("{rss}");
 
   return (
@@ -75,11 +79,7 @@ export async function BlogIndex({ query = {} }: { query?: WritingQuery }) {
             locale={locale}
             copy={words}
           />
-          <PostList
-            posts={list.rows}
-            locale={locale}
-            copy={dictionary.article}
-          />
+          <PostList rows={rows} locale={locale} copy={dictionary.article} />
           <Pager
             page={list.page}
             pages={list.pages}

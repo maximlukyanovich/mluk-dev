@@ -117,3 +117,12 @@
 [data-cv-sheet] {
   page: cv;
 }
+
+/* web-only: the kit's Badge in a sentence of the text. `.mk-prose a`
+   (0,1,1) outweighs `.mk-badge` (0,1,0), so a project's badge in a post came
+   in peri and underlined; the kit's fix is to scope its link rule to
+   `a:not(.mk-badge)` or to raise the badge's own. Proposed to the kit. */
+.mk-prose a.mk-badge {
+  color: var(--fg);
+  text-decoration: none;
+}

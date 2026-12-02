@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { mdxComponents } from "@/features/blog";
 import {
   CasePage,
+  ProjectBadge,
   caseImage,
   caseLocales,
   casePath,
@@ -73,7 +74,12 @@ export default async function CaseRoute({ params }: Props) {
       project={project}
       locale={locale}
       dictionary={dictionary}
-      components={mdxComponents(locale, dictionary)}
+      components={mdxComponents(locale, dictionary, {
+        // `<Project slug="…" />` — a project named in a sentence, as in a post.
+        Project: ({ slug }: { slug: string }) => (
+          <ProjectBadge locale={locale} slug={slug} />
+        ),
+      })}
     />
   );
 }

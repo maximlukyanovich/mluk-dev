@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 import { describe, expect, it } from "vitest";
@@ -13,6 +13,7 @@ import {
   findMentioned,
   getProjects,
   loadProjects,
+  mentionedProject,
   projectsContent,
 } from "./content";
 import { testProject } from "./test-projects";
@@ -310,5 +311,40 @@ describe("findMentioned", () => {
     expect(() => findMentioned(projects, source, "nope")).toThrow(
       'Unknown project "nope"',
     );
+  });
+});
+
+describe("<Project slug> in the MDX", () => {
+  // A post or a case names a project inside a sentence; the route draws it
+  // as the badge, which is empty for a hidden project — a hole in the
+  // sentence. Unpublished folders (`_elements`, the templates) are written
+  // as well, so they are read too.
+  const contentDir = path.join(process.cwd(), "content");
+  const files = ["posts", "projects"].flatMap((section) =>
+    readdirSync(path.join(contentDir, section), { withFileTypes: true })
+      .filter((entry) => entry.isDirectory() && !entry.name.startsWith("."))
+      .flatMap((folder) =>
+        locales
+          .map((locale) => ({
+            locale,
+            file: path.join(contentDir, section, folder.name, `${locale}.mdx`),
+          }))
+          .filter(({ file }) => existsSync(file)),
+      ),
+  );
+
+  it("reads the posts and the cases", () => {
+    expect(files.length).toBeGreaterThan(0);
+  });
+
+  it("names a project published in the file's locale", () => {
+    for (const { locale, file } of files) {
+      const text = readFileSync(file, "utf8");
+      for (const [, slug] of text.matchAll(/<Project\s+slug="([^"]*)"/g)) {
+        const where = `${path.relative(contentDir, file)}: <Project slug="${slug}">`;
+        expect(() => mentionedProject(locale, slug), where).not.toThrow();
+        expect(mentionedProject(locale, slug), where).not.toBeNull();
+      }
+    }
   });
 });

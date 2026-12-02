@@ -30,3 +30,24 @@ describe("mdxComponents: a", () => {
     },
   );
 });
+
+describe("mdxComponents: slots", () => {
+  const Project = () => <span>badge</span>;
+
+  it("adds the route's elements by their MDX names", () => {
+    expect(mdxComponents("en", dictionary, { Project }).Project).toBe(Project);
+  });
+
+  it("never replaces the post's own elements", () => {
+    const own = mdxComponents("en", dictionary);
+    const withSlots = mdxComponents("en", dictionary, {
+      a: Project,
+      h2: Project,
+    });
+    expect(withSlots.a).not.toBe(Project);
+    expect(withSlots.h2).not.toBe(Project);
+    expect(Object.keys(withSlots).toSorted()).toEqual(
+      Object.keys(own).toSorted(),
+    );
+  });
+});

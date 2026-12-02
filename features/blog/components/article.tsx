@@ -1,3 +1,5 @@
+import type { MDXComponents } from "mdx/types";
+
 import type { Dictionary } from "@/shared/i18n/dictionaries";
 import { localePath, type Locale } from "@/shared/i18n/locales";
 import { Breadcrumbs } from "@/shared/ui/breadcrumbs";
@@ -25,6 +27,8 @@ type ArticleProps = {
   dictionary: Dictionary;
   /** From the CV; the article links to it. */
   author: Omit<Author, "href">;
+  /** The text's elements another section draws (`PostBody`). */
+  slots?: MDXComponents;
 };
 
 /**
@@ -39,6 +43,7 @@ export async function Article({
   locale,
   dictionary,
   author,
+  slots,
 }: ArticleProps) {
   const copy = dictionary.article;
   const writing = localePath(locale, "/writing");
@@ -124,6 +129,7 @@ export async function Article({
               slug={post.slug}
               locale={locale}
               dictionary={dictionary}
+              slots={slots}
             />
           </div>
           <PostTags

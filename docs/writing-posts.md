@@ -76,6 +76,8 @@ import shot from "./shot.png";
 
 <YouTube id="aqz-KE-bpKQ" title="Video title" caption="Optional caption" />
 <Vimeo id="1084537" title="Video title" />
+
+Rules live in <Project slug="agent-tools" />, my library of plugins.
 ```
 
 - **`Figure`** — a picture with an optional caption; a click opens it full
@@ -88,6 +90,10 @@ import shot from "./shot.png";
   nothing from the service until the reader presses play. A `poster={image}`
   of your own, imported beside the post, replaces it. The caption always
   ends with a link to the video on its service.
+- **`Project`** — a project of `content/projects/` named inside a sentence,
+  by its slug: the kit's Badge with the round cover, linking to its case, or
+  to Projects when it has none. Name a published project only: a hidden one
+  would leave a hole in the sentence, and the tests fail on it.
 
 ## A project case
 
@@ -110,7 +116,7 @@ The sections, in this order (ru in brackets):
 | `## Result` (`Результат`)     | yes      | The product's state, numbers where there are any                    |
 
 - Any section may hold `###` subsections and the post's elements: `Figure`,
-  `Note`, `YouTube`, `Vimeo`, code blocks. Pictures lie beside the case, as a
+  `Note`, `YouTube`, `Vimeo`, `Project`, code blocks. Pictures lie beside the case, as a
   post's do.
 - A case has no table of contents: the facts panel takes the place beside the
   text.

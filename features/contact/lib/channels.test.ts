@@ -139,6 +139,19 @@ describe("the content", () => {
     expect(fixed("ru")).toEqual(fixed("en"));
   });
 
+  // The kit's Contact README: one badge at most. Counted over every channel,
+  // the hidden ones too — a channel that gains an address would bring its flag.
+  it.each(["en", "ru"] as const)(
+    "prefers one channel at most (%s)",
+    (locale) => {
+      expect(
+        Object.values(contactContent[locale].channels).filter(
+          (tile) => "preferred" in tile && tile.preferred,
+        ).length,
+      ).toBeLessThanOrEqual(1);
+    },
+  );
+
   // `joinChannels` skips a channel the file has no labels for, so one that
   // gains an address would stay hidden on the contact page, the home page's
   // strip and How I work.

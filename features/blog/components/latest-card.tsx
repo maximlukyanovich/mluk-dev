@@ -29,10 +29,10 @@ export async function LatestCard({ post, locale, copy }: LatestCardProps) {
       href={localePath(locale, `/writing/${post.slug}`)}
       className="mk-card mk-glass mt-7 gap-3.5 p-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-7 sm:p-3.5"
     >
-      {/* The first screen's image on Writing: eager. The picture carries the
-          title, which the card repeats as text: decorative here. A cover of
-          its own is cropped to the generated one's 1200:630 (owner,
-          2026-12-02). */}
+      {/* The first screen's image on Writing: eager. Decorative: the card is
+          one link that names the post in its text. The generated picture
+          repeats that title; a cover of its own is an illustration, cropped
+          to the generated one's 1200:630 (owner, 2026-12-02). */}
       <Image
         src={await cardPicture(post)}
         alt=""

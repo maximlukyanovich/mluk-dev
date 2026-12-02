@@ -590,11 +590,12 @@ a.mk-pill:hover { border-color: var(--peri); }
   .mk-footer-links > :is(a, span) { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
-/* ── Badge: a project or a post named inside a sentence (How-K2, M-How; owner, 2026-11-27) ── */
-.mk-badge { display: inline-flex; align-items: center; gap: 6px; padding: 1px 10px 1px 4px; border: 1px solid var(--line); border-radius: var(--radius-pill); font-family: var(--font-mono); font-size: 0.8em; line-height: 1.6; color: var(--fg); text-decoration: none; vertical-align: 1px; transition: border-color var(--duration-fast, 150ms) ease; }
+/* ── Badge: a project or a post named inside a sentence (How-K2, M-How; owner, 2026-11-27). The label sits on the sentence's baseline, the thumb centred; a project without a cover is .mk-badge-plain, no thumb (owner, 2026-12-02) ── */
+.mk-badge { display: inline-flex; align-items: baseline; gap: 6px; padding: 1px 10px 1px 4px; border: 1px solid var(--line); border-radius: var(--radius-pill); font-family: var(--font-mono); font-size: 0.8em; line-height: 1.6; color: var(--fg); text-decoration: none; vertical-align: baseline; transition: border-color var(--duration-fast, 150ms) ease; }
 a.mk-badge:hover, .mk-badge.is-hover { border-color: var(--peri); }
-.mk-badge-thumb { flex-shrink: 0; width: 16px; height: 16px; overflow: hidden; border-radius: 50%; background: var(--ph); }
+.mk-badge-thumb { flex-shrink: 0; align-self: center; width: 16px; height: 16px; overflow: hidden; border-radius: 50%; background: var(--ph); }
 .mk-badge-post .mk-badge-thumb { border-radius: 4px; }
+.mk-badge.mk-badge-plain { padding: 1px 10px; }
 
 /* ── Mini: a project pill and the ribbon that scrolls them sideways (How-K2, M-How; owner, 2026-11-27) ── */
 .mk-ribbon { display: flex; gap: 12px; margin: 0; padding: 4px 4px 8px; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; }

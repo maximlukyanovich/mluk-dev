@@ -45,6 +45,17 @@ describe("excerpt", () => {
     );
   });
 
+  it("reads a project named in words of its own as those words", () => {
+    const tree = parseBody(
+      'On <Project slug="mluk-dev">my *own* site</Project> and <Project slug="gone">a lost one</Project>.',
+    );
+    const name = (slug: string) =>
+      slug === "mluk-dev" ? "mluk.dev" : undefined;
+    expect(excerpt(tree, undefined, name)).toBe(
+      "On my own site and a lost one.",
+    );
+  });
+
   it("reads list items and quotes as prose", () => {
     expect(of("- one\n- two\n\n> quoted")).toBe("one\ntwo\nquoted");
   });

@@ -1,6 +1,10 @@
 export { CasePage } from "./components/case-page";
 export { ProjectsPage } from "./components/projects-page";
-export { ProjectBadge, ProjectRibbon } from "./components/project-ribbon";
+export {
+  ProjectBadge,
+  ProjectMention,
+  ProjectRibbon,
+} from "./components/project-ribbon";
 export { ProjectsStrip } from "./components/projects-strip";
 export { caseCoverMeta, caseImage } from "./lib/case-cover";
 export { casePath } from "./lib/case-path";

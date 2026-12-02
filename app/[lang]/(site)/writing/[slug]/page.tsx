@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
 
 import {
   Article,
@@ -10,7 +11,7 @@ import {
   postLocales,
 } from "@/features/blog";
 import { getProfile } from "@/features/cv";
-import { ProjectBadge } from "@/features/projects";
+import { ProjectMention } from "@/features/projects";
 import { alternates } from "@/shared/i18n/alternates";
 import { getDictionary, getLocale } from "@/shared/i18n/get-dictionary";
 import { localePath, ogLocale } from "@/shared/i18n/locales";
@@ -99,9 +100,10 @@ export default async function PostPage({ params }: Props) {
           photo: profile.photo,
         }}
         slots={{
-          // `<Project slug="…" />` — a project named in a sentence.
-          Project: ({ slug }: { slug: string }) => (
-            <ProjectBadge locale={locale} slug={slug} />
+          // `<Project slug="…" />` — a project named in a sentence, its badge;
+          // `<Project slug="…">words</Project>` — the words, linked.
+          Project: (props: { slug: string; children?: ReactNode }) => (
+            <ProjectMention locale={locale} {...props} />
           ),
         }}
       />

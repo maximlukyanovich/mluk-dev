@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
 
 import { mdxComponents } from "@/features/blog";
 import {
   CasePage,
-  ProjectBadge,
+  ProjectMention,
   caseImage,
   caseLocales,
   casePath,
@@ -75,9 +76,10 @@ export default async function CaseRoute({ params }: Props) {
       locale={locale}
       dictionary={dictionary}
       components={mdxComponents(locale, dictionary, {
-        // `<Project slug="…" />` — a project named in a sentence, as in a post.
-        Project: ({ slug }: { slug: string }) => (
-          <ProjectBadge locale={locale} slug={slug} />
+        // `<Project slug="…" />` — a project named in a sentence, its badge;
+        // `<Project slug="…">words</Project>` — the words, linked.
+        Project: (props: { slug: string; children?: ReactNode }) => (
+          <ProjectMention locale={locale} {...props} />
         ),
       })}
     />

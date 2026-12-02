@@ -5,7 +5,7 @@ import freshSession from "./fresh-session.en.webp";
 
 A team's task has more stops than a solo one: a ticket on the board, questions to the analyst, an estimate, time tracking, a pull request on GitHub or a merge request on a self-hosted GitLab, a promotion through staging. An agent that knows only the code drops half of them, and each project kept its own copies of the instructions that should have kept it on track.
 
-work-agent-tools is a library of Claude Code plugins that takes a team's task from the board to the merge as a chain of commands written for the project. It carries the same method as [agent-tools](/en/projects/agent-tools), with a tracker and time tracking added.
+work-agent-tools is a library of Claude Code plugins that takes a team's task from the board to the merge as a chain of commands written for the project. It carries the same method as <Project slug="agent-tools" />, with a tracker and time tracking added.
 
 ## My part
 
@@ -39,7 +39,7 @@ The estimation plugin traces every figure to its source and outputs a report and
 
 ### An agent that works from memory
 
-At first the agent did not follow the specifications exactly, the design above all: after a while it went on from its own memory of them rather than from the sources. The commands now send it back to the sources at each step — the task, the design, the code — and the same answer went into [agent-tools](/en/projects/agent-tools).
+At first the agent did not follow the specifications exactly, the design above all: after a while it went on from its own memory of them rather than from the sources. The commands now send it back to the sources at each step — the task, the design, the code — and the same answer went into <Project slug="agent-tools" />.
 
 ### Tokens and long sessions
 

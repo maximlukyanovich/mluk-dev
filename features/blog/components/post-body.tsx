@@ -12,7 +12,7 @@ import { mediaComponents } from "./post-media";
  * What a post's elements render as. Handed to the MDX content as a prop, so
  * the root mdx-components.tsx stays empty and never imports a feature; a
  * route hands the same set to another section's MDX. `slots` are the
- * elements another section draws — `<Project slug>`, a project's badge in a
+ * elements another section draws — `<Project slug>`, a project named in a
  * sentence — which the route fills, as How I work's are.
  */
 export function mdxComponents(

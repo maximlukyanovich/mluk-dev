@@ -19,9 +19,12 @@ const skippedInline = new Set([
 /**
  * `<Project slug>` in a sentence reads as the project's name, its slug when
  * the name is unknown: the page draws it as a badge, so the words stay whole.
+ * `<Project slug>words</Project>` reads as its words, as the page shows them.
  */
 function projectMention(node: Nodes, name: ProjectName): string | undefined {
   if (node.type !== "mdxJsxTextElement" || node.name !== "Project") return;
+  if (node.children.length)
+    return node.children.map((child) => inlineText(child, name)).join("");
   const slug = node.attributes.find(
     (attribute) =>
       attribute.type === "mdxJsxAttribute" && attribute.name === "slug",

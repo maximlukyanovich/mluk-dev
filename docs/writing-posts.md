@@ -78,6 +78,7 @@ import shot from "./shot.png";
 <Vimeo id="1084537" title="Video title" />
 
 Rules live in <Project slug="agent-tools" />, my library of plugins.
+It grew out of <Project slug="clinical-trials-platform">that platform</Project>.
 ```
 
 - **`Figure`** — a picture with an optional caption; a click opens it full
@@ -91,9 +92,13 @@ Rules live in <Project slug="agent-tools" />, my library of plugins.
   of your own, imported beside the post, replaces it. The caption always
   ends with a link to the video on its service.
 - **`Project`** — a project of `content/projects/` named inside a sentence,
-  by its slug: the kit's Badge with the round cover, linking to its case, or
-  to Projects when it has none. Name a published project only: a hidden one
-  would leave a hole in the sentence, and the tests fail on it.
+  by its slug: the kit's Badge with the round cover — without a cover, the
+  plain Badge, no thumbnail — linking to its case, or to Projects when it has
+  none. With words inside (`<Project slug="…">that platform</Project>`) it is
+  a plain link of those words to the same page, no badge: for a name that
+  takes a case ending, or a phrase; the excerpt reads the words. Name a
+  published project only: a hidden one would leave a hole in the sentence
+  (its words alone stay, unlinked), and the tests fail on it.
 
 ## A project case
 

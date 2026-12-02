@@ -1,0 +1,29 @@
+/* A flow of screens: the mockup's steps and the one the agent added between them. Stage 1440 px wide on the cover's background (../cover/stage.css), no windows: the diagram is the whole picture. Three columns of 360 px, 100 px apart for the arrows */
+@font-face{font-family:OS;font-weight:400;src:url(../chat-panel/fonts/open-sans-latin-400-normal.woff2);unicode-range:U+0000-024F,U+2000-206F,U+20AC,U+2190-21FF}
+@font-face{font-family:OS;font-weight:600;src:url(../chat-panel/fonts/open-sans-latin-600-normal.woff2);unicode-range:U+0000-024F,U+2000-206F,U+20AC,U+2190-21FF}
+@font-face{font-family:OS;font-weight:400;src:url(../chat-panel/fonts/open-sans-cyrillic-400-normal.woff2);unicode-range:U+0400-04FF}
+@font-face{font-family:OS;font-weight:600;src:url(../chat-panel/fonts/open-sans-cyrillic-600-normal.woff2);unicode-range:U+0400-04FF}
+body{font-family:OS,sans-serif}
+.col{position:absolute;top:44px;width:360px}
+.col:nth-of-type(1){left:80px}.col:nth-of-type(2){left:540px}.col:nth-of-type(3){left:1000px}
+/* The step's label above its screen */
+.lbl{height:24px;font-size:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#a1a1a1}
+/* A screen of the mockup */
+.screen{position:relative;height:560px;margin-top:14px;padding:30px 28px;background:#3c3c3c;border:1px solid #474747;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.screen h3{font-size:26px;font-weight:600;line-height:34px;color:#e6e6e6}
+.field{height:46px;margin-top:20px;padding:0 15px;border:1px solid #565656;border-radius:5px;font-size:17px;line-height:44px;color:#9a9a9a}
+.screen h3+.field{margin-top:26px}
+.hint{margin-top:20px;font-size:17px;line-height:1.5;color:#d4a73a}
+.btn{position:absolute;left:28px;right:28px;bottom:28px;height:50px;border-radius:5px;background:#0e639c;font-size:18px;font-weight:600;line-height:50px;text-align:center;color:#fff}
+.done{margin-top:42px;text-align:center;font-size:17px;line-height:1.5;color:#a1a1a1}
+.done svg{display:block;margin:0 auto 34px}
+/* The step the mockup does not have */
+.missing .lbl,.note{color:#d4a73a}
+.missing .screen{background:#322e25;border:2px dashed #d4a73a;box-shadow:none}
+.missing .field{border-color:#6e5f35}
+.missing .btn{background:#6b5a2b}
+/* An arrow from one screen to the next, at the screens' middle */
+.arrow{position:absolute;top:360px;width:76px;height:2px;background:#1e88e5}
+.arrow:after{content:"";position:absolute;right:-2px;top:-7px;border:8px solid transparent;border-left:14px solid #1e88e5;border-right:0}
+/* Who made the missing step, under it */
+.note{position:absolute;left:540px;top:664px;width:360px;font-size:18px;line-height:1.5;text-align:center}

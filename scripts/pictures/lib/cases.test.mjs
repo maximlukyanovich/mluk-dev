@@ -4,12 +4,23 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { after, describe, it } from "node:test";
 
-import { caseTarget, listCases, panelHeight } from "./cases.mjs";
+import {
+  caseTarget,
+  isPostPicture,
+  listCases,
+  listPictures,
+  panelHeight,
+  pictureTarget,
+  stageSize,
+} from "./cases.mjs";
 
 const root = mkdtempSync(path.join(tmpdir(), "pictures-"));
 after(() => rmSync(root, { recursive: true, force: true }));
 
 mkdirSync(path.join(root, "content", "projects", "agent-tools"), {
+  recursive: true,
+});
+mkdirSync(path.join(root, "content", "posts", "first-post"), {
   recursive: true,
 });
 const cases = path.join(root, "cases");
@@ -61,5 +72,61 @@ describe("panelHeight", () => {
 
   it("refuses a panel without one, naming the file", () => {
     assert.throws(() => panelHeight("<body>", "a.html"), /^Error: a\.html: /);
+  });
+});
+
+describe("listPictures", () => {
+  it("takes the cases, then the posts, skipping a folder that is gone", () => {
+    const posts = path.join(root, "posts");
+    mkdirSync(path.join(posts, "first-post"), { recursive: true });
+    writeFileSync(path.join(posts, "first-post", "flow.en.html"), "");
+    assert.deepEqual(listPictures([cases, posts, path.join(root, "gone")]), [
+      path.join(cases, "a-lib", "two.ru.html"),
+      path.join(cases, "b-lib", "one.en.html"),
+      path.join(posts, "first-post", "flow.en.html"),
+    ]);
+  });
+});
+
+describe("pictureTarget", () => {
+  it("builds a post's picture beside the post", () => {
+    const file = "/any/posts/first-post/flow.ru.html";
+    assert.equal(isPostPicture(file), true);
+    assert.equal(
+      pictureTarget(root, file),
+      path.join(root, "content", "posts", "first-post", "flow.ru.webp"),
+    );
+  });
+
+  it("refuses a post that does not exist", () => {
+    assert.throws(
+      () => pictureTarget(root, "/any/posts/first-pots/flow.en.html"),
+      /no post content\/posts\/first-pots\//,
+    );
+  });
+
+  it("builds a case's picture into its project, as caseTarget", () => {
+    const file = "/any/cases/agent-tools/next-prompt.en.html";
+    assert.equal(isPostPicture(file), false);
+    assert.equal(pictureTarget(root, file), caseTarget(root, file));
+  });
+});
+
+describe("stageSize", () => {
+  it("reads the stage's width and height", () => {
+    assert.deepEqual(
+      stageSize(
+        '<head></head>\n<body style="width:1244px;height:651px">',
+        "a.html",
+      ),
+      { width: 1244, height: 651 },
+    );
+  });
+
+  it("refuses a stage without its size", () => {
+    assert.throws(
+      () => stageSize('<body style="height:651px">', "a.html"),
+      /a.html: the stage has no/,
+    );
   });
 });

@@ -18,8 +18,10 @@ card's markup is measured to the pixel from a real screenshot of the dialog
 1. **The card's text comes from the post — never invented.** The question is
    the one the agent would really ask in the post's situation. 3 options +
    "Other"; the first is the recommended one, marked "(Recommended)"; each
-   option has one line of consequence. The language is English (posts are
-   published in EN).
+   option has one line of consequence. The text is in the post's locale,
+   one picture per locale; the dialog's own words — "Other", "Submit
+   answers", "Esc to cancel", "(Recommended)" — stay in English, as the
+   interface shows them.
 2. **The tab** — 1–3 words about the question's topic ("Redirect", "Chat
    loading"). The underline `.ul` is as wide as the tab's text + 4 px (47 px
    for "Redirect", 76 px for "Chat loading").
@@ -87,3 +89,40 @@ The stylesheet is `card.css` beside this file.
 The full example with the background, the caption and the arrow is
 `example-c4.html`; its render is `render.mjs`. The files sit beside each other
 in this folder (the fonts in `fonts/`, OFL).
+
+## Tabs of a round of several questions
+
+A round of up to four questions shows one tab per question; the current one is
+the last. Measured from a real dialog
+(`docs/local/screenshots/questionnaire-anything-else.*.png`, outside git): the
+tabs stand 15 px apart, an inactive one in `#a1a1a1`, the current one in
+`#ccc`, its underline 2 px wider than its text on each side, at `top: 34px`.
+They replace `.tab` and `.ul`, and the underline needs no measured width:
+
+<!-- prettier-ignore -->
+```html
+<span class="tabs"><span>Loading</span><span>Errors</span><span class="on">Anything else</span></span>
+```
+
+A single question may use the same markup: `<span class="tabs"><span
+class="on" style="color:#a1a1a1">Chat loading</span></span>` — its tab stays
+grey, as the dialog draws it.
+
+## A post's picture
+
+A picture inside a post is not a cover: it has no caption and no arrow — the
+caption comes from the post's `Figure` — and it is built by `pnpm pictures`
+like a case's. Its source is `scripts/pictures/posts/<slug>/<name>.<locale>.html`,
+a whole stage:
+
+- `<body style="width:1244px;height:Hpx">` with `../../templates/cover/stage.css`,
+  `../../templates/cover/post.css` (the windows of the case stage) and
+  `card.css`;
+- the card at `left:78px;top:56px`, `transform:scale(1.6)`; with fewer than
+  three options set the card's `height` and the button's and "Esc"'s `top`
+  46 px less for each missing one;
+- `H` = 56 + the card's height × 1.6 + 72 (651 for 3 options + "Other", 578
+  for 2).
+
+Russian text: `card.css` takes the Cyrillic Open Sans from
+`../chat-panel/fonts/`.

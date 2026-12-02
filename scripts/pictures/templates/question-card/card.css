@@ -1,6 +1,9 @@
-@font-face{font-family:OS;font-weight:400;src:url(fonts/open-sans-latin-400-normal.woff2)}
-@font-face{font-family:OS;font-weight:600;src:url(fonts/open-sans-latin-600-normal.woff2)}
-@font-face{font-family:OS;font-weight:700;src:url(fonts/open-sans-latin-700-normal.woff2)}
+@font-face{font-family:OS;font-weight:400;src:url(fonts/open-sans-latin-400-normal.woff2);unicode-range:U+0000-024F,U+2000-206F,U+20AC,U+2190-21FF}
+@font-face{font-family:OS;font-weight:600;src:url(fonts/open-sans-latin-600-normal.woff2);unicode-range:U+0000-024F,U+2000-206F,U+20AC,U+2190-21FF}
+@font-face{font-family:OS;font-weight:700;src:url(fonts/open-sans-latin-700-normal.woff2);unicode-range:U+0000-024F,U+2000-206F,U+20AC,U+2190-21FF}
+@font-face{font-family:OS;font-weight:400;src:url(../chat-panel/fonts/open-sans-cyrillic-400-normal.woff2);unicode-range:U+0400-04FF}
+@font-face{font-family:OS;font-weight:600;src:url(../chat-panel/fonts/open-sans-cyrillic-600-normal.woff2);unicode-range:U+0400-04FF}
+@font-face{font-family:OS;font-weight:700;src:url(../chat-panel/fonts/open-sans-cyrillic-700-normal.woff2);unicode-range:U+0400-04FF}
 .card{position:absolute;width:680px;height:327px;background:#3c3c3c;border:1px solid #474747;border-radius:6px;font-family:OS,sans-serif;color:#ccc;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .card *{position:absolute;white-space:nowrap;line-height:16px}
 .tab{left:10px;top:16px;font-size:12.2px;color:#a1a1a1}
@@ -14,3 +17,8 @@
 .btn{left:8px;right:8px;top:266px;height:29px;background:#0e639c;border:1px solid #2773a6;border-radius:2px;box-sizing:border-box}
 .btn span{left:7px;top:5px;font-size:12.2px;font-weight:700;color:#fff}
 .esc{left:8px;top:304px;font-size:11px;color:#a1a1a1}
+/* Tabs of a round of several questions (instead of .tab + .ul): measured from a real dialog, 15 px apart; the current one is #ccc, its underline 2 px wider than the text on each side */
+.tabs{left:10px;top:16px;display:flex;gap:15px}
+.card .tabs span{position:relative;font-size:12.2px;color:#a1a1a1}
+.card .tabs .on{color:#ccc}
+.tabs .on:after{content:"";position:absolute;left:-2px;right:-2px;top:18px;height:2px;background:#0e639c}

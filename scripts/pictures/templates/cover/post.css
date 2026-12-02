@@ -1,0 +1,4 @@
+/* A post picture's stage: the cover's background without the caption and arrow, as a case's (case.html). The source sets its size in <body style="width:Wpx;height:Hpx">; a question card stands at left:78px;top:56px, scale 1.6 */
+.bg.left{left:26px;top:26px;width:380px;height:62%}
+.bg.right{left:auto;right:22px;top:108px;width:300px;height:52%;transform:perspective(1200px) rotateY(-10deg)}
+.bg.right .code{left:24px;right:22px;text-align:right}

@@ -1,5 +1,5 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { dictionaryFor } from "@/shared/i18n/dictionaries";
 
@@ -27,6 +27,27 @@ const render = (overrides?: Partial<HowIWorkSlots>) =>
       slots={slots(overrides)}
     />,
   ).replaceAll("&#x27;", "'");
+
+/**
+ * The design phase links a post, whether or not the content does now: the
+ * live content leaves `post` out until the post is written (roadmap, 13p).
+ */
+const fixturePost = { slug: "a-post", text: "The whole story is in {post}." };
+vi.mock("../lib/content", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../lib/content")>();
+  return {
+    ...actual,
+    getHowIWork: (locale: Parameters<typeof actual.getHowIWork>[0]) => {
+      const live = actual.getHowIWork(locale);
+      return {
+        ...live,
+        phases: live.phases.map((phase) =>
+          phase.id === "design" ? { ...phase, post: fixturePost } : phase,
+        ),
+      };
+    },
+  };
+});
 
 const content = getHowIWork("en");
 const withPost = content.phases.find((phase) => phase.post)!;

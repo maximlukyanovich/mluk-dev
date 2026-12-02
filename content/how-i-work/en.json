@@ -77,11 +77,7 @@
         "Content — texts and photos (you)",
         "Technical plan — stack, hosting, integrations (me)"
       ],
-      "examples": ["my-tale", "mluk-dev", "ai-shopping-assistant"],
-      "post": {
-        "slug": "how-this-site-was-designed",
-        "text": "The whole path of this site's design is in {post}."
-      }
+      "examples": ["mluk-dev", "expera", "ai-shopping-assistant"]
     },
     {
       "id": "build",
@@ -112,7 +108,7 @@
         }
       ],
       "lanes": ["Content filling", "Integrations — forms, analytics, payments"],
-      "examples": ["my-tale", "mluk-dev", "ai-shopping-assistant"]
+      "examples": ["mluk-dev", "agent-tools", "expera"]
     },
     {
       "id": "launch",
@@ -138,7 +134,7 @@
         {
           "icon": "life-buoy",
           "title": "Support",
-          "text": "[support terms]"
+          "text": "For a month after launch I fix bugs free of charge; further changes and ongoing support are agreed separately."
         }
       ],
       "lanes": []
@@ -157,25 +153,25 @@
   "tools": {
     "title": "Tools",
     "groups": [
-      {
-        "label": "Design",
-        "items": [
-          "Claude design canvas",
-          "Design system kit",
-          "Figma — if you use it"
-        ]
-      },
+      { "label": "Design", "items": ["Claude Design", "Design system"] },
       {
         "label": "Code",
-        "items": ["Next.js", "React", "TypeScript", "Tailwind CSS", "MDX"]
+        "items": [
+          "TypeScript",
+          "React · Next.js",
+          "Vue · Nuxt",
+          "Node.js",
+          "Tailwind CSS"
+        ]
       },
       {
         "label": "AI workflow",
         "items": ["Claude Code", "Own plugin libraries"]
       },
+      { "label": "Repository", "items": ["GitHub", "GitLab"] },
       {
         "label": "Hosting",
-        "items": ["Vercel", "Cloudflare DNS", "[your hosting]"]
+        "items": ["Vercel", "Cloudflare", "Hetzner", "Hostinger", "Cloudinary"]
       },
       {
         "label": "Quality",
@@ -187,11 +183,17 @@
     "title": "How I am registered",
     "text": "Work goes under a contract with invoices and closing documents; prices are fixed per step or per project before the work starts.",
     "facts": [
-      { "term": "Status", "value": "[self-employed / sole proprietor]" },
-      { "term": "Country", "value": "[Country]" },
-      { "term": "Tax ID", "value": "[number]" },
-      { "term": "Contract", "value": "[contract or offer]" },
-      { "term": "Payment", "value": "[bank transfer · card · in parts]" }
+      {
+        "term": "Status",
+        "value": "Individual entrepreneur (small\u00a0business)"
+      },
+      { "term": "Country", "value": "Georgia" },
+      { "term": "Tax ID", "value": "302336078" },
+      { "term": "Contract", "value": "A services agreement for each project" },
+      {
+        "term": "Payment",
+        "value": "Bank transfer (SWIFT) in USD, EUR or GEL · Payoneer · in stages"
+      }
     ]
   },
   "offer": {
@@ -199,17 +201,17 @@
     "text": "A few days of development and agreeing the requirements — or longer, for something bigger.",
     "kinds": [
       {
-        "meta": "[a few days]",
+        "meta": "a few days",
         "title": "Personal or business card site",
         "text": "Like this one, or a few pages about you and what you offer."
       },
       {
-        "meta": "[from N days]",
+        "meta": "from two weeks",
         "title": "Shop or service site",
         "text": "A catalogue or price list, a request or booking form."
       },
       {
-        "meta": "[by estimate]",
+        "meta": "by estimate",
         "title": "Something bigger",
         "text": "Every requirement taken into account, with support and room to grow."
       }

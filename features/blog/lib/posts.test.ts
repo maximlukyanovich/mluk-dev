@@ -1,4 +1,5 @@
 import {
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readdirSync,
@@ -179,6 +180,25 @@ describe("content/posts", () => {
         source: readFileSync(file, "utf8"),
       };
     });
+    expect(() => buildPosts(sources)).not.toThrow();
+  });
+
+  it("keeps every unpublished folder's files valid (`_elements`)", () => {
+    // `readPostSources` skips a folder starting with `_`, so the test above
+    // does not see the reference post; the build still compiles its MDX.
+    const sources = readdirSync(postsDir, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory() && entry.name.startsWith("_"))
+      .flatMap((entry) =>
+        locales.flatMap((locale) => {
+          const file = path.join(postsDir, entry.name, `${locale}.mdx`);
+          if (!existsSync(file)) return [];
+          const source = readFileSync(file, "utf8");
+          return [{ slug: entry.name.slice(1), locale, file, source }];
+        }),
+      );
+    expect(sources.map((s) => path.relative(postsDir, s.file))).toContain(
+      path.join("_elements", "en.mdx"),
+    );
     expect(() => buildPosts(sources)).not.toThrow();
   });
 

@@ -2,8 +2,9 @@
 
 A post is a folder under `content/posts/` with one MDX file per locale. Start
 one by copying `content/posts/_template/` to `content/posts/<slug>/`. The
-reference post `content/posts/post-elements/` uses every element below; copy
-from its source.
+reference `content/posts/_elements/` uses every element below; copy from its
+source. Like the template, it is not published: the build compiles it, and a
+test checks its frontmatter.
 
 ## Files
 

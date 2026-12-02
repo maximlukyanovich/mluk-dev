@@ -148,7 +148,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--fo
 @media (max-width: 640px) { .mk-crumbs ol { display: none; } .mk-crumbs .mk-crumbs-back { display: inline-flex; } }
 
 /* ── Tag ──────────────────────────────────────────────── */
-.mk-tag { display: inline-flex; align-items: center; padding: 3px 10px; border: 1px solid var(--line); border-radius: var(--radius-pill); font-family: var(--font-mono); font-size: 12px; font-weight: 500; line-height: 1.4; color: var(--fg); text-decoration: none; white-space: nowrap; transition: border-color var(--duration-fast, 150ms) ease, color var(--duration-fast, 150ms) ease; }
+.mk-tag { display: inline-flex; align-items: center; padding: 3px 10px; border: 1px solid var(--line); border-radius: var(--radius-pill); font-family: var(--font-mono); font-size: 12px; font-weight: 500; line-height: 1.4; color: var(--fg); text-decoration: none; max-width: 100%; white-space: normal; transition: border-color var(--duration-fast, 150ms) ease, color var(--duration-fast, 150ms) ease; }
 a.mk-tag:hover { border-color: var(--peri); }
 .mk-hash { color: var(--peri); transition: color var(--duration-fast, 150ms) ease; }
 .mk-chip { box-sizing: border-box; display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: transparent; color: var(--fg); font-family: var(--font-mono); font-size: 13px; font-weight: 500; cursor: pointer; transition: background-color var(--duration-fast, 150ms) ease, border-color var(--duration-fast, 150ms) ease, color var(--duration-fast, 150ms) ease; }

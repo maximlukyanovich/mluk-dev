@@ -89,4 +89,21 @@ describe("parseFrontmatter", () => {
   it("accepts a post without tags", () => {
     expect(parseFrontmatter({ ...valid, tags: [] }, file).tags).toEqual([]);
   });
+  it("reads an optional cover as a file name beside the post", () => {
+    expect(parseFrontmatter(valid, file)).not.toHaveProperty("cover");
+    expect(
+      parseFrontmatter({ ...valid, cover: "./flow-step.en.webp" }, file),
+    ).toMatchObject({ cover: "flow-step.en.webp" });
+  });
+
+  it.each([
+    "flow-step.webp",
+    "./pictures/flow-step.webp",
+    "./flow-step.png",
+    7,
+  ])("rejects the cover %s, naming the file", (cover) => {
+    expect(() => parseFrontmatter({ ...valid, cover }, file)).toThrow(
+      new RegExp(`^${file}: .*cover`),
+    );
+  });
 });

@@ -5,7 +5,7 @@ import type { Dictionary } from "@/shared/i18n/dictionaries";
 import { localePath, type Locale } from "@/shared/i18n/locales";
 import { ogSize } from "@/shared/ui/og-cover";
 
-import { coverPath } from "../lib/cover";
+import { cardPicture } from "../lib/cover";
 import type { Post } from "../lib/types";
 
 type LatestCardProps = {
@@ -16,12 +16,12 @@ type LatestCardProps = {
 
 /**
  * The newest post, large, on the first page of Writing (canvas, Blog-B3):
- * a glass card that is one link — the post's cover (its Open Graph
- * picture, the same file) beside the "Latest" meta row, the title, a
- * four-line excerpt, the tags as spans and "Read the post →". On a phone
- * the picture goes on top.
+ * a glass card that is one link — the post's picture (`cardPicture`: its
+ * frontmatter `cover`, or the generated Open Graph one) beside the "Latest"
+ * meta row, the title, a four-line excerpt, the tags as spans and "Read the
+ * post →". On a phone the picture goes on top.
  */
-export function LatestCard({ post, locale, copy }: LatestCardProps) {
+export async function LatestCard({ post, locale, copy }: LatestCardProps) {
   const readingTime = copy.readingTime.replace("{n}", String(post.readingTime));
 
   return (
@@ -30,16 +30,18 @@ export function LatestCard({ post, locale, copy }: LatestCardProps) {
       className="mk-card mk-glass mt-7 gap-3.5 p-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-7 sm:p-3.5"
     >
       {/* The first screen's image on Writing: eager. The picture carries the
-          title, which the card repeats as text: decorative here. */}
+          title, which the card repeats as text: decorative here. A cover of
+          its own is cropped to the generated one's 1200:630 (owner,
+          2026-12-02). */}
       <Image
-        src={coverPath(locale, post.slug)}
+        src={await cardPicture(post)}
         alt=""
         width={ogSize.width}
         height={ogSize.height}
         sizes="(min-width: 1200px) 600px, (min-width: 641px) 50vw, 100vw"
         loading="eager"
         fetchPriority="high"
-        className="box-border block h-auto w-full min-w-0 rounded-media border border-line sm:flex-[1_1_460px] sm:self-center"
+        className="box-border block aspect-[1200/630] h-auto w-full min-w-0 rounded-media border border-line object-cover sm:flex-[1_1_460px] sm:self-center"
       />
       <span className="flex min-w-0 flex-[1_1_340px] flex-col justify-center gap-3.5 px-1.5 pt-1 pb-2 sm:py-3.5 sm:pr-3.5 sm:pl-0">
         <span className="mk-card-meta p-0">

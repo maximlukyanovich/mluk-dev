@@ -5,6 +5,9 @@ export const tagPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 const isoDate = /^\d{4}-\d{2}-\d{2}$/;
 
+/** `./<file>.webp`: a picture beside the post, no folder. */
+const coverPattern = /^\.\/([^/\\]+\.webp)$/;
+
 function fail(file: string, message: string): never {
   throw new Error(`${file}: ${message}`);
 }
@@ -40,7 +43,14 @@ function date(value: unknown, key: string, file: string): string {
 }
 
 /** The keys a post's frontmatter may hold; any other fails (`draft`, a typo). */
-const knownKeys = new Set(["title", "description", "date", "updated", "tags"]);
+const knownKeys = new Set([
+  "title",
+  "description",
+  "date",
+  "updated",
+  "tags",
+  "cover",
+]);
 
 /** Checks a post's frontmatter; a bad field throws with the file's path. */
 export function parseFrontmatter(
@@ -79,11 +89,22 @@ export function parseFrontmatter(
   if (new Set(tags).size !== tags.length)
     fail(file, "frontmatter `tags` has a duplicate");
 
+  let cover: string | undefined;
+  if (data.cover !== undefined) {
+    const match =
+      typeof data.cover === "string" ? coverPattern.exec(data.cover) : null;
+    if (!match) {
+      fail(file, "frontmatter `cover` must be `./<file>.webp` beside the post");
+    }
+    cover = match[1];
+  }
+
   return {
     title,
     description,
     date: published,
     ...(updated !== undefined && { updated }),
     tags: tags as string[],
+    ...(cover !== undefined && { cover }),
   };
 }

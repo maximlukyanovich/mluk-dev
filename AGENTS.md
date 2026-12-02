@@ -196,7 +196,9 @@ conflict between two sources, show it to the owner — never pick one silently.
   being compiled, so the project's own plugins are named by an absolute path
   from `import.meta.url`. The dev server does not reload `options.mjs`:
   restart it, or touch `next.config.ts`. The post `import()` needs one `.mdx`
-  under `content/posts/` to match, or the build fails — hence `_template`.
+  under `content/posts/` to match, or the build fails — hence `_template`;
+  the cover's `import()` (`features/blog/lib/cover.ts`) one `.webp` — hence
+  `_elements/cover.webp`.
 - **Library docs before memory** — Context7 for Next.js, React, Tailwind,
   shadcn/ui, MDX.
 - **A UI change is checked live** — Playwright against the dev server, both

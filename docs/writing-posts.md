@@ -19,7 +19,8 @@ content/posts/<slug>/
   Latin letters, digits and hyphens. `page` and `tag` are reserved.
 - A folder whose name starts with `_` is not a post. `_template` stays in the
   repository even when no post exists: the build needs one `.mdx` under
-  `content/posts/` to compile the blog's import of a post.
+  `content/posts/` to compile the blog's import of a post — and
+  `_elements/cover.webp` one `.webp` for the import of a post's cover.
 - A post without a translation is fine: the language switch on it leads to the
   other locale's blog, and the post shows no «Русский ↗» / «English ↗» pill.
 - Both locales of a post change in the same commit, like the dictionaries.
@@ -33,6 +34,7 @@ description: "One sentence: the lead under the title, the card text, RSS, Open G
 date: 2026-11-18
 updated: 2026-11-19 # optional, not earlier than date
 tags: [nextjs, i18n] # lowercase Latin slugs
+cover: ./intro.en.webp # optional, a .webp beside the post
 ---
 ```
 
@@ -41,6 +43,14 @@ A missing or unknown field (`draft:` is not one), a date that is not
 build with the file's path. Give a translation the same tags: nothing checks
 it, and a tag one locale lacks sends the language switch to the list. The excerpt, reading time and
 table of contents are computed from the text.
+
+The article starts with text: a picture before the first paragraph is a
+`<Figure>` at the top of the MDX, like any other. `cover` names the picture
+the post shows outside its article — the latest-post card on Writing,
+cropped to 1200:630, and the thumbnail of its badge — a `.webp` in the
+post's folder, its own in each locale; a missing file fails the build.
+Without it both show the generated cover, which stays the Open Graph
+picture either way.
 
 ## Text
 
@@ -96,7 +106,11 @@ It grew out of <Project slug="clinical-trials-platform">that platform</Project>.
   plain Badge, no thumbnail — linking to its case, or to Projects when it has
   none. With words inside (`<Project slug="…">that platform</Project>`) it is
   a plain link of those words to the same page, no badge: for a name that
-  takes a case ending, or a phrase; the excerpt reads the words. Name a
+  takes a case ending, or a phrase; the excerpt reads the words. Before
+  choosing the words form over a badge — a long name would break the line —
+  the agent asks the owner whether a card under the paragraph would serve
+  better: the kit's Mini, as How I work's project ribbon draws it, not
+  inline (owner, 2026-12-02). Name a
   published project only: a hidden one would leave a hole in the sentence
   (its words alone stay, unlinked), and the tests fail on it.
 

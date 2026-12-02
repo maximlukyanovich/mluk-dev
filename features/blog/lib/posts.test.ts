@@ -142,6 +142,21 @@ describe("buildPosts", () => {
     ).toThrow(/YYYY-MM-DD/);
   });
 
+  it("finds the cover in the post's folder, or names the file", () => {
+    const root = tree({ "hello/flow.webp": "webp" });
+    const at = (cover: string): PostSource => ({
+      ...source("hello", "en", ""),
+      file: path.join(root, "hello", "en.mdx"),
+      source: `---\ntitle: Hello\ndescription: About.\ndate: 2026-11-18\ntags: [mdx]\ncover: ${cover}\n---\n\nText.`,
+    });
+    expect(buildPosts([at("./flow.webp")])[0]).toMatchObject({
+      cover: "flow.webp",
+    });
+    expect(() => buildPosts([at("./missing.webp")])).toThrow(
+      /hello\/en\.mdx: .*cover.*missing\.webp/,
+    );
+  });
+
   it("names the file of a body that is not valid MDX", () => {
     expect(() =>
       buildPosts([source("hello", "en", frontmatter("Hello") + "<Figure")]),

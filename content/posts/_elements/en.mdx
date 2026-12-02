@@ -3,6 +3,7 @@ title: "Everything a post can hold"
 description: "A reference post: every element the blog renders, and how to write it."
 date: 2026-11-21
 tags: [writing, mdx]
+cover: ./cover.webp
 ---
 
 import home from "./home.png";
@@ -92,7 +93,7 @@ A block longer than 20 lines opens collapsed, with a button under it. The word `
 
 ## Pictures and tables
 
-A picture lives next to the post, in its folder, and is imported at the top of the file. `<Figure>` takes it with a description for screen readers and an optional caption. A file over 1 MB fails the tests.
+A picture lives next to the post, in its folder, and is imported at the top of the file. `<Figure>` takes it with a description for screen readers and an optional caption. A file over 1 MB fails the tests. The frontmatter's optional `cover: ./<file>.webp` names the picture the latest-post card and a post's badge show; without it they show the generated cover, and the article itself starts with text.
 
 <Figure
   src={home}

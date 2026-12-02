@@ -117,6 +117,14 @@ export function buildPosts(sources: readonly PostSource[]): Post[] {
 
     const { data, content } = matter(source, { engines: { yaml } });
     const meta = parseFrontmatter(data, file);
+    if (
+      meta.cover !== undefined &&
+      !existsSync(path.join(path.dirname(file), meta.cover))
+    ) {
+      throw new Error(
+        `${file}: frontmatter \`cover\` ${meta.cover} is not in the post's folder`,
+      );
+    }
     let tree;
     try {
       tree = parseBody(content);

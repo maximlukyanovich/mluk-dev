@@ -21,8 +21,9 @@ describe("contentSecurityPolicy", () => {
   });
 
   it("lets Vercel's analytics load and report on the site's own origin", () => {
-    // /_vercel/insights/* and /_vercel/speed-insights/* (shared/ui/site-analytics.tsx):
-    // a narrower script-src or connect-src would drop every page view silently.
+    // Both scripts and their reports sit on the site's own origin, under a
+    // path Vercel sets per build (shared/ui/site-analytics.tsx): a narrower
+    // script-src or connect-src would drop every page view silently.
     const policy = directives(contentSecurityPolicy(false));
     expect(policy.get("script-src")).toContain("'self'");
     expect(policy.get("connect-src")).toEqual(["'self'"]);

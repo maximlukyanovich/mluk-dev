@@ -181,7 +181,8 @@ conflict between two sources, show it to the owner — never pick one silently.
   (its test in `features/blog/lib/embed.test.ts` fails otherwise). Vercel's
   Web Analytics and Speed Insights need none: rendered only in a Vercel build
   (`shared/ui/site-analytics.tsx`), they load and report on the site's own
-  origin under `/_vercel/*` (`docs/deployment.md`, Analytics).
+  origin, under a path Vercel sets per build (`docs/deployment.md`,
+  Analytics).
 - **Indexing before launch.** A build without `ALLOW_INDEXING=true` —
   every build but Vercel's Production after launch — serves a robots.txt that
   disallows every path and `X-Robots-Tag: noindex, nofollow` on every response;

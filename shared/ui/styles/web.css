@@ -126,3 +126,52 @@
 [data-cv-sheet] {
   page: cv;
 }
+
+/* web-only: the full-size view zooms (owner, 2026-12-03). A click on the
+   picture zooms it once and the next fits it back (zoomable-figure.tsx):
+   the cursor says which. Zoomed, the dialog scrolls instead of fitting —
+   a grid whose item's auto margins centre it while it fits and start it at
+   the edge once it overflows, so every side stays reachable; the picture
+   takes the width the script sets, the caption steps aside, and the buttons
+   stay on the screen while it scrolls. A mouse drag pans it. */
+.mk-lightbox-picture {
+  cursor: zoom-in;
+}
+.mk-lightbox .mk-lightbox-zoom {
+  position: absolute;
+  top: 12px;
+  right: 64px;
+}
+dialog.mk-lightbox[open][data-zoomed] {
+  display: grid;
+  /* the kit's flex centring would centre the track and push an overflowing
+     picture past the left edge, out of the scroll's reach */
+  justify-content: normal;
+  align-items: normal;
+  overflow: auto;
+  padding: 0;
+  overscroll-behavior: contain;
+}
+.mk-lightbox[data-zoomed] .mk-lightbox-picture {
+  margin: auto;
+  max-width: none;
+  max-height: none;
+  cursor: zoom-out;
+}
+.mk-lightbox[data-dragging] .mk-lightbox-picture {
+  cursor: grabbing;
+}
+.mk-lightbox[data-zoomed] .mk-lightbox-caption {
+  display: none;
+}
+.mk-lightbox[data-zoomed] :is(.mk-lightbox-close, .mk-lightbox-zoom) {
+  position: fixed;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(var(--blur-glass, 16px));
+  backdrop-filter: blur(var(--blur-glass, 16px));
+}
+@media (scripting: none) {
+  .mk-lightbox-picture {
+    cursor: default;
+  }
+}

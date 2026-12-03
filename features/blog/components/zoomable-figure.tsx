@@ -1,17 +1,23 @@
 "use client";
 
-import { Maximize2, X } from "lucide-react";
+import { Maximize2, X, ZoomIn, ZoomOut } from "lucide-react";
 import type { StaticImageData } from "next/image";
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 import { FadeImage } from "@/shared/ui/fade-image";
+
+import { zoomScroll, zoomWidth, type ZoomAnchor } from "../lib/zoom";
 
 type ZoomableFigureProps = {
   src: StaticImageData;
   alt: string;
   caption?: string;
-  labels: { open: string; close: string };
+  labels: { open: string; close: string; zoomIn: string; zoomOut: string };
 };
+
+/** The full-size picture: FadeImage keeps its own ref. */
+const pictureOf = (lightbox: HTMLDialogElement | null) =>
+  lightbox?.querySelector<HTMLImageElement>(".mk-lightbox-picture") ?? null;
 
 /** The text column's width: the inline image never needs more. */
 const inlineSizes = "(min-width: 790px) 740px, 100vw";
@@ -25,6 +31,12 @@ const inlineSizes = "(min-width: 790px) 740px, 100vw";
  * a modal left open there would keep the new page from scrolling and from
  * taking a click. Without scripts the button does nothing and the kit hides
  * its icon.
+ *
+ * Inside the dialog a click on the picture zooms it once, keeping the
+ * clicked point under the cursor (`../lib/zoom`), and the next click fits it
+ * back; the dialog then scrolls, and a mouse drags the picture around. The
+ * button beside ✕ does the same from the keyboard, towards the centre.
+ * Closing the dialog fits the picture again.
  */
 export function ZoomableFigure({
   src,
@@ -37,11 +49,67 @@ export function ZoomableFigure({
   // A press that starts or ends on the picture (a drag either way) is no
   // click on the backdrop, though the click lands on the dialog.
   const pressedBackdrop = useRef(false);
+  const [zoom, setZoom] = useState<{
+    width: number;
+    anchor: ZoomAnchor;
+  } | null>(null);
+  // A mouse drag on the zoomed picture pans it; one that moved is no click.
+  const drag = useRef<{
+    x: number;
+    y: number;
+    left: number;
+    top: number;
+    moved: boolean;
+  } | null>(null);
+  const dragged = useRef(false);
 
   useLayoutEffect(() => {
     const lightbox = dialog.current;
     return () => lightbox?.close();
   }, []);
+
+  useLayoutEffect(() => {
+    const lightbox = dialog.current;
+    const image = pictureOf(lightbox);
+    if (!zoom || !lightbox || !image) return;
+    const box = lightbox.getBoundingClientRect();
+    const rect = image.getBoundingClientRect();
+    const { left, top } = zoomScroll(
+      zoom.anchor,
+      {
+        left: rect.left - box.left + lightbox.scrollLeft,
+        top: rect.top - box.top + lightbox.scrollTop,
+        width: rect.width,
+        height: rect.height,
+      },
+      { width: lightbox.clientWidth, height: lightbox.clientHeight },
+    );
+    lightbox.scrollTo({ left, top, behavior: "instant" });
+  }, [zoom]);
+
+  /** Zoom towards a point on the screen, or fit back when zoomed. */
+  function toggleZoom(screenX?: number, screenY?: number) {
+    const lightbox = dialog.current;
+    const image = pictureOf(lightbox);
+    if (zoom) {
+      setZoom(null);
+      return;
+    }
+    if (!lightbox || !image || !image.naturalWidth) return;
+    const box = lightbox.getBoundingClientRect();
+    const rect = image.getBoundingClientRect();
+    const x = screenX ?? rect.left + rect.width / 2;
+    const y = screenY ?? rect.top + rect.height / 2;
+    setZoom({
+      width: zoomWidth(rect.width, image.naturalWidth, window.devicePixelRatio),
+      anchor: {
+        x: (x - rect.left) / rect.width,
+        y: (y - rect.top) / rect.height,
+        screenX: x - box.left,
+        screenY: y - box.top,
+      },
+    });
+  }
 
   return (
     <>
@@ -64,7 +132,11 @@ export function ZoomableFigure({
         ref={dialog}
         className="mk-lightbox"
         aria-label={alt}
-        onClose={() => opener.current?.focus()}
+        data-zoomed={zoom ? "" : undefined}
+        onClose={() => {
+          setZoom(null);
+          opener.current?.focus();
+        }}
         // The dialog fills the viewport; a click outside the picture lands
         // on the dialog itself, which stands for the backdrop.
         onPointerDown={(event) => {
@@ -86,8 +158,70 @@ export function ZoomableFigure({
             not upscale, and the browser then reads a smaller natural size,
             which the kit's `width: auto` shows. Lazy in a closed dialog, so
             it loads when opened. */}
-        <FadeImage src={src} alt={alt} unoptimized />
+        <FadeImage
+          src={src}
+          alt={alt}
+          unoptimized
+          draggable={false}
+          className="mk-lightbox-picture"
+          style={zoom ? { width: zoom.width } : undefined}
+          onClick={(event) => {
+            if (dragged.current) {
+              dragged.current = false;
+              return;
+            }
+            toggleZoom(event.clientX, event.clientY);
+          }}
+          onPointerDown={(event) => {
+            const lightbox = dialog.current;
+            if (!zoom || !lightbox || event.pointerType !== "mouse") return;
+            drag.current = {
+              x: event.clientX,
+              y: event.clientY,
+              left: lightbox.scrollLeft,
+              top: lightbox.scrollTop,
+              moved: false,
+            };
+            event.currentTarget.setPointerCapture(event.pointerId);
+          }}
+          onPointerMove={(event) => {
+            const lightbox = dialog.current;
+            const start = drag.current;
+            if (!start || !lightbox) return;
+            const dx = event.clientX - start.x;
+            const dy = event.clientY - start.y;
+            if (!start.moved && Math.hypot(dx, dy) < 4) return;
+            start.moved = true;
+            lightbox.dataset.dragging = "";
+            lightbox.scrollTo({
+              left: start.left - dx,
+              top: start.top - dy,
+              behavior: "instant",
+            });
+          }}
+          onPointerUp={() => {
+            dragged.current = drag.current?.moved ?? false;
+            drag.current = null;
+            delete dialog.current?.dataset.dragging;
+          }}
+          onPointerCancel={() => {
+            drag.current = null;
+            delete dialog.current?.dataset.dragging;
+          }}
+        />
         {caption && <p className="mk-lightbox-caption">{caption}</p>}
+        <button
+          type="button"
+          className="mk-icon-btn mk-lightbox-zoom"
+          aria-label={zoom ? labels.zoomOut : labels.zoomIn}
+          onClick={() => toggleZoom()}
+        >
+          {zoom ? (
+            <ZoomOut strokeWidth={1.8} aria-hidden="true" />
+          ) : (
+            <ZoomIn strokeWidth={1.8} aria-hidden="true" />
+          )}
+        </button>
         <button
           type="button"
           className="mk-icon-btn mk-lightbox-close"

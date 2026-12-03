@@ -225,6 +225,8 @@
   "media": {
     "openFull": "Открыть в полный размер: {alt}",
     "close": "Закрыть",
+    "zoomIn": "Увеличить",
+    "zoomOut": "Уменьшить",
     "play": "Смотреть: {title}",
     "watchYouTube": "Смотреть на YouTube",
     "watchVimeo": "Смотреть на Vimeo",

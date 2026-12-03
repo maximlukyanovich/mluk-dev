@@ -114,6 +114,11 @@ It grew out of <Project slug="clinical-trials-platform">that platform</Project>.
   inline (owner, 2026-12-02). Name a
   published project only: a hidden one would leave a hole in the sentence
   (its words alone stay, unlinked), and the tests fail on it.
+- **A project's name as plain text** — a proper name (Expera, My Tale,
+  agent-tools) written without `Project`, such as a case's own name or a
+  name repeated in its own case, is bold: `**Expera**`. Not in a `title`,
+  an `alt` or code, and not a descriptive name ("AI shopping assistant")
+  (owner, 2026-12-03).
 
 ## A project case
 

@@ -166,7 +166,7 @@
   },
   "writing": {
     "title": "Writing",
-    "lead": "Notes on building for the web — Next.js, CSS, i18n and the decisions behind this site.",
+    "lead": "Notes on how I build web products — working with AI agents, frontend, backend and the decisions behind this site.",
     "pageTitle": "{title} · page {n}",
     "tagTitle": "#{tag} · {title}",
     "latest": "Latest",

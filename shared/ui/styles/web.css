@@ -181,9 +181,10 @@ dialog.mk-lightbox[open][data-zoomed] {
    title wraps beside it). The top post keeps its stack. Another row is one
    line while it has the room (its own width, a container query) — title,
    tags, read time, the date at the end; narrower, it stacks as the top post
-   without the excerpt: the title and date, the tags under them; on a phone
-   the tags take a line of their own under the picture, the date a line
-   above the title at the right. */
+   without the excerpt: the title and date, the tags under them. On a phone
+   (canvas, question 5, A; owner, 2026-12-03) the title stands at the
+   picture's right with "date · read time" under it, and the tags take a
+   line of their own under both. */
 .mk-postlist > li {
   container: post / inline-size;
 }
@@ -229,24 +230,39 @@ dialog.mk-lightbox[open][data-zoomed] {
 @media (max-width: 640px) {
   .mk-post:not(.mk-post-lead) {
     display: grid;
-    grid-template-columns: 96px minmax(0, 1fr);
-    gap: 10px 14px;
+    /* The picture's 96px and its 14px gap: the date and the read time sit
+       side by side in columns 2 and 3, so the grid has no column gap. */
+    grid-template-columns: 110px max-content minmax(0, 1fr);
+    gap: 4px 0;
   }
-  .mk-post:not(.mk-post-lead) .mk-post-body {
+  .mk-post:not(.mk-post-lead) :is(.mk-post-body, .mk-post-head, .mk-post-meta) {
     display: contents;
   }
-  .mk-post:not(.mk-post-lead) .mk-post-head {
-    grid-column: 2;
-    flex-direction: column-reverse;
-    align-items: stretch;
-    gap: 4px;
+  .mk-post:not(.mk-post-lead) .mk-post-pic {
+    grid-area: 1 / 1 / 3 / 2;
+    margin-right: 14px;
+  }
+  .mk-post:not(.mk-post-lead) .mk-post-title {
+    grid-area: 1 / 2 / 2 / 4;
+  }
+  .mk-post:not(.mk-post-lead) :is(.mk-post-date, .mk-post-read) {
+    align-self: start;
+    font-size: 12px;
+    line-height: 1.5;
   }
   .mk-post:not(.mk-post-lead) .mk-post-date {
-    align-self: flex-end;
-    font-size: 12px;
+    grid-area: 2 / 2 / 3 / 3;
   }
-  .mk-post:not(.mk-post-lead) .mk-post-meta {
-    grid-column: 1 / -1;
-    justify-content: space-between;
+  .mk-post:not(.mk-post-lead) .mk-post-read {
+    grid-area: 2 / 3 / 3 / 4;
+  }
+  .mk-post:not(.mk-post-lead) .mk-post-read::before {
+    content: "·";
+    content: "·" / "";
+    padding-inline: 0.5em;
+  }
+  .mk-post:not(.mk-post-lead) .mk-tags {
+    grid-area: 3 / 1 / 4 / -1;
+    margin-top: 6px;
   }
 }

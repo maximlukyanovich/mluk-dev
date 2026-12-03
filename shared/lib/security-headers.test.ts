@@ -20,6 +20,24 @@ describe("contentSecurityPolicy", () => {
     expect(policy.has("upgrade-insecure-requests")).toBe(true);
   });
 
+  it("lets Vercel's analytics load and report on the site's own origin", () => {
+    // /_vercel/insights/* and /_vercel/speed-insights/* (shared/ui/site-analytics.tsx):
+    // a narrower script-src or connect-src would drop every page view silently.
+    const policy = directives(contentSecurityPolicy(false));
+    expect(policy.get("script-src")).toContain("'self'");
+    expect(policy.get("connect-src")).toEqual(["'self'"]);
+  });
+
+  it("allows no third-party script in dev either", () => {
+    const policy = directives(contentSecurityPolicy(true));
+    expect(policy.get("script-src")).toEqual([
+      "'self'",
+      "'unsafe-inline'",
+      "'unsafe-eval'",
+    ]);
+    expect(policy.get("connect-src")).toEqual(["'self'"]);
+  });
+
   it("adds eval and keeps HTTP in dev", () => {
     const policy = directives(contentSecurityPolicy(true));
     expect(policy.get("script-src")).toContain("'unsafe-eval'");

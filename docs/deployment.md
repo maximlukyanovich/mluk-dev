@@ -12,17 +12,18 @@ Cloudflare, the registration stays with the registrar (Hostinger).
 ## Status
 
 The one place that says what is connected; `AGENTS.md`, the project profile
-and `README.md` point here. Checked live on 2026-12-01, mail on 2026-12-02.
+and `README.md` point here. Checked live on 2026-12-01, mail on 2026-12-02,
+analytics on 2026-12-03.
 
 - **Working:** the Vercel project; production from `main` at
   `https://mluk.dev` (a Let's Encrypt certificate, functions in `fra1`);
   `www.mluk.dev` → `mluk.dev`, 308; a preview and a Vercel check on every
   pull request; the zone on Cloudflare, DNS only; mail to `hello@mluk.dev`,
   received only, through Cloudflare Email Routing — any other address on the
-  domain is refused (Mail, below).
+  domain is refused (Mail, below); Web Analytics and Speed Insights, both
+  collecting from the preview of PR #25 (Analytics, below).
 - **Not yet:** indexing — `ALLOW_INDEXING` waits for launch (below), so every
-  response is `noindex`. Analytics and search-engine verification are
-  queued, not started.
+  response is `noindex`; search-engine verification is queued, not started.
 
 ## Vercel project
 
@@ -56,6 +57,34 @@ In Vercel → Settings → Domains:
 - `www.mluk.dev` — redirect to `mluk.dev`, 308;
 - `mluk-dev.vercel.app` — removed from the production domains; per-deployment
   URLs stay, and Vercel marks them `noindex`.
+
+## Analytics
+
+Vercel Web Analytics and Speed Insights, both cookieless, so no consent
+banner (owner, 2026-12-03).
+
+- **In the dashboard**: Web Analytics is turned on in the project's
+  Analytics tab; a deployment made after that serves `/_vercel/insights/*`.
+  Speed Insights has no switch on Hobby: its free tier collects once the
+  package is deployed, though a deployment's card reads "Not Enabled". Its
+  Enable — `vercel project speed-insights enable` too — is the upgrade to
+  the paid Speed Insights Plus. The free tier shows the Real Experience
+  Score by route; the per-metric panels are marked "Available in Plus".
+- **In the code**: `shared/ui/site-analytics.tsx` in the root layout renders
+  `<Analytics />` and `<SpeedInsights />` only when `VERCEL=1` — in a Vercel
+  build, production and previews alike. `next dev` and a local `next start`
+  get neither: the one would load debug scripts from a third-party origin, the
+  other has no `/_vercel/*` routes.
+- **CSP**: both scripts and their reports stay on the site's own origin, which
+  `'self'` already allows; `shared/lib/security-headers.test.ts` fails if
+  `script-src` or `connect-src` loses it.
+- **Previews count too**: the dashboard shows Production by default and
+  Preview by its environment filter; both draw on one allowance.
+- **Hobby limits**: 50,000 Web Analytics events a month and 10,000 Speed
+  Insights events over 30 days; a month of history, no custom events. Past
+  its limit Web Analytics stops collecting after a three-day grace period,
+  and nothing is billed. Pro is a separate decision (Hobby is
+  non-commercial).
 
 ## Cloudflare DNS
 

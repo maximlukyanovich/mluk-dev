@@ -5,6 +5,7 @@ import { locales, ogLocale } from "@/shared/i18n/locales";
 import { manifestPath } from "@/shared/lib/manifest";
 import { siteUrl } from "@/shared/lib/site";
 import { fontVariables } from "@/shared/ui/fonts";
+import { SiteAnalytics } from "@/shared/ui/site-analytics";
 import { themeColor } from "@/shared/ui/theme-color";
 import { ThemeProvider } from "@/shared/ui/theme-provider";
 
@@ -60,6 +61,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         >
           {children}
         </ThemeProvider>
+        <SiteAnalytics />
       </body>
     </html>
   );

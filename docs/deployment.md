@@ -64,7 +64,7 @@ Vercel Web Analytics and Speed Insights, both cookieless, so no consent
 banner (owner, 2026-12-03).
 
 - **In the dashboard**: Web Analytics is turned on in the project's
-  Analytics tab; a deployment made after that serves `/_vercel/insights/*`.
+  Analytics tab; a deployment made after that serves its script.
   Speed Insights has no switch on Hobby: its free tier collects once the
   package is deployed, though a deployment's card reads "Not Enabled". Its
   Enable — `vercel project speed-insights enable` too — is the upgrade to
@@ -74,7 +74,14 @@ banner (owner, 2026-12-03).
   `<Analytics />` and `<SpeedInsights />` only when `VERCEL=1` — in a Vercel
   build, production and previews alike. `next dev` and a local `next start`
   get neither: the one would load debug scripts from a third-party origin, the
-  other has no `/_vercel/*` routes.
+  other has no route to serve them from.
+- **Where they load from**: the site's own origin, under a path Vercel sets
+  per build — `/_vercel/insights/*` and `/_vercel/speed-insights/*` by the
+  packages' default, a hashed `/<16 hex>/script.js` on production (two such
+  scripts on `mluk.dev`, 2026-12-03). A check in DevTools looks for
+  `script.js` and the `view` and `vitals` requests, not for `/_vercel/`. A
+  headless Playwright browser loaded both scripts there but sent no page view,
+  so whether data is sent is checked in a real browser.
 - **CSP**: both scripts and their reports stay on the site's own origin, which
   `'self'` already allows; `shared/lib/security-headers.test.ts` fails if
   `script-src` or `connect-src` loses it.

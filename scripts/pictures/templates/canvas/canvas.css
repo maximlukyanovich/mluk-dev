@@ -1,0 +1,35 @@
+/* A Claude Design canvas, rebuilt: frames from their PNG exports, titles and stickers from the canvas's canvas.json. The board is laid out in canvas units and scaled to the stage by `transform` on .board. */
+@font-face{font-family:OS;font-weight:400;src:url(../chat-panel/fonts/open-sans-latin-400-normal.woff2)}
+@font-face{font-family:OS;font-weight:400;src:url(../chat-panel/fonts/open-sans-cyrillic-400-normal.woff2);unicode-range:U+0400-04FF}
+@font-face{font-family:OS;font-weight:700;src:url(../chat-panel/fonts/open-sans-latin-700-normal.woff2)}
+@font-face{font-family:OS;font-weight:700;src:url(../chat-panel/fonts/open-sans-cyrillic-700-normal.woff2);unicode-range:U+0400-04FF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#171717;position:relative;overflow:hidden;font-family:OS,sans-serif}
+.board{position:absolute;left:0;top:0;transform-origin:0 0}
+/* A section title (canvas "title1") */
+.title1{position:absolute;font-size:70px;font-weight:700;line-height:1.15;color:#d8d8d8;white-space:nowrap}
+/* A frame: the export inside, cut at the frame's crop height; its title is a sibling 36 units above */
+.frame{position:absolute;outline:2px solid #2a2f3b;background:#0a0c13}
+.frame img{display:block;width:100%}
+.frame.cut{overflow:hidden}
+.ftitle{position:absolute;font-size:19px;line-height:24px;color:#858585;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* A sticker: canvas fills, sharp corners */
+.note{position:absolute;padding:14px 18px 16px;font-size:16px;line-height:1.45;color:#333;white-space:pre-wrap;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.note.green{background:#cfe5c9}.note.orange{background:#f8d9b8}.note.purple{background:#d8c9eb}.note.blue{background:#c8daf4}.note.yellow{background:#f6e7a6}
+/* A screenshot set on the stage as it is: a cut of the real canvas, or the live site */
+.shot{position:absolute;border-radius:10px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);outline:1px solid #333}
+.shot img{display:block;width:100%}
+.label{position:absolute;font-size:17px;line-height:1.2;color:#9a9a9a;white-space:nowrap}
+/* A comment popover of the canvas, typeset from its thread: the pin on the frame and the open thread */
+.pin{position:absolute;display:flex;padding:3px;border-radius:999px;background:#2b2c31;box-shadow:0 0 0 2px #4a7de0}
+.pin .av+.av{margin-left:-6px}
+.pin .av.ml{position:relative;z-index:1}
+.av{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:none;border-radius:50%;font-style:normal;font-size:8px;font-weight:700;color:#fff}
+.av.ml{background:#d64545}
+.av.cl{background:#d9774b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M10 4v12M4 10h12M5.8 5.8l8.4 8.4M14.2 5.8l-8.4 8.4'/%3E%3C/g%3E%3C/svg%3E") center/12px no-repeat}
+.pop{position:absolute;padding:14px 16px 14px;border-radius:12px;background:#232428;outline:2px solid #4a7de0;box-shadow:0 24px 60px rgba(0,0,0,.55);color:#ececec;font-size:13px;line-height:1.5}
+.pop .who{display:flex;align-items:center;gap:8px;font-size:12px}
+.pop .who:not(:first-child){margin-top:14px}
+.pop p{margin-top:6px}
+.pop .at{color:#6f9cf0}
+.pop .ask{margin-top:14px;padding:9px 12px;border-radius:8px;background:#2e2f34;color:#8a8a8a;font-size:12px}

@@ -1,4 +1,5 @@
-// Build the content pictures, 1600 px wide at quality 80; they are committed.
+// Build the content pictures, 1600 px wide at quality 80 (a post's stage may
+// name its own width: lib/cases.mjs, outWidth); they are committed.
 // - A case's `cases/<library>/<name>.html` — a chat panel
 //   (templates/chat-panel/recipe.md) — is rendered on the case stage
 //   (templates/cover/case.html) into `content/projects/<library>/<name>.webp`.
@@ -20,6 +21,7 @@ import { chromium } from "playwright";
 import {
   isPostPicture,
   listPictures,
+  outWidth,
   panelHeight,
   pictureTarget,
   stageSize,
@@ -43,17 +45,21 @@ try {
   // the run before anything is written.
   jobs = files.map((file) => {
     const html = readFileSync(file, "utf8");
-    return isPostPicture(file)
-      ? {
-          file,
-          target: pictureTarget(root, file),
-          stage: stageSize(html, file),
-        }
-      : {
-          file,
-          target: pictureTarget(root, file),
-          height: panelHeight(html, file),
-        };
+    if (!isPostPicture(file)) {
+      return {
+        file,
+        target: pictureTarget(root, file),
+        height: panelHeight(html, file),
+        width: OUT_WIDTH,
+      };
+    }
+    const stage = stageSize(html, file);
+    return {
+      file,
+      target: pictureTarget(root, file),
+      stage,
+      width: outWidth(html, stage, file),
+    };
   });
 } catch (error) {
   console.error(`pictures: ${error.message}`);
@@ -68,7 +74,7 @@ try {
   });
   const encoder = await browser.newPage();
 
-  for (const { file, target, height, stage: own } of jobs) {
+  for (const { file, target, height, stage: own, width } of jobs) {
     if (own) {
       await shooter.setViewportSize(own);
       await shooter.goto(pathToFileURL(file).href);
@@ -112,7 +118,7 @@ try {
         }
         return { data: btoa(binary), width, height };
       },
-      { png: png.toString("base64"), width: OUT_WIDTH, quality: QUALITY },
+      { png: png.toString("base64"), width, quality: QUALITY },
     );
 
     const buffer = Buffer.from(webp.data, "base64");

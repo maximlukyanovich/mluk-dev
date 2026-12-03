@@ -9,6 +9,7 @@ import {
   isPostPicture,
   listCases,
   listPictures,
+  outWidth,
   panelHeight,
   pictureTarget,
   stageSize,
@@ -127,6 +128,40 @@ describe("stageSize", () => {
     assert.throws(
       () => stageSize('<body style="height:651px">', "a.html"),
       /a.html: the stage has no/,
+    );
+  });
+});
+
+describe("outWidth", () => {
+  const stage = { width: 1600, height: 900 };
+
+  it("is 1600 px when the stage names no width", () => {
+    assert.equal(
+      outWidth('<body style="width:1600px;height:900px">', stage, "a.html"),
+      1600,
+    );
+  });
+
+  it("reads the stage's own output width", () => {
+    assert.equal(
+      outWidth(
+        '<body style="width:1600px;height:900px" data-out-width="2800">',
+        stage,
+        "a.html",
+      ),
+      2800,
+    );
+  });
+
+  it("refuses a width the 2x render cannot fill", () => {
+    assert.throws(
+      () =>
+        outWidth(
+          '<body style="width:1600px;height:900px" data-out-width="3400">',
+          stage,
+          "a.html",
+        ),
+      /a.html: data-out-width 3400 is over the 2x render, 3200/,
     );
   });
 });

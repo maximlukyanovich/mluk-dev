@@ -12,9 +12,11 @@ export const frameOrigins = [
  * render per request, and the site prerenders (owner, 2026-11-22). Inline
  * scripts stay allowed — Next's RSC payload and next-themes' script are
  * inline — while other origins, plugins, `<base>`, foreign forms and framing
- * by another site are not. A new third-party origin (analytics, Giscus,
- * Upstash) is added here. Dev adds `'unsafe-eval'` for React's debugging and
- * drops the HTTPS upgrade, since localhost is served over HTTP.
+ * by another site are not. A new third-party origin (Giscus, Upstash) is
+ * added here; Vercel's analytics needs none — it loads and reports on the
+ * site's own origin (shared/ui/site-analytics.tsx). Dev adds `'unsafe-eval'`
+ * for React's debugging and drops the HTTPS upgrade, since localhost is
+ * served over HTTP.
  */
 export function contentSecurityPolicy(isDev: boolean): string {
   return [

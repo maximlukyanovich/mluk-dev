@@ -21,8 +21,8 @@ and `README.md` point here. Checked live on 2026-12-01, mail on 2026-12-02.
   received only, through Cloudflare Email Routing — any other address on the
   domain is refused (Mail, below).
 - **Not yet:** indexing — `ALLOW_INDEXING` waits for launch (below), so every
-  response is `noindex`. Analytics and search-engine verification are
-  queued, not started.
+  response is `noindex`. Analytics is in the code (Analytics, below), its
+  live check waits; search-engine verification is queued, not started.
 
 ## Vercel project
 
@@ -56,6 +56,32 @@ In Vercel → Settings → Domains:
 - `www.mluk.dev` — redirect to `mluk.dev`, 308;
 - `mluk-dev.vercel.app` — removed from the production domains; per-deployment
   URLs stay, and Vercel marks them `noindex`.
+
+## Analytics
+
+Vercel Web Analytics and Speed Insights, both cookieless, so no consent
+banner (owner, 2026-12-03).
+
+- **Turned on in the dashboard**: the project's Analytics tab → Enable, its
+  Speed Insights tab → Enable. A deployment made after that serves the
+  `/_vercel/insights/*` and `/_vercel/speed-insights/*` routes. Not
+  `vercel project speed-insights enable`: that command upgrades the project
+  to the paid Speed Insights Plus.
+- **In the code**: `shared/ui/site-analytics.tsx` in the root layout renders
+  `<Analytics />` and `<SpeedInsights />` only when `VERCEL=1` — in a Vercel
+  build, production and previews alike. `next dev` and a local `next start`
+  get neither: the one would load debug scripts from a third-party origin, the
+  other has no `/_vercel/*` routes.
+- **CSP**: both scripts and their reports stay on the site's own origin, which
+  `'self'` already allows; `shared/lib/security-headers.test.ts` fails if
+  `script-src` or `connect-src` loses it.
+- **Previews count too**: the dashboard shows Production by default and
+  Preview by its environment filter; both draw on one allowance.
+- **Hobby limits**: 50,000 Web Analytics events a month and 10,000 Speed
+  Insights events over 30 days; a month of history, no custom events. Past
+  its limit Web Analytics stops collecting after a three-day grace period,
+  and nothing is billed. Pro is a separate decision (Hobby is
+  non-commercial).
 
 ## Cloudflare DNS
 

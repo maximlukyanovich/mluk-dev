@@ -175,3 +175,78 @@ dialog.mk-lightbox[open][data-zoomed] {
     cursor: default;
   }
 }
+
+/* web-only: a post's date is not under its picture (owner, 2026-12-03): it
+   stands at the title's right, on its baseline, in .mk-post-head (a long
+   title wraps beside it). The top post keeps its stack. Another row is one
+   line while it has the room (its own width, a container query) — title,
+   tags, read time, the date at the end; narrower, it stacks as the top post
+   without the excerpt: the title and date, the tags under them; on a phone
+   the tags take a line of their own under the picture, the date a line
+   above the title at the right. */
+.mk-postlist > li {
+  container: post / inline-size;
+}
+.mk-post-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+}
+.mk-post-head .mk-post-title {
+  flex: 1 1 auto;
+}
+.mk-post-head .mk-post-date {
+  flex: none;
+}
+@container post (min-width: 900px) {
+  .mk-post:not(.mk-post-lead) .mk-post-head {
+    display: contents;
+  }
+  .mk-post:not(.mk-post-lead) .mk-post-title {
+    flex: 1 1 300px;
+  }
+  .mk-post:not(.mk-post-lead) .mk-post-meta {
+    order: 1;
+  }
+  .mk-post:not(.mk-post-lead) .mk-post-date {
+    order: 2;
+  }
+}
+@container post (max-width: 899.98px) {
+  .mk-post:not(.mk-post-lead) .mk-post-body {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .mk-post:not(.mk-post-lead) :is(.mk-post-meta, .mk-post-read) {
+    flex: none;
+    gap: 4px 12px;
+    text-align: left;
+  }
+}
+@media (max-width: 640px) {
+  .mk-post:not(.mk-post-lead) {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 10px 14px;
+  }
+  .mk-post:not(.mk-post-lead) .mk-post-body {
+    display: contents;
+  }
+  .mk-post:not(.mk-post-lead) .mk-post-head {
+    grid-column: 2;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 4px;
+  }
+  .mk-post:not(.mk-post-lead) .mk-post-date {
+    align-self: flex-end;
+    font-size: 12px;
+  }
+  .mk-post:not(.mk-post-lead) .mk-post-meta {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+  }
+}

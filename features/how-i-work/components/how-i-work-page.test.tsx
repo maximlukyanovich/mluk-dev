@@ -30,7 +30,7 @@ const render = (overrides?: Partial<HowIWorkSlots>) =>
 
 /**
  * The design phase links a post, whether or not the content does now: the
- * live content leaves `post` out until the post is written (roadmap, 13p).
+ * live content leaves `post` out until the post is written.
  */
 const fixturePost = { slug: "a-post", text: "The whole story is in {post}." };
 vi.mock("../lib/content", async (importOriginal) => {

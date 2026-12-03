@@ -77,7 +77,11 @@
         "Контент — тексты и фотографии (вы)",
         "Технический план — стек, хостинг, интеграции (я)"
       ],
-      "examples": ["mluk-dev", "expera", "ai-shopping-assistant"]
+      "examples": ["mluk-dev", "expera", "ai-shopping-assistant"],
+      "post": {
+        "slug": "how-this-site-was-made",
+        "text": "Весь процесс работы над дизайном этого сайта описан в статье {post}."
+      }
     },
     {
       "id": "build",

@@ -1,0 +1,44 @@
+/* A chart for a post: a static SVG on the cover's background (../cover/stage.css), no windows: the chart is the whole picture. The source sets its size in <body style="width:1440px;height:Hpx">, the SVG takes the same size. Recipe: recipe.md */
+@font-face{font-family:OS;font-weight:400;src:url(../chat-panel/fonts/open-sans-latin-400-normal.woff2);unicode-range:U+0000-024F,U+2000-206F,U+20AC,U+2190-21FF,U+2212,U+2713}
+@font-face{font-family:OS;font-weight:600;src:url(../chat-panel/fonts/open-sans-latin-600-normal.woff2);unicode-range:U+0000-024F,U+2000-206F,U+20AC,U+2190-21FF,U+2212,U+2713}
+@font-face{font-family:OS;font-weight:400;src:url(../chat-panel/fonts/open-sans-cyrillic-400-normal.woff2);unicode-range:U+0400-04FF}
+@font-face{font-family:OS;font-weight:600;src:url(../chat-panel/fonts/open-sans-cyrillic-600-normal.woff2);unicode-range:U+0400-04FF}
+@font-face{font-family:JBM;font-weight:400;src:url(../chat-panel/fonts/jetbrains-mono-latin-400-normal.woff2)}
+@font-face{font-family:JBM;font-weight:400;src:url(../chat-panel/fonts/jetbrains-mono-cyrillic-400-normal.woff2);unicode-range:U+0400-04FF}
+body{font-family:OS,sans-serif}
+.chart{position:absolute;left:0;top:0;display:block}
+/* State colours, one per meaning in every chart of the series */
+.chart{--done:#5aa05a;--open:#1e88e5;--wip:#c9a43a;--deferred:#6e6e6e;--ink:#e6e6e6;--muted:#a1a1a1;--faint:#7a7a7a;--grid:#3a3a3a;--card:#2f2f2f;--line:#474747}
+/* Text: labels 17 px, values 17 px 600, small notes 15 px, mono ids 15 px; never in a series colour */
+.chart text{font-family:OS,sans-serif;font-size:17px;fill:var(--muted)}
+.chart .v{font-weight:600;fill:var(--ink)}
+.chart .h{font-size:19px;font-weight:600;fill:var(--ink)}
+.chart .s{font-size:15px}
+.chart .m{font-family:JBM,monospace;font-size:15px;fill:var(--faint)}
+.chart .ink{fill:var(--ink)}
+.chart .end{text-anchor:end}.chart .mid{text-anchor:middle}
+/* Grid and axes: recessive */
+.chart .grid{stroke:var(--grid);stroke-width:1}
+.chart .axis{stroke:var(--line);stroke-width:2}
+/* Marks: fills by state, a 2 px surface gap between neighbours (stroke of the background) */
+.chart .done{fill:var(--done)}.chart .open{fill:var(--open)}.chart .wip{fill:var(--wip)}.chart .deferred{fill:var(--deferred)}
+.chart .bar{fill:#8a8a8a}
+.chart .gap{stroke:#262626;stroke-width:2}
+/* Lines and points of a timeline */
+.chart .lane{stroke:var(--open);stroke-width:2;stroke-linecap:round}
+.chart .trunk{stroke:#8a8a8a;stroke-width:2}
+.chart .dot{fill:var(--open);stroke:#262626;stroke-width:2}
+.chart .merge{fill:var(--done);stroke:#262626;stroke-width:2}
+.chart .tick{stroke:#8a8a8a;stroke-width:2;opacity:.55}
+/* A card that groups items (a section of a roadmap) */
+.chart .card{fill:var(--card);stroke:var(--line);stroke-width:1}
+.chart .card.later{fill:none;stroke-dasharray:6 6}
+/* An item's state mark: ✓ in a green disc, an open ring, a dash */
+.chart .ring{fill:none;stroke:var(--open);stroke-width:2}
+.chart .check{fill:none;stroke:#1c1c1c;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.chart .dash{stroke:var(--deferred);stroke-width:3;stroke-linecap:round}
+.chart .here{fill:none;stroke:var(--open);stroke-width:2;stroke-dasharray:4 4}
+/* Approximate data: hatched over its fill and faded */
+.chart .restored{fill:url(#hatch)}
+.chart .approx{opacity:.7}
+.chart .band{fill:#ffffff;opacity:.035}

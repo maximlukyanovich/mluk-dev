@@ -198,7 +198,7 @@ Claude Code's session history records how many tokens each of the agent's replie
   caption="Two weeks of work: pull requests, tokens per day and session starts."
 />
 
-Almost all the tokens are cache reads. Every step of the agent sends the model the whole conversation again: instructions, the files it has read, the results of commands. The repeated part comes from the cache and costs a twentieth of ordinary input, but the longer the session, the more it rereads at every step. The most expensive day, 21 November, went to the blog: one of its sessions, 280 replies long, read 107 million tokens from the cache. The lesson: split a long task into sessions before the context grows large.
+Almost all the tokens are cache reads. Every step of the agent sends the model the whole conversation again: instructions, the files it has read, the results of commands. The repeated part comes from the cache and, on Opus 5.5, costs a twentieth of ordinary input,[^cache-price] but the longer the session, the more it rereads at every step. The most expensive day, 21 November, went to the blog: one of its sessions, 280 replies long, read 107 million tokens from the cache. The lesson: split a long task into sessions before the context grows large.
 
 I worked on a Max subscription at $100 a month. The same subscription carried my full-time main job and, from time to time, other projects: the plugin libraries, <Project slug="expera" />, other personal projects, LinkedIn activity with Claude in the cloud. The subscription's limits were never exceeded over this time, so beyond it the site cost nothing.
 
@@ -215,3 +215,5 @@ I worked on a Max subscription at $100 a month. The same subscription carried my
 The post was written before the launch, so the diagram shows the plan as of that day. At that point the launch still waited on icons on links, share links, a Lighthouse and axe check, and verifying the site with search engines; after them the site opened for indexing. The second wave — comments, likes, `/now`, `/uses`, notes, search, a newsletter and a video of how the canvas work went — comes after the launch.
 
 Where an agent may decide on its own and where it must stop and ask is the subject of the next post: [“Where an agent's mistake stays silent”](/en/writing/silent-agent-mistakes).
+
+[^cache-price]: Cache reads on Claude Opus 5.5 cost $0.20 per million tokens against $4 for ordinary input, 0.05x; on most other models the multiplier is 0.1x. Source: [Anthropic's API pricing](https://platform.claude.com/docs/en/about-claude/pricing#prompt-caching). Every session of this site ran on Opus 5.5.

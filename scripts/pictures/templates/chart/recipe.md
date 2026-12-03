@@ -63,3 +63,8 @@ title on the picture, the `Figure` gives them. Its source is
   from the card's edge and the label at 52 px; a group that comes later is a
   dashed card (`.card.later`). The row of the item the post is about is
   outlined by `.here`.
+- The look (owner, 2026-12-04): the stage is a cool radial gradient after
+  the site's dark `--bg` (`../cover/stage.css`, `#262a33 → #101217`); a card
+  or a box is translucent and a touch warm (`.card`: a beige tint, `rgba(255,238,214)`,
+  at about 6.5 %, its border at 13 %), so it stands off the cool ground without a solid
+  grey of its own. A scheme of steps (boxes and arrows) uses the same `.card`.

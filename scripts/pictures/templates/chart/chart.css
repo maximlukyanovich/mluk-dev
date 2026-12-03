@@ -23,15 +23,15 @@ body{font-family:OS,sans-serif}
 /* Marks: fills by state, a 2 px surface gap between neighbours (stroke of the background) */
 .chart .done{fill:var(--done)}.chart .open{fill:var(--open)}.chart .wip{fill:var(--wip)}.chart .deferred{fill:var(--deferred)}
 .chart .bar{fill:#8a8a8a}
-.chart .gap{stroke:#262626;stroke-width:2}
+.chart .gap{stroke:#1a1d24;stroke-width:2}
 /* Lines and points of a timeline */
 .chart .lane{stroke:var(--open);stroke-width:2;stroke-linecap:round}
 .chart .trunk{stroke:#8a8a8a;stroke-width:2}
-.chart .dot{fill:var(--open);stroke:#262626;stroke-width:2}
-.chart .merge{fill:var(--done);stroke:#262626;stroke-width:2}
+.chart .dot{fill:var(--open);stroke:#1a1d24;stroke-width:2}
+.chart .merge{fill:var(--done);stroke:#1a1d24;stroke-width:2}
 .chart .tick{stroke:#8a8a8a;stroke-width:2;opacity:.55}
 /* A card that groups items (a section of a roadmap) */
-.chart .card{fill:var(--card);stroke:var(--line);stroke-width:1}
+.chart .card{fill:rgba(255,238,214,.065);stroke:rgba(255,236,210,.13);stroke-width:1}
 .chart .card.later{fill:none;stroke-dasharray:6 6}
 /* An item's state mark: ✓ in a green disc, an open ring, a dash */
 .chart .ring{fill:none;stroke:var(--open);stroke-width:2}

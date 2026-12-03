@@ -75,20 +75,28 @@ export function stageSize(html, file) {
 }
 
 /** The width of the built picture: 1600 px, the 740 px column at 2x with room
- * for the zoom, or the stage's own `data-out-width` on `<body>` — for a canvas
- * whose detail shows only in the full-size view. Chromium renders the stage at
- * twice its CSS size, so a wider picture would be upscaled. */
+ * for the zoom, or the stage's own `data-out-width` on `<body>` — for a picture
+ * whose detail shows only in the full-size view, up to the stage at 4x. */
 export function outWidth(html, stage, file) {
   const match = html.match(/<body [^>]*data-out-width="(\d+)"/);
   if (!match) return 1600;
   const width = Number(match[1]);
-  if (width > stage.width * 2) {
+  if (width > stage.width * MAX_SCALE) {
     throw new Error(
-      `${file}: data-out-width ${width} is over the 2x render, ${stage.width * 2}`,
+      `${file}: data-out-width ${width} is over the ${MAX_SCALE}x render, ${stage.width * MAX_SCALE}`,
     );
   }
   return width;
 }
+
+/** The render's device scale for a picture `width` px wide from a stage of
+ * `stageWidth` CSS px: 2x, or more when the picture is wider, so it is never
+ * upscaled. */
+export function renderScale(width, stageWidth) {
+  return Math.max(2, Math.ceil(width / stageWidth));
+}
+
+const MAX_SCALE = 4;
 
 /** The panel's height in CSS px, from its `<body style="height:Npx">`. */
 export function panelHeight(html, file) {

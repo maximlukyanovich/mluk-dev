@@ -34,8 +34,9 @@ on the picture.
   canvas; nothing is moved within a row.
 - An export with a pure white strip on its right edge (the frame's page narrower
   than the frame) has the strip cut and the rest stretched back, under 1.5 %.
-- A frame's crop is scaled to the 2x render before it is committed
+- A frame's crop is scaled to the render's own scale (`data-out-width` over
+  the stage's width) before it is committed
   (`posts/<slug>/parts/`, which the build does not walk).
-- A busy canvas names `data-out-width` on `<body>` (up to its 2x render): the
+- A busy canvas names `data-out-width` on `<body>` (up to its 4x render): the
   full-size view shows the original file, so its width is the detail a reader
   gets.

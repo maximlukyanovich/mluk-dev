@@ -1,5 +1,6 @@
 // Build the content pictures, 1600 px wide at quality 80 (a post's stage may
-// name its own width: lib/cases.mjs, outWidth); they are committed.
+// name its own width, rendered finer when it needs: lib/cases.mjs, outWidth
+// and renderScale); they are committed.
 // - A case's `cases/<library>/<name>.html` — a chat panel
 //   (templates/chat-panel/recipe.md) — is rendered on the case stage
 //   (templates/cover/case.html) into `content/projects/<library>/<name>.webp`.
@@ -24,6 +25,7 @@ import {
   outWidth,
   panelHeight,
   pictureTarget,
+  renderScale,
   stageSize,
 } from "./lib/cases.mjs";
 
@@ -68,13 +70,26 @@ try {
 
 const browser = await chromium.launch();
 try {
-  const shooter = await browser.newPage({
-    viewport: { width: STAGE_WIDTH, height: 800 },
-    deviceScaleFactor: 2,
-  });
+  // One page per device scale: 2x, finer for a picture wider than that.
+  const shooters = new Map();
+  const shooterAt = async (scale) => {
+    if (!shooters.has(scale)) {
+      shooters.set(
+        scale,
+        await browser.newPage({
+          viewport: { width: STAGE_WIDTH, height: 800 },
+          deviceScaleFactor: scale,
+        }),
+      );
+    }
+    return shooters.get(scale);
+  };
   const encoder = await browser.newPage();
 
   for (const { file, target, height, stage: own, width } of jobs) {
+    const shooter = await shooterAt(
+      renderScale(width, own ? own.width : STAGE_WIDTH),
+    );
     if (own) {
       await shooter.setViewportSize(own);
       await shooter.goto(pathToFileURL(file).href);

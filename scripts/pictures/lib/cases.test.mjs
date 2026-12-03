@@ -11,6 +11,7 @@ import {
   listPictures,
   outWidth,
   panelHeight,
+  renderScale,
   pictureTarget,
   stageSize,
 } from "./cases.mjs";
@@ -153,15 +154,27 @@ describe("outWidth", () => {
     );
   });
 
-  it("refuses a width the 2x render cannot fill", () => {
+  it("refuses a width the 4x render cannot fill", () => {
     assert.throws(
       () =>
         outWidth(
-          '<body style="width:1600px;height:900px" data-out-width="3400">',
+          '<body style="width:1600px;height:900px" data-out-width="6800">',
           stage,
           "a.html",
         ),
-      /a.html: data-out-width 3400 is over the 2x render, 3200/,
+      /a.html: data-out-width 6800 is over the 4x render, 6400/,
     );
+  });
+});
+
+describe("renderScale", () => {
+  it("renders at 2x up to twice the stage", () => {
+    assert.equal(renderScale(1600, 1600), 2);
+    assert.equal(renderScale(3200, 1600), 2);
+  });
+
+  it("renders finer for a wider picture, never upscaling it", () => {
+    assert.equal(renderScale(3300, 1600), 3);
+    assert.equal(renderScale(6400, 1600), 4);
   });
 });

@@ -33,3 +33,12 @@ body{background:#171717;position:relative;overflow:hidden;font-family:OS,sans-se
 .pop p{margin-top:6px}
 .pop .at{color:#6f9cf0}
 .pop .ask{margin-top:14px;padding:9px 12px;border-radius:8px;background:#2e2f34;color:#8a8a8a;font-size:12px}
+/* A frame relabelled for another locale: the export with its text patched out (parts/*.<locale>.webp), and the text typeset again in .relabel — the artboard's own CSS px (the export at 2x), scaled to the frame by `transform`; the kit's Manrope and Geist Mono (fonts/) */
+@font-face{font-family:Manrope;font-weight:200 800;src:url(fonts/manrope-latin-variable.woff2)}
+@font-face{font-family:GeistMono;font-weight:100 900;src:url(fonts/geist-mono-latin-variable.woff2)}
+.relabel{position:absolute;left:0;top:0;transform-origin:0 0;font-family:Manrope,sans-serif}
+.relabel .rl{position:absolute;white-space:pre-wrap}
+.relabel .head{font-size:15px;line-height:22px;font-weight:600;color:#0b0c15}
+.relabel .theme{font-family:GeistMono,monospace;font-size:11px;line-height:12px;letter-spacing:.02em}
+.relabel .sub{font-size:14px;line-height:19.5px}
+.relabel .chosen{display:inline-block;margin-left:8px;padding:1px 9px 2px;border-radius:999px;background:#1f7a3a;color:#fff;font-size:12px;line-height:17px;font-weight:700;vertical-align:1px}

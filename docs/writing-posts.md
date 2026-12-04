@@ -120,6 +120,14 @@ It grew out of <Project slug="clinical-trials-platform">that platform</Project>.
   an `alt` or code, and not a descriptive name ("AI shopping assistant")
   (owner, 2026-12-03).
 
+**A post as Markdown.** The share menu's "Copy as Markdown" and "Download
+.md" take the post from `/<lang>/writing/<slug>/index.md`, built from the MDX
+by `features/blog/lib/markdown-export.ts`: each component above has a plain
+Markdown form there — `Figure` a picture with its caption, `Project` a link,
+a video a link to its page, `Note` a quote. A new component gets its form in
+that file in the same change: an element or an expression without one fails
+the build instead of vanishing from the copy.
+
 ## A project case
 
 A case is the page `/projects/<slug>` of a project in

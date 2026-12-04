@@ -28,6 +28,22 @@ describe("ProfileLinks", () => {
     expect(html).toContain("(opens in a new tab)");
   });
 
+  it("puts each profile's sign before its name and keeps the name as the link's text", async () => {
+    const html = await links();
+    const texts = [...html.matchAll(/<a [^>]*>(.*?)<\/a>/g)].map(
+      ([, inner]) => inner,
+    );
+    expect(texts).toHaveLength(2);
+    texts.forEach((inner, index) => {
+      expect(inner).toMatch(
+        /^<span class="mk-glyph-label"><svg(?=[^>]*class="mk-glyph")(?=[^>]*aria-hidden="true")[^>]*>/,
+      );
+      expect(inner.replace(/<[^>]+>/g, "")).toBe(
+        `${["LinkedIn", "GitHub"][index]} (opens in a new tab)`,
+      );
+    });
+  });
+
   it("leaves out a profile without an address, and the list without any", async () => {
     vi.doMock("@/shared/lib/site", async (original) => ({
       ...(await original<typeof import("@/shared/lib/site")>()),

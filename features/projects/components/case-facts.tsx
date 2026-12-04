@@ -1,7 +1,10 @@
+import type { ReactNode } from "react";
+
 import type { Dictionary } from "@/shared/i18n/dictionaries";
 import { cn } from "@/shared/lib/cn";
 import { buttonVariants } from "@/shared/ui/button";
 import { ExternalLink } from "@/shared/ui/external-link";
+import { codeGlyph, LiveGlyph } from "@/shared/ui/link-icon";
 
 import type { Project, Status } from "../lib/types";
 
@@ -19,7 +22,9 @@ type CaseFactsProps = {
 
 /**
  * Live (primary) and Code (secondary), each only when the project has the
- * link; in a row under the title, a column in the panel.
+ * link; in a row under the title, a column in the panel. Live carries the
+ * globe, Code the GitHub glyph when it links there (pages canvas 17 · А,
+ * 18 · А).
  */
 function CaseLinks({
   project,
@@ -28,11 +33,27 @@ function CaseLinks({
 }: CaseFactsProps & { className?: string }) {
   // An empty string is no link, as on the card.
   const links = [
-    { href: project.links.live, label: copy.live, variant: "primary" },
-    { href: project.links.code, label: copy.code, variant: "secondary" },
+    {
+      href: project.links.live,
+      label: copy.live,
+      variant: "primary",
+      glyph: <LiveGlyph />,
+    },
+    {
+      href: project.links.code,
+      label: copy.code,
+      variant: "secondary",
+      glyph: project.links.code ? codeGlyph(project.links.code) : null,
+    },
   ].filter(
-    (link): link is { href: string; label: string; variant: Variant } =>
-      !!link.href,
+    (
+      link,
+    ): link is {
+      href: string;
+      label: string;
+      variant: Variant;
+      glyph: ReactNode;
+    } => !!link.href,
   );
   if (!links.length) return null;
 
@@ -45,6 +66,7 @@ function CaseLinks({
           href={link.href}
           newTab={copy.newTab}
         >
+          {link.glyph}
           {link.label}
         </ExternalLink>
       ))}

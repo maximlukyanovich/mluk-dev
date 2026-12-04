@@ -47,10 +47,26 @@ describe("ContactStrip", () => {
     expect(html).not.toContain("mailto:");
   });
 
-  it("makes the email the primary button once it has an address", () => {
+  it("puts each channel's sign before its name, with the new-tab sign after", () => {
+    const html = render([telegram, github]);
+    const link = (href: string) =>
+      html.match(new RegExp(`<a [^>]*href="${href}"[^>]*>(.*?)</a>`))![1];
+    for (const [href, name] of [
+      ["https://t.me/t", "Telegram"],
+      ["https://github.com/g", "GitHub"],
+    ]) {
+      expect(link(href)).toMatch(
+        new RegExp(
+          `^<span class="mk-glyph-label"><svg(?=[^>]*class="mk-glyph")(?=[^>]*aria-hidden="true")[^>]*>.*?</svg>${name}</span><svg [^>]*class="[^"]*mk-newtab`,
+        ),
+      );
+    }
+  });
+
+  it("makes the email the primary button once it has an address, with Mail before it", () => {
     const html = render([email, telegram]);
-    expect(html).toContain(
-      '<a class="mk-btn mk-btn-primary" href="mailto:hi@mluk.dev">email</a>',
+    expect(html).toMatch(
+      /<a class="mk-btn mk-btn-primary" href="mailto:hi@mluk.dev"><svg [^>]*lucide-mail[^>]*>.*?<\/svg>email<\/a>/,
     );
     expect(html).not.toMatch(/href="mailto:[^"]*" target/);
   });

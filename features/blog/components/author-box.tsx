@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import type { Dictionary } from "@/shared/i18n/dictionaries";
+import { FeedGlyph, GlyphLabel } from "@/shared/ui/link-icon";
 
 import { Avatar, type AuthorPhoto } from "./avatar";
 
@@ -26,7 +27,9 @@ export function AuthorBox({ author, feed, copy }: AuthorBoxProps) {
       <p>
         <strong>{author.name}</strong> — {author.line}.{" "}
         <Link href={author.href}>{copy.aboutMe}</Link> ·{" "}
-        <a href={feed}>{copy.rss}</a>
+        <a href={feed}>
+          <GlyphLabel glyph={<FeedGlyph />}>{copy.rss}</GlyphLabel>
+        </a>
       </p>
     </aside>
   );

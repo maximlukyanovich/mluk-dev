@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { alternates } from "@/shared/i18n/alternates";
 import { getDictionary, getLocale } from "@/shared/i18n/get-dictionary";
 import { localePath } from "@/shared/i18n/locales";
+import { FeedGlyph, GlyphLabel } from "@/shared/ui/link-icon";
 
 import { cardPicture } from "../lib/cover";
 import { listPage, listPagePath, listTitle } from "../lib/list";
@@ -97,7 +98,7 @@ export async function BlogIndex({ query = {} }: { query?: WritingQuery }) {
             href={localePath(locale, "/feed.xml")}
             type="application/rss+xml"
           >
-            {words.emptyRss}
+            <GlyphLabel glyph={<FeedGlyph />}>{words.emptyRss}</GlyphLabel>
           </a>
           {afterRss}
         </p>

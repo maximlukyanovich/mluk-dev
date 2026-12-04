@@ -1,13 +1,14 @@
 import { Star } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import type { Dictionary } from "@/shared/i18n/dictionaries";
 import { buttonVariants } from "@/shared/ui/button";
 import { ExternalLink } from "@/shared/ui/external-link";
 import { FadeImage } from "@/shared/ui/fade-image";
 import { Feat } from "@/shared/ui/feat";
+import { codeGlyph, LiveGlyph } from "@/shared/ui/link-icon";
 
 import type { Project } from "../lib/types";
 import { CoverScheme } from "./cover-scheme";
@@ -77,8 +78,8 @@ function Credits({
  * A project in the kit's Card (canvas, Work-D, M-Work and Main): the number
  * with the featured star, the meta, the picture, the title, the
  * description, the stack, the company and the co-author. The rows view adds
- * the facts and the Live / Code buttons, and on a phone becomes the kit's
- * compact row. With a case page the title is the kit's stretched link over
+ * the facts and the Live / Code buttons with their signs, and on a phone
+ * becomes the kit's compact row. With a case page the title is the kit's stretched link over
  * the whole card — the company, the co-author and the buttons stay links of
  * their own above it; without one the title is text and the kit keeps the hover marks
  * off the card. The picture is the cover, its `alt` empty as the title
@@ -98,9 +99,16 @@ export function ProjectCard({
   const row = variant === "row";
   const stack = project.stack.join(" · ");
   const links = [
-    { href: project.links.live, label: copy.live },
-    { href: project.links.code, label: copy.code },
-  ].filter((link): link is { href: string; label: string } => !!link.href);
+    { href: project.links.live, label: copy.live, glyph: <LiveGlyph /> },
+    {
+      href: project.links.code,
+      label: copy.code,
+      glyph: project.links.code ? codeGlyph(project.links.code) : null,
+    },
+  ].filter(
+    (link): link is { href: string; label: string; glyph: ReactNode } =>
+      !!link.href,
+  );
 
   const metaRow = (
     <span className="mk-card-meta">
@@ -210,6 +218,7 @@ export function ProjectCard({
                   href={link.href}
                   newTab={copy.newTab}
                 >
+                  {link.glyph}
                   {link.label}
                 </ExternalLink>
               ))}

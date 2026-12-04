@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import type { Dictionary } from "@/shared/i18n/dictionaries";
 import { localePath, type Locale } from "@/shared/i18n/locales";
+import { FeedGlyph, GlyphLabel } from "@/shared/ui/link-icon";
 
 import { cardPicture } from "../lib/cover";
 import { getPosts } from "../lib/posts";
@@ -39,7 +40,9 @@ export async function RecentPosts({ locale, dictionary }: RecentPostsProps) {
             href={localePath(locale, "/feed.xml")}
             type="application/rss+xml"
           >
-            {dictionary.site.footer.rss}
+            <GlyphLabel glyph={<FeedGlyph />}>
+              {dictionary.site.footer.rss}
+            </GlyphLabel>
           </a>
           <Link className="mk-link" href={localePath(locale, "/writing")}>
             {words.allPosts} <span aria-hidden="true">→</span>

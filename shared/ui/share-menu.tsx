@@ -13,6 +13,7 @@ import {
 import {
   useId,
   useRef,
+  type FocusEvent,
   type KeyboardEvent,
   type MouseEvent,
   type ReactNode,
@@ -50,7 +51,8 @@ type Copied = "link" | "markdown";
  * for 2 s whichever row made it, and a polite live region says it once — the
  * tooltip only shows it. ▾ opens the menu: the Markdown rows on a post, then
  * the link and the networks, each in a new tab. A row closes the menu and
- * returns focus to ▾; Escape and a press outside close it too.
+ * returns focus to ▾; Escape and a press outside close it too. The rows are
+ * no Tab stops (a menu's arrows move between them), and Tab out closes it.
  */
 export function ShareMenu({
   url,
@@ -62,7 +64,7 @@ export function ShareMenu({
   const box = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const menuId = useId();
-  const { open, buttonRef, toggle, closeToButton } = useDrop({
+  const { open, buttonRef, toggle, close, closeToButton } = useDrop({
     query: "all",
     container: box,
   });
@@ -116,6 +118,13 @@ export function ShareMenu({
     rows[to]?.focus();
   };
 
+  // Tab out of the menu closes it: a press outside does too (useDrop).
+  // A blur with no new focus (a click Safari does not focus) keeps it.
+  const onLeave = (event: FocusEvent<HTMLDivElement>) => {
+    const to = event.relatedTarget;
+    if (open && to instanceof Node && !box.current?.contains(to)) close();
+  };
+
   const choose = (action?: () => void) => () => {
     closeToButton();
     action?.();
@@ -138,7 +147,7 @@ export function ShareMenu({
   };
 
   return (
-    <div ref={box} className="mk-share">
+    <div ref={box} className="mk-share" onBlur={onLeave}>
       <div className="mk-share-split">
         <button
           type="button"
@@ -193,6 +202,7 @@ export function ShareMenu({
                   <button
                     type="button"
                     role="menuitem"
+                    tabIndex={-1}
                     onClick={choose(
                       () => void copy("markdown", fetchMarkdown(markdown.href)),
                     )}
@@ -206,6 +216,7 @@ export function ShareMenu({
                     href={markdown.href}
                     download={markdown.file}
                     role="menuitem"
+                    tabIndex={-1}
                     onClick={choose()}
                   >
                     <ArrowDownToLine aria-hidden="true" />
@@ -219,6 +230,7 @@ export function ShareMenu({
               <button
                 type="button"
                 role="menuitem"
+                tabIndex={-1}
                 onClick={choose(() => void copy("link", url))}
               >
                 <LinkIcon aria-hidden="true" />
@@ -232,6 +244,7 @@ export function ShareMenu({
                   target="_blank"
                   rel="noopener noreferrer"
                   role="menuitem"
+                  tabIndex={-1}
                   onClick={choose()}
                 >
                   <BrandGlyph brand={network} />

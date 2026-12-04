@@ -53,6 +53,12 @@ export function useCopy<What extends string = "text">() {
 
   const copy = async (what: What, source: CopySource) => {
     if (request.current) return;
+    // No clipboard outside a secure context (http by a LAN address): fail
+    // at once, before a fetch whose text could go nowhere.
+    if (!navigator.clipboard) {
+      show({ state: "failed", what });
+      return;
+    }
     const started = epoch.current;
     let write: Promise<void>;
     if (typeof source === "string") {

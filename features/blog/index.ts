@@ -17,7 +17,7 @@ export {
   generateTagParams,
 } from "./lib/params";
 export { buildRss } from "./lib/rss";
-export { markdownPath, postMarkdown } from "./lib/post-markdown";
+export { postMarkdown } from "./lib/post-markdown";
 export { getWritingPages } from "./lib/sitemap";
 export { getPost, getPosts, getTags, postLocales } from "./lib/posts";
 export { postJsonLd } from "./lib/structured-data";

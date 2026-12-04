@@ -126,3 +126,143 @@
 [data-cv-sheet] {
   page: cv;
 }
+
+/* web-only: the full-size view zooms (owner, 2026-12-03). A click on the
+   picture zooms it once and the next fits it back (zoomable-figure.tsx):
+   the cursor says which. Zoomed, the dialog scrolls instead of fitting —
+   a grid whose item's auto margins centre it while it fits and start it at
+   the edge once it overflows, so every side stays reachable; the picture
+   takes the width the script sets, the caption steps aside, and the buttons
+   stay on the screen while it scrolls. A mouse drag pans it. */
+.mk-lightbox-picture {
+  cursor: zoom-in;
+}
+.mk-lightbox .mk-lightbox-zoom {
+  position: absolute;
+  top: 12px;
+  right: 64px;
+}
+dialog.mk-lightbox[open][data-zoomed] {
+  display: grid;
+  /* the kit's flex centring would centre the track and push an overflowing
+     picture past the left edge, out of the scroll's reach */
+  justify-content: normal;
+  align-items: normal;
+  overflow: auto;
+  padding: 0;
+  overscroll-behavior: contain;
+}
+.mk-lightbox[data-zoomed] .mk-lightbox-picture {
+  margin: auto;
+  max-width: none;
+  max-height: none;
+  cursor: zoom-out;
+}
+.mk-lightbox[data-dragging] .mk-lightbox-picture {
+  cursor: grabbing;
+}
+.mk-lightbox[data-zoomed] .mk-lightbox-caption {
+  display: none;
+}
+.mk-lightbox[data-zoomed] :is(.mk-lightbox-close, .mk-lightbox-zoom) {
+  position: fixed;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(var(--blur-glass, 16px));
+  backdrop-filter: blur(var(--blur-glass, 16px));
+}
+@media (scripting: none) {
+  .mk-lightbox-picture {
+    cursor: default;
+  }
+}
+
+/* web-only: a post's date is not under its picture (owner, 2026-12-03): it
+   stands at the title's right, on its baseline, in .mk-post-head (a long
+   title wraps beside it). The top post keeps its stack. Another row is one
+   line while it has the room (its own width, a container query) — title,
+   tags, read time, the date at the end; narrower, it stacks as the top post
+   without the excerpt: the title and date, the tags under them. On a phone
+   (canvas, question 5, A; owner, 2026-12-03) the title stands at the
+   picture's right with "date · read time" under it, and the tags take a
+   line of their own under both. */
+.mk-postlist > li {
+  container: post / inline-size;
+}
+.mk-post-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+}
+.mk-post-head .mk-post-title {
+  flex: 1 1 auto;
+}
+.mk-post-head .mk-post-date {
+  flex: none;
+}
+@container post (min-width: 900px) {
+  .mk-post:not(.mk-post-lead) .mk-post-head {
+    display: contents;
+  }
+  .mk-post:not(.mk-post-lead) .mk-post-title {
+    flex: 1 1 300px;
+  }
+  .mk-post:not(.mk-post-lead) .mk-post-meta {
+    order: 1;
+  }
+  .mk-post:not(.mk-post-lead) .mk-post-date {
+    order: 2;
+  }
+}
+@container post (max-width: 899.98px) {
+  .mk-post:not(.mk-post-lead) .mk-post-body {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .mk-post:not(.mk-post-lead) :is(.mk-post-meta, .mk-post-read) {
+    flex: none;
+    gap: 4px 12px;
+    text-align: left;
+  }
+}
+@media (max-width: 640px) {
+  .mk-post:not(.mk-post-lead) {
+    display: grid;
+    /* The picture's 96px and its 14px gap: the date and the read time sit
+       side by side in columns 2 and 3, so the grid has no column gap. */
+    grid-template-columns: 110px max-content minmax(0, 1fr);
+    gap: 4px 0;
+  }
+  .mk-post:not(.mk-post-lead) :is(.mk-post-body, .mk-post-head, .mk-post-meta) {
+    display: contents;
+  }
+  .mk-post:not(.mk-post-lead) .mk-post-pic {
+    grid-area: 1 / 1 / 3 / 2;
+    margin-right: 14px;
+  }
+  .mk-post:not(.mk-post-lead) .mk-post-title {
+    grid-area: 1 / 2 / 2 / 4;
+  }
+  .mk-post:not(.mk-post-lead) :is(.mk-post-date, .mk-post-read) {
+    align-self: start;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .mk-post:not(.mk-post-lead) .mk-post-date {
+    grid-area: 2 / 2 / 3 / 3;
+  }
+  .mk-post:not(.mk-post-lead) .mk-post-read {
+    grid-area: 2 / 3 / 3 / 4;
+  }
+  .mk-post:not(.mk-post-lead) .mk-post-read::before {
+    content: "·";
+    content: "·" / "";
+    padding-inline: 0.5em;
+  }
+  .mk-post:not(.mk-post-lead) .mk-tags {
+    grid-area: 3 / 1 / 4 / -1;
+    margin-top: 6px;
+  }
+}

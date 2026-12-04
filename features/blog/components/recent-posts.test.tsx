@@ -69,7 +69,7 @@ describe("RecentPosts", () => {
     expect(html).toContain("Excerpt of p1");
   });
 
-  it("gives every row its own picture, the date under it, and no arrow", async () => {
+  it("gives every row its own picture, the date beside its title, and no arrow", async () => {
     const html = await render(testPosts(4, "ru"));
     for (const slug of ["p1", "p2", "p3", "p4"]) {
       expect(html).toContain(
@@ -80,7 +80,14 @@ describe("RecentPosts", () => {
       html.match(/class="mk-post-pic"><span class="mk-post-thumb"><img/g),
     ).toHaveLength(4);
     expect(
-      html.match(/<\/span><time class="mk-post-date" dateTime="2026-11-01">/g),
+      html.match(
+        /<span class="mk-post-head"><span class="mk-post-title">[^<]*<\/span><time class="mk-post-date" dateTime="2026-11-01">/g,
+      ),
+    ).toHaveLength(4);
+    expect(
+      html.match(
+        /class="mk-post-pic"><span class="mk-post-thumb"><img[^>]*><\/span><\/span>/g,
+      ),
     ).toHaveLength(4);
     expect(html).not.toContain("mk-post-go");
   });

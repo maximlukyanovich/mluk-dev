@@ -219,6 +219,8 @@
   "media": {
     "openFull": "Open full size: {alt}",
     "close": "Close",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
     "play": "Play: {title}",
     "watchYouTube": "Watch on YouTube",
     "watchVimeo": "Watch on Vimeo",

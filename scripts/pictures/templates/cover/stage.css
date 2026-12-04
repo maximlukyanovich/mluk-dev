@@ -2,7 +2,7 @@
 @font-face{font-family:OSL;font-weight:300;src:url(../question-card/fonts/open-sans-latin-300-normal.woff2)}
 @font-face{font-family:OSL;font-weight:300;src:url(../chat-panel/fonts/open-sans-cyrillic-400-normal.woff2);unicode-range:U+0400-04FF}
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1737px;height:906px;background:radial-gradient(ellipse at 50% 45%,#3a3a3a 0%,#262626 55%,#1c1c1c 100%);color:#e8e8e8;position:relative;overflow:hidden;font-family:OSL,sans-serif}
+body{width:1737px;height:906px;background:radial-gradient(ellipse at 50% 45%,#262a33 0%,#1a1d24 55%,#101217 100%);color:#e8e8e8;position:relative;overflow:hidden;font-family:OSL,sans-serif}
 /* Caption and the arrow to the centre's top edge */
 .label{position:absolute;top:88px;width:100%;text-align:center;font-size:27px;font-weight:300;color:#d8d8d8;letter-spacing:.2px;z-index:3}
 .stem{position:absolute;left:867px;top:136px;width:2px;height:38px;background:#1e88e5;z-index:3}

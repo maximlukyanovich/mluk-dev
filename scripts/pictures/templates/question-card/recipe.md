@@ -52,7 +52,7 @@ card's markup is measured to the pixel from a real screenshot of the dialog
   "Other" by 46 px; move the button and "Esc to cancel" the same way and
   reduce the card's height.
 - Colours: the page `#252526` (on a cover — the radial gradient
-  `#3a3a3a → #1c1c1c`), the card `#3c3c3c`, its border `#474747`, radius
+  `#262a33 → #101217`, a cool tone after the site's dark `--bg`), the card `#3c3c3c`, its border `#474747`, radius
   6 px; the accent `#0e639c` (the selected radio, the tab's underline, the
   button), the button's border `#2773a6`, the button's radius 2 px; the main
   text `#cccccc`, the secondary `#a1a1a1`; an empty radio's border `#a0a0a0`.

@@ -24,8 +24,12 @@ type PostListProps = {
 
 /**
  * The kit's PostList (canvas, Home-Blog-LF and Home-Blog-HB): one glass
- * panel, a row per post — its picture with the date under it, the title,
- * its tags (spans: the row is the link) and the read time. With
+ * panel, a row per post — its picture, the title with its date at the
+ * right (owner, 2026-12-03, in place of the kit's date under the picture;
+ * web.css), its tags (spans: the row is the link) and the read time. A row
+ * that has the room is one line, the date at its end; a narrower one puts
+ * the tags under the title; on a phone the date and read time stand in one
+ * line under the title, the tags under the picture (canvas, question 5). With
  * `lead` the top row is larger and shows the excerpt. The picture is
  * decorative: the row is one link named by its title. The rows rise in the
  * kit's stagger (`.mk-reveal`), so a list that comes with a new page or tag
@@ -65,12 +69,14 @@ export function PostList({
                     loading="lazy"
                   />
                 </span>
-                <time className="mk-post-date" dateTime={post.date}>
-                  {post.date}
-                </time>
               </span>
               <span className="mk-post-body">
-                <span className="mk-post-title">{post.title}</span>
+                <span className="mk-post-head">
+                  <span className="mk-post-title">{post.title}</span>
+                  <time className="mk-post-date" dateTime={post.date}>
+                    {post.date}
+                  </time>
+                </span>
                 {isLead && post.excerpt && (
                   <span className="mk-post-excerpt">{post.excerpt}</span>
                 )}

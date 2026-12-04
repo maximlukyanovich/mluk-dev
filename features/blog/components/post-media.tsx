@@ -46,6 +46,8 @@ export function mediaComponents(copy: Copy, newTab: string) {
         labels={{
           open: copy.openFull.replace("{alt}", alt),
           close: copy.close,
+          zoomIn: copy.zoomIn,
+          zoomOut: copy.zoomOut,
         }}
       />
     );

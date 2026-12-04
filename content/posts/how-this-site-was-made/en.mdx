@@ -1,0 +1,219 @@
+---
+title: "How this site was made"
+description: "Two weeks of evenings with Claude Code: starting the project with one command, design on a canvas of variants, checks, plans and what it all cost in tokens."
+date: 2026-12-05
+tags: [ai-agents, claude-code, workflow]
+cover: ./cover.en.webp
+---
+
+import designComment from "./design-comment.en.webp";
+import designComponents from "./design-components.en.webp";
+import designConcepts from "./design-concepts.en.webp";
+import designPages from "./design-pages.en.webp";
+import launch from "./launch.en.webp";
+import loop from "./loop.en.webp";
+import next from "./next.en.webp";
+import roadmap from "./roadmap.en.webp";
+import roadmapEvolution from "./roadmap-evolution.en.webp";
+import taskFlow from "./task-flow.en.webp";
+import timeline from "./timeline.en.webp";
+
+This site was made in two weeks, from 20 November to 3 December, a little at a time, outside my main job. Claude Code wrote the code; I set the direction, answered the agent's questions and approved its plans. Over that time the repository got 174 commits and 26 merged pull requests. Below is how the work was organised, from an empty folder to a site waiting for launch, with numbers from the agent's session history. The stack, the architecture and the code on GitHub are on the project's page: <Project slug="mluk-dev" />.
+
+## Started with one command
+
+The project began with one line in an empty folder: the `/mluk-bootstrap:new` command from <Project slug="agent-tools" /> — my library of plugins for Claude Code. Before creating anything, the agent asked me to describe the project briefly.
+
+<Figure
+  src={launch}
+  alt="A Claude Code panel: the /mluk-bootstrap:new command and the agent's reply — the base will be Next.js, the generator is not running yet; a request to describe the project under five headings: what it is and for whom, data and backend, content and UI, where it will live, constraints"
+  caption="The first reply to the command: the project's description first, the generator after."
+/>
+
+The description took five paragraphs, translated here from Russian like the other prompts in this post:
+
+```text
+What it is and for whom. A personal site: CV, project portfolio, a blog and
+other pages, above all for the blog. The domain is mluk.dev. Suggest the
+sections for the first and second waves.
+
+Data and backend. Posts can live in files in the repository or in a simple CMS
+with a database. The texts will have media, and the second wave will add likes,
+comments and share buttons, without sign-in. We keep the site as simple as
+possible.
+
+Content and UI. Two locales, English and Russian, light and dark themes. We
+generate page variants in Claude Design. We can experiment with the design, but
+the site must stay easy to read and uncluttered.
+
+Where it will live. Vercel; the fallback is my own VPS, where other projects
+already run. Cloudflare for DNS, media in the repository or in a service like
+Cloudinary.
+
+Constraints. We go as fast as possible.
+```
+
+The agent replied with a proposed stack: no database, posts in MDX right in the repository, comments and likes in the second wave. After that it only asked questions: which stack to create the project on, whether to turn on Cache Components in Next.js 16, whose name to commit under, whether to create a GitHub repository. Each question put the recommended option first, so most answers took one click.
+
+The next command, `/mluk-bootstrap:setup`, studied the new repository and asked twelve more questions: what the project is, how to split the code into modules, where the design comes from, which plugins to connect. The answers turned into three things the agent relied on for the rest of the work:
+
+- `AGENTS.md`: what the project is, its commands, architecture and agreements;
+- the project profile: branches, the set of checks before a merge, the commit format and the sources of truth;
+- `pnpm validate`: one command that checks formatting, lint, types and tests and builds the site.
+
+These files reached `main` with the first pull request. Rules that came up along the way were added to `AGENTS.md`: by the end of the second week it records the Next.js 16 traps the agent had already fallen into, as well as the agreements on external links, icons and styling.
+
+## How the work went
+
+Right after the project was initialised, the agent and I drew up a roadmap: the list of work to be done by the site's launch: preparing the design, building the site's sections in a chosen order, improvements and other tasks. In our case it is a local file outside git.
+
+To start the work it was enough to run the `/mluk-repo:next` command, and every next task was chosen the same way. The command checks the roadmap against the branches and open pull requests and suggests one task with its reason and a ready command to start work on it. The decision stays with me.
+
+<Figure
+  src={next}
+  alt="A Claude Code panel: the /mluk-repo:next command and the agent's reply — I recommend Projects + Contact, roadmap items 10–11, with the reason: CV is merged, no work in progress, How I work comes after; below it, what else is ready, what is waiting and on whose decision, a status mismatch in the roadmap and a ready /mluk-repo:task command for the next step"
+  caption="The reply of /mluk-repo:next on 23 November, shortened: one task with its reason, the rest of the queue and the command for the next step."
+/>
+
+From there every task went the same way:
+
+1. **A branch** `feature/*` off `main`.
+2. **A plan.** The `/mluk-repo:task` command first studies the code, then asks the questions the code doesn't answer, and writes a plan: decisions, architecture, the parts of the work with a check for each, and assumptions I can overturn. Code appears only after I have approved the plan.
+3. **Work in parts.** Each part ends with its own check and a commit.
+4. **Review** in a separate session (`/mluk-repo:review`): the agent reads the branch's changes with no memory of writing them and returns findings ranked by severity. Fixes come with a separate command.
+5. **A pull request** and a preview on Vercel, then a merge into `main`.
+
+<Figure
+  src={taskFlow}
+  alt="A scheme: the roadmap, then /mluk-repo:next, /mluk-repo:task with the plan and questions, after my yes /mluk-repo:commit, long work over several sessions; then /mluk-repo:review and /mluk-repo:fix in a loop while there are findings, and /mluk-repo:promote — the pull request and the merge, after which the item is checked off in the roadmap. Blue arrows are a new session from a /mluk-repo:handoff prompt, grey ones the same session"
+  caption="A task's path through the library's commands: a blue arrow is a move to a new session."
+/>
+
+Hence the number of sessions: 221 in two weeks. Every stage of a task — the plan, the work, the review, the fixes, the merge — ran in a new session, and long work was split into parts too: a short session costs less than a long one. Handing the work over by hand was never needed: at the end of a stage the `/mluk-repo:handoff` command printed a prompt for the next session — which command to run, where the plan and the branch are. The commit, review and pull request commands call it themselves. I copied the prompt into a new session, and the work went on from the same place. So coming back to the project after a break was easy: where I had stopped and what to do next was written down in the roadmap, the plan and the handoff prompt.
+
+<Figure
+  src={loop}
+  alt="A Claude Code panel: the /mluk-repo:promote feature/home-blog-thumbnails command and the agent's reply — the branch is merged into main, the review ledger has no open findings; next comes choosing the next task, in a fresh session, and a ready /mluk-repo:next command"
+  caption="The end of a task: the branch is merged, and the agent suggests choosing the next task in a fresh session."
+/>
+
+## Design before code
+
+The design was made on Claude Design canvases, but it had no chat of its own: the agent created and edited the canvases from the same Claude Code sessions in which it later wrote the code. The work went in three steps; at each one the agent prepared the variants and I made the decision. The design started with one message:
+
+```text nocollapse
+I'd like to start with the design of the main pages. We need to decide what
+goes on the root route and how the site looks as a whole: we'll generate
+different concepts, 3+ pages per concept — home, portfolio, blog, a post page.
+If my photos or images fit the design, suggest them and put in placeholders.
+We take the best SEO for the site into account.
+```
+
+**Concepts.** Over two days the first canvas got 16 concepts in five rounds: first three different directions with four pages each, then variations on the ones I liked. After each round I wrote what I liked and what I didn't, for example:
+
+```text nocollapse
+Variant 1 is definitely out. 2 and 3 are better, I like 2 most. But the
+components are too basic. Generate 3 more variants with a more radical spread
+of styles: something cinematic and something more futuristic (within reason).
+```
+
+Weak variants left the canvas, and for each round the agent left a sticky note: how the concepts differ and which one it recommends. In the end I chose E7 · Duo: a dark grid, glass, rounded corners and two accents, periwinkle for links and lime for actions.
+
+<Figure
+  src={designConcepts}
+  alt="The concept canvas: four rows — the cinematic style D, the futuristic E, E4–E6 based on E and E2, E7–E9 between E and E4; each row has three concepts with two frames each, the home page and a post, and a sticky note describing the round to the left of the row"
+  caption="The concept canvas: four rounds of three concepts, each with a home page and a post. Frames are cropped to the first screen."
+/>
+
+**Components.** The second canvas took the site apart into elements: the wordmark, the theme switch, the photo, breadcrumbs, the post list, tags, radii, the code block. Each element is a numbered question with variants A, B, C, and beside it a sticky note: what to decide, how the variants differ, which one the agent recommends. So a whole answer fit in a few lines:
+
+```text nocollapse
+1. A
+2. A
+3. A
+4. B
+5. B
+6–9. Agree with the recommendation.
+
+Let's not forget smooth but not too long animations when states change.
+```
+
+The agent wrote the decisions onto the sticky note and into a separate file, so as not to keep them in the session's memory.
+
+<Figure
+  src={designComponents}
+  alt="Question 9 of the component canvas, “Card with corners”: six variants of a project card, A to F, in the dark and light themes; variant C is marked chosen; to the left a sticky note — what to decide, the variants, the recommendation C and the decision of 21 November"
+  caption="One question of the component canvas: the variants in both themes and a sticky note with the recommendation and the decision."
+/>
+
+**The kit and pages.** From the decisions the agent assembled a design kit: the colours of both themes, fonts, radii and component classes. The third canvas held pages assembled from the kit, also in several variants; the chosen frame got a “✓ chosen” mark.
+
+<Figure
+  src={designPages}
+  alt="The pages canvas: three variants of the home page — A, the E7 reference, marked chosen; B with the blog in the middle and a column on the right; C in tiles; to the left a sticky note with the variants, the recommendation A and the decision of 21 November"
+  caption="Three variants of the home page, assembled from the kit."
+/>
+
+A remark about a particular spot I left as a comment right on the frame. The session watching the canvas received the comment, and the agent replied to it and changed the design. For example, on the E7 home page a “Latest” strip with the newest posts came right after the first screen. I wrote that it was unnecessary: the list of posts follows below anyway. The pages assembled from the kit no longer had the strip, and neither does the site.
+
+<Figure
+  src={designComment}
+  alt="On the left, the E7 frame on the concept canvas with the “Latest” strip below the first screen and a comment: “I think this block is unnecessary, given that the list of posts follows below anyway”, and the agent's reply — agreed, removing the block; on the right, the site's home page now: the Writing section comes right after the first screen"
+  caption="A comment on the canvas and the home page now: the “Latest” strip is gone."
+/>
+
+The kit went into the code as it was: the pages use its classes, and an element drawn on a frame but missing from the kit is added to the kit first. So the design and the code don't drift apart, and disputed questions are settled on the canvas before a pull request.
+
+## Checks and plans
+
+Tests are written where a mistake can't be seen: choosing the language by the address, RSS and any logic that branches on its input. Everything else is checked live: the agent opens the page in Playwright at phone and desktop width, in both languages and both themes, and checks what the plan named for that part. Separate tests guard the data: the CV's PDF, for example, is compared with the data it was printed from, and if the data has changed but the PDF hasn't, the tests fail.
+
+Plans changed as the work went: a decision made in the middle of a task was written into the plan and the roadmap with its date, rather than left in the chat. The roadmap itself grew from 13 items to 50 in two weeks.
+
+<Figure
+  src={roadmapEvolution}
+  alt="Bars by day from 20 November to 3 December: roadmap items by state — done, in progress, planned, deferred. The number of items grows from 13 to 50, with 32 done by 3 December; the days from 26 November to 2 December are hatched as restored approximately"
+  caption="The roadmap by day. Not every edit of the roadmap shows in the session history, so the days after 25 November are restored approximately."
+/>
+
+The roadmap didn't grow with new sections alone. Towards the end, polish found its way into it more and more often: icons on links, returning to your place on the page with the Back button, an icon for a project without a picture of its own. Each such item made sense on its own, but together they pushed the launch back, though none of them blocked it. The lesson I took for the next projects: put every new item into one of two groups right away — needed before launch, or can wait.
+
+## What it cost
+
+Claude Code's session history records how many tokens each of the agent's replies took, and every record names its branch, so the costs can be broken down by day and by task. Over two weeks it came to:
+
+| What                | How much           |
+| ------------------- | ------------------ |
+| Tokens in total     | 1.31 billion       |
+| — cache reads       | 1.27 billion (97%) |
+| — cache writes      | 34.5 million       |
+| — model output      | 7.4 million        |
+| — uncached input    | 20 thousand        |
+| Sessions            | 221 over 14 days   |
+| Active working time | about 73 hours     |
+
+<Figure
+  src={timeline}
+  alt="A timeline from 20 November to 3 December: merges into main as dots, 26 pull requests from #1 agent-harness to #26 analytics-paths-docs, bars of tokens per day — from 33 to 337 million — and marks for the start of each of 221 sessions"
+  caption="Two weeks of work: pull requests, tokens per day and session starts."
+/>
+
+Almost all the tokens are cache reads. Every step of the agent sends the model the whole conversation again: instructions, the files it has read, the results of commands. The repeated part comes from the cache and, on Opus 5.5, costs a twentieth of ordinary input,[^cache-price] but the longer the session, the more it rereads at every step. The most expensive day, 21 November, went to the blog: one of its sessions, 280 replies long, read 107 million tokens from the cache. The lesson: split a long task into sessions before the context grows large.
+
+I worked on a Max subscription at $100 a month. The same subscription carried my full-time main job and, from time to time, other projects: the plugin libraries, <Project slug="expera" />, other personal projects, LinkedIn activity with Claude in the cloud. The subscription's limits were never exceeded over this time, so beyond it the site cost nothing.
+
+**How it was counted.** The count includes the sessions of this repository and its working copies, and with them the work on the design canvases. The plugin library's sessions are not included: I count it separately. The time is the stretches when something was happening in a session; pauses longer than 15 minutes are not counted, so 73 hours is an estimate, not a timesheet. The roadmap lives outside git, so its past states are restored, approximately, from the edits the agent made in its sessions.
+
+## What's next
+
+<Figure
+  src={roadmap}
+  alt="The roadmap by section: Design 6/6, Foundation 2/2, SEO and platform 3/3, Sections 7/7, Deploy 3/4, Before launch 9/18 — among the open items this post and the launch — and the Second wave after launch: comments, likes, /now, search, service markup, a post as Markdown, a video of the canvas work"
+  caption="The roadmap on 3 December, when this post was written."
+/>
+
+The post was written before the launch, so the diagram shows the plan as of that day. At that point the launch still waited on icons on links, share links, a Lighthouse and axe check, and verifying the site with search engines; after them the site opened for indexing. The second wave — comments, likes, `/now`, `/uses`, notes, search, a newsletter and a video of how the canvas work went — comes after the launch.
+
+Where an agent may decide on its own and where it must stop and ask is the subject of the next post: [“Where an agent's mistake stays silent”](/en/writing/silent-agent-mistakes).
+
+[^cache-price]: Cache reads on Claude Opus 5.5 cost $0.20 per million tokens against $4 for ordinary input, 0.05x; on most other models the multiplier is 0.1x. Source: [Anthropic's API pricing](https://platform.claude.com/docs/en/about-claude/pricing#prompt-caching). Every session of this site ran on Opus 5.5.

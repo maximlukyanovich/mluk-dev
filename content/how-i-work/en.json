@@ -77,7 +77,11 @@
         "Content — texts and photos (you)",
         "Technical plan — stack, hosting, integrations (me)"
       ],
-      "examples": ["mluk-dev", "expera", "ai-shopping-assistant"]
+      "examples": ["mluk-dev", "expera", "ai-shopping-assistant"],
+      "post": {
+        "slug": "how-this-site-was-made",
+        "text": "The whole path of this site's design is in {post}."
+      }
     },
     {
       "id": "build",

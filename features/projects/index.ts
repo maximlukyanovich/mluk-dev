@@ -16,7 +16,7 @@ export {
   getCase,
   noneParam,
 } from "./lib/cases";
-export { getProjects } from "./lib/content";
+export { getProjects, mentionLink } from "./lib/content";
 export { featuredFirst, filterProjects, homeProjects } from "./lib/filter";
 export { getProjectsPages } from "./lib/sitemap";
 export { caseJsonLd, projectsJsonLd } from "./lib/structured-data";

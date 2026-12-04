@@ -216,6 +216,16 @@
     },
     "collapse": "Collapse"
   },
+  "share": {
+    "share": "Share",
+    "more": "More ways to share",
+    "copyMarkdown": "Copy as Markdown",
+    "downloadMarkdown": "Download .md",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied",
+    "markdownCopied": "Markdown copied",
+    "failed": "Couldn't copy"
+  },
   "media": {
     "openFull": "Open full size: {alt}",
     "close": "Close",

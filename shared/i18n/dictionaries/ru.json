@@ -222,6 +222,16 @@
     },
     "collapse": "Свернуть"
   },
+  "share": {
+    "share": "Поделиться",
+    "more": "Другие способы поделиться",
+    "copyMarkdown": "Копировать как Markdown",
+    "downloadMarkdown": "Скачать .md",
+    "copyLink": "Копировать ссылку",
+    "linkCopied": "Ссылка скопирована",
+    "markdownCopied": "Markdown скопирован",
+    "failed": "Не удалось скопировать"
+  },
   "media": {
     "openFull": "Открыть в полный размер: {alt}",
     "close": "Закрыть",

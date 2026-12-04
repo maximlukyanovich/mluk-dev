@@ -1,10 +1,8 @@
 "use client";
 
 import { Check, Copy } from "lucide-react";
-import { useLayoutEffect, useRef, useState } from "react";
 
-/** How long the check stays after a copy (CodeBlock README). */
-const copiedFor = 2000;
+import { useCopy } from "@/shared/ui/use-copy";
 
 type CopyButtonProps = {
   /** Reads the text at click time, from the rendered block. */
@@ -20,27 +18,8 @@ type CopyButtonProps = {
  * hides after a navigation (`<Activity>`) drops the check with its timer.
  */
 export function CopyButton({ getText, label, copiedLabel }: CopyButtonProps) {
-  const [copied, setCopied] = useState(false);
-  const timer = useRef<number | undefined>(undefined);
-
-  useLayoutEffect(
-    () => () => {
-      window.clearTimeout(timer.current);
-      setCopied(false);
-    },
-    [],
-  );
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(getText());
-    } catch {
-      return;
-    }
-    setCopied(true);
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setCopied(false), copiedFor);
-  };
+  const { status, copy } = useCopy();
+  const copied = status.state === "copied";
 
   return (
     <>
@@ -48,7 +27,7 @@ export function CopyButton({ getText, label, copiedLabel }: CopyButtonProps) {
         type="button"
         className={copied ? "mk-code-copy is-copied" : "mk-code-copy"}
         aria-label={label}
-        onClick={copy}
+        onClick={() => copy("text", getText())}
       >
         <Copy className="mk-i-copy" aria-hidden="true" />
         <Check className="mk-i-check" strokeWidth={2.2} aria-hidden="true" />

@@ -3,15 +3,10 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import type { Dictionary } from "@/shared/i18n/dictionaries";
-import { localePath, type Locale } from "@/shared/i18n/locales";
+import type { Locale } from "@/shared/i18n/locales";
 
-import { caseHref } from "../lib/case-path";
+import { mentionHref } from "../lib/case-path";
 import { mentionedProject } from "../lib/content";
-import type { Project } from "../lib/types";
-
-/** Its case page, or Projects for a project without one. */
-const mentionHref = (locale: Locale, project: Project): string =>
-  caseHref(locale, project) ?? localePath(locale, "/projects");
 
 type ProjectRibbonProps = {
   locale: Locale;

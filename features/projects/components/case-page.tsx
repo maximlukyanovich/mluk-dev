@@ -5,9 +5,11 @@ import Link from "next/link";
 import type { Dictionary } from "@/shared/i18n/dictionaries";
 import { localePath, type Locale } from "@/shared/i18n/locales";
 import { cn } from "@/shared/lib/cn";
+import { siteUrl } from "@/shared/lib/site";
 import { Breadcrumbs } from "@/shared/ui/breadcrumbs";
 import { JsonLd } from "@/shared/ui/json-ld";
 import { PrevNext, type PrevNextItem } from "@/shared/ui/prev-next";
+import { ShareMenu } from "@/shared/ui/share-menu";
 
 import { casePath } from "../lib/case-path";
 import { caseNeighbours } from "../lib/cases";
@@ -57,14 +59,23 @@ export function CasePage({
     <div className="mx-auto max-w-(--measure) wide:max-w-none">
       <JsonLd data={caseJsonLd(project, locale)} />
       <header className="flex flex-col gap-4.5 pt-14">
-        <Breadcrumbs
-          label={dictionary.article.breadcrumbs}
-          trail={[
-            { name: dictionary.article.home, href: localePath(locale, "/") },
-            { name: dictionary.site.nav.projects, href: projects },
-          ]}
-          current={project.name}
-        />
+        {/* As on a post (pages canvas 10 · В): no Markdown rows. */}
+        <div className="flex min-h-9 items-center justify-between gap-4 sm:-my-2">
+          <Breadcrumbs
+            label={dictionary.article.breadcrumbs}
+            trail={[
+              { name: dictionary.article.home, href: localePath(locale, "/") },
+              { name: dictionary.site.nav.projects, href: projects },
+            ]}
+            current={project.name}
+          />
+          <ShareMenu
+            url={siteUrl + localePath(locale, casePath(project.slug))}
+            title={project.name}
+            copy={dictionary.share}
+            newTab={dictionary.site.newTab}
+          />
+        </div>
         <p className="mk-card-meta p-0">
           <span className="mk-card-no">{projectNumber(project.number)}</span>
           <span>{kind(project)}</span>

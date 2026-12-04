@@ -6,6 +6,7 @@ import ru from "@/content/projects/ru.json";
 import { locales, type Locale } from "@/shared/i18n/locales";
 import { credit } from "@/shared/lib/credits";
 
+import { mentionHref } from "./case-path";
 import { featuredFirst } from "./filter";
 import {
   owns,
@@ -140,3 +141,15 @@ export function findMentioned(
  */
 export const mentionedProject = (locale: Locale, slug: string) =>
   findMentioned(getProjects(locale), projectsContent[locale].projects, slug);
+
+/**
+ * A project a post names, as a link for the post's Markdown copy: its name
+ * and where the page's mention leads; null when it is unpublished.
+ */
+export function mentionLink(
+  locale: Locale,
+  slug: string,
+): { name: string; href: string } | null {
+  const project = mentionedProject(locale, slug);
+  return project && { name: project.name, href: mentionHref(locale, project) };
+}

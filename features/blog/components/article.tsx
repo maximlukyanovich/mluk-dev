@@ -2,9 +2,12 @@ import type { MDXComponents } from "mdx/types";
 
 import type { Dictionary } from "@/shared/i18n/dictionaries";
 import { localePath, type Locale } from "@/shared/i18n/locales";
+import { siteUrl } from "@/shared/lib/site";
 import { Breadcrumbs } from "@/shared/ui/breadcrumbs";
 import { PrevNext } from "@/shared/ui/prev-next";
+import { ShareMenu } from "@/shared/ui/share-menu";
 
+import { markdownPath } from "../lib/post-markdown";
 import { getPosts, postLocales } from "../lib/posts";
 import type { Post } from "../lib/types";
 import { AuthorBox, type Author } from "./author-box";
@@ -69,14 +72,29 @@ export async function Article({
     <>
       <article className="mx-auto max-w-(--measure) wide:grid wide:max-w-none wide:grid-cols-[300px_minmax(0,var(--measure))] wide:justify-center wide:gap-x-18">
         <header className="pt-14 wide:col-start-2">
-          <Breadcrumbs
-            label={copy.breadcrumbs}
-            trail={[
-              { name: copy.home, href: localePath(locale, "/") },
-              { name: dictionary.site.nav.writing, href: writing },
-            ]}
-            current={post.title}
-          />
+          {/* Share at the row's right (pages canvas 6 · Б): the row keeps
+              the crumbs' height above a phone, where "← Writing" is as tall
+              as the pill. */}
+          <div className="flex min-h-9 items-center justify-between gap-4 sm:-my-2">
+            <Breadcrumbs
+              label={copy.breadcrumbs}
+              trail={[
+                { name: copy.home, href: localePath(locale, "/") },
+                { name: dictionary.site.nav.writing, href: writing },
+              ]}
+              current={post.title}
+            />
+            <ShareMenu
+              url={siteUrl + localePath(locale, `/writing/${post.slug}`)}
+              title={post.title}
+              copy={dictionary.share}
+              newTab={dictionary.site.newTab}
+              markdown={{
+                href: markdownPath(locale, post.slug),
+                file: `${post.slug}.md`,
+              }}
+            />
+          </div>
           <h1 className="mt-4.5 max-w-[980px] font-display text-display-title text-balance">
             {post.title}
           </h1>

@@ -48,10 +48,11 @@ export async function Article({
   const writing = localePath(locale, "/writing");
   const withHref = { ...author, href: localePath(locale, "/cv") };
 
-  // Newest first: the older post is the previous one.
+  // Newest first: the older post is the previous one. A page outside the
+  // list (the reference post under `next dev`) has no neighbours.
   const posts = getPosts(locale);
   const index = posts.findIndex(({ slug }) => slug === post.slug);
-  const previous: Post | undefined = posts[index + 1];
+  const previous: Post | undefined = index < 0 ? undefined : posts[index + 1];
   const next: Post | undefined = index > 0 ? posts[index - 1] : undefined;
 
   const neighbour = ({ slug, title }: Post) => ({

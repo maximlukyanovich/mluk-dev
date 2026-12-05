@@ -4,7 +4,9 @@ A post is a folder under `content/posts/` with one MDX file per locale. Start
 one by copying `content/posts/_template/` to `content/posts/<slug>/`. The
 reference `content/posts/_elements/` uses every element below; copy from its
 source. Like the template, it is not published: the build compiles it, and a
-test checks its frontmatter.
+test checks its frontmatter. `pnpm dev` alone serves it as a page,
+`/en/writing/_elements` and `/ru/writing/_elements`, outside the list, the
+tags, the feed and the sitemap (owner, 2026-12-05).
 
 ## Files
 

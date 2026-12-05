@@ -8,9 +8,12 @@ import { useId, type ReactNode, type SVGProps } from "react";
  * which allow only black or white (owner, 2026-12-04; pages canvas 9 · В).
  * A lucide icon never stands in for a brand.
  *
- * Each takes an id unique to its `<svg>`: Instagram's gradient is referenced
- * by it, and a shared id could resolve to a copy inside a hidden page (Next
- * keeps the previous one under `display: none`), which paints nothing.
+ * Instagram's gradient is referenced by an id from `useId`, unique within one
+ * render only: a page rendered on the server numbers its ids from the start
+ * (`_S_<n>_`), so the previous page Next keeps hidden after a client
+ * navigation (`display: none`, where a gradient paints nothing) can carry the
+ * same id. `url(#…)` takes the first element with it, and the visible page
+ * comes first in the DOM, so the reference resolves to a painted copy.
  */
 const glyphs = {
   telegram: () => (

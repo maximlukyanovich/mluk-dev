@@ -13,7 +13,7 @@ Cloudflare, the registration stays with the registrar (Hostinger).
 
 The one place that says what is connected; `AGENTS.md`, the project profile
 and `README.md` point here. Checked live on 2026-12-01, mail on 2026-12-02,
-analytics on 2026-12-03.
+analytics on 2026-12-03, search-engine verification on 2026-12-05.
 
 - **Working:** the Vercel project; production from `main` at
   `https://mluk.dev` (a Let's Encrypt certificate, functions in `fra1`);
@@ -21,9 +21,11 @@ analytics on 2026-12-03.
   pull request; the zone on Cloudflare, DNS only; mail to `hello@mluk.dev`,
   received only, through Cloudflare Email Routing — any other address on the
   domain is refused (Mail, below); Web Analytics and Speed Insights, both
-  collecting from the preview of PR #25 (Analytics, below).
+  collecting from the preview of PR #25 (Analytics, below); the domain
+  verified in Google Search Console, Yandex Webmaster and Bing Webmaster
+  Tools (Search engines, below).
 - **Not yet:** indexing — `ALLOW_INDEXING` waits for launch (below), so every
-  response is `noindex`; search-engine verification is queued, not started.
+  response is `noindex`, and no sitemap is submitted to the search engines.
 
 ## Vercel project
 
@@ -98,18 +100,21 @@ banner (owner, 2026-12-03).
 The zone `mluk.dev` on the Free plan; the registrar points at Cloudflare's two
 nameservers.
 
-| Name                  | Type    | Value                                             | Proxy    |
-| --------------------- | ------- | ------------------------------------------------- | -------- |
-| `@`                   | `A`     | the address Vercel shows                          | DNS only |
-| `www`                 | `CNAME` | the target Vercel shows                           | DNS only |
-| `@`                   | `MX` ×3 | `route1`–`route3.mx.cloudflare.net`               | DNS only |
-| `@`                   | `TXT`   | SPF: `v=spf1 include:_spf.mx.cloudflare.net ~all` | DNS only |
-| `cf2024-1._domainkey` | `TXT`   | DKIM, the key Email Routing shows                 | DNS only |
-| `_dmarc`              | `TXT`   | `v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s`  | DNS only |
+| Name                  | Type    | Value                                                       | Proxy    |
+| --------------------- | ------- | ----------------------------------------------------------- | -------- |
+| `@`                   | `A`     | the address Vercel shows                                    | DNS only |
+| `www`                 | `CNAME` | the target Vercel shows                                     | DNS only |
+| `@`                   | `MX` ×3 | `route1`–`route3.mx.cloudflare.net`                         | DNS only |
+| `@`                   | `TXT`   | SPF: `v=spf1 include:_spf.mx.cloudflare.net ~all`           | DNS only |
+| `cf2024-1._domainkey` | `TXT`   | DKIM, the key Email Routing shows                           | DNS only |
+| `_dmarc`              | `TXT`   | `v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s`            | DNS only |
+| `@`                   | `TXT`   | `google-site-verification=…`, the code Search Console shows | DNS only |
+| `@`                   | `TXT`   | `yandex-verification: …`, the code Yandex Webmaster shows   | DNS only |
+| the code Bing shows   | `CNAME` | `verify.bing.com`                                           | DNS only |
 
-- Values come from the Vercel domain page and Email Routing, not from
-  memory: Vercel gives projects their own targets, and Email Routing writes
-  and locks its own MX, SPF and DKIM records.
+- Values come from the Vercel domain page, Email Routing and the search
+  consoles, not from memory: Vercel gives projects their own targets, and
+  Email Routing writes and locks its own MX, SPF and DKIM records.
 - **DNS only** (grey cloud): Vercel is a CDN already, and Cloudflare's proxy
   in front of it breaks Vercel's certificates; mail cannot go through the
   proxy at all. The dashboard's banner asking to proxy the records does not
@@ -140,6 +145,34 @@ nameservers.
 - **Check:** Email Routing → Activity log shows each message forwarded or
   refused; `dig MX mluk.dev @1.1.1.1` and `dig TXT _dmarc.mluk.dev @1.1.1.1`.
 
+## Search engines
+
+The owner's rights to the site are verified by DNS records alone (Cloudflare
+DNS, above); the site's code holds no verification tag or file.
+
+| Console               | Property                          | Record                                      |
+| --------------------- | --------------------------------- | ------------------------------------------- |
+| Google Search Console | Domain property `mluk.dev`        | `TXT` on `@`                                |
+| Yandex Webmaster      | `https://mluk.dev`                | `TXT` on `@`                                |
+| Bing Webmaster Tools  | `https://mluk.dev`, added by hand | `CNAME` `<code>.mluk.dev → verify.bing.com` |
+
+- **The records stay** after verification: each console checks them again
+  and drops the rights when one is gone. Google's and Yandex's codes are
+  TXT records of their own, beside SPF, never inside it.
+- **Among DNS records, Bing takes only a `CNAME`**, no TXT; Cloudflare
+  proxies a new CNAME by default, and a proxied one answers with
+  Cloudflare's addresses instead of `verify.bing.com`, so it is set to DNS
+  only. Not imported from Search Console: that keeps the rights on Bing's
+  access to the Google account.
+- **Google's provider choice is "any"**, not Cloudflare: the latter writes
+  the same TXT record through access to the Cloudflare account.
+- `www` is not a property of its own: Google's domain property covers it,
+  and in Yandex and Bing it only redirects to the apex.
+- **No sitemap before launch** — robots.txt disallows every path until then
+  (below); it is submitted at launch.
+- **Check:** `dig TXT mluk.dev @1.1.1.1` lists the two codes beside SPF;
+  `dig CNAME <code>.mluk.dev @1.1.1.1` answers `verify.bing.com`.
+
 ## Indexing before launch
 
 Until launch, search engines are kept out: without `ALLOW_INDEXING=true`
@@ -155,5 +188,9 @@ Check:
 curl -s https://mluk.dev/robots.txt          # Allow: / and the sitemap
 curl -sI https://mluk.dev/en | grep -i robots # nothing
 ```
+
+Then submit `https://mluk.dev/sitemap.xml` in each console: Search Console →
+Sitemaps, Yandex Webmaster → Indexing → Sitemap files, Bing Webmaster Tools →
+Sitemaps.
 
 Previews never get the variable, so they stay `noindex`.

@@ -4,8 +4,9 @@ import { personId, siteUrl } from "@/shared/lib/site";
 
 /**
  * The How I work page as a schema.org WebPage about the site's Person — by
- * the same `@id` as the home page, the CV and the contact page. The terms of
- * the work wait for real values before they become a Service with an Offer.
+ * the same `@id` as the home page, the CV and the contact page. No Service
+ * or Offer: development work is ordered through the employer, and the page
+ * names no terms of it (owner, 2026-12-05).
  */
 export function howIWorkJsonLd(
   locale: Locale,

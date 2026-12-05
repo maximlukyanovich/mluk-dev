@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Fragment, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import type { Dictionary } from "@/shared/i18n/dictionaries";
 import { localePath, type Locale } from "@/shared/i18n/locales";
@@ -33,12 +33,11 @@ export type HowIWorkSlots = {
   projectBadge: (slug: string) => ReactNode;
   /** A post's badge, or null while the post does not exist in the locale. */
   post: (slug: string) => ReactNode | null;
-  contacts: {
-    /** The tiles of `ids` with an address, or null when none has one. */
-    tiles: (ids: readonly ChannelId[], className: string) => ReactNode | null;
-    /** The contact page's reply time. */
-    replies: string;
-  };
+  /**
+   * The offer's tiles: the work tiles, the channels of `ids` that have an
+   * address and the link to the contact page.
+   */
+  contacts: (ids: readonly ChannelId[], className: string) => ReactNode;
 };
 
 type HowIWorkPageProps = {
@@ -156,34 +155,10 @@ function Tools({ tools }: { tools: HowIWorkContent["tools"] }) {
   );
 }
 
-function Registered({
-  registered,
-}: {
-  registered: HowIWorkContent["registered"];
-}) {
-  return (
-    <section className={`${section} flex flex-wrap items-start gap-8`}>
-      <div className="min-w-0 flex-[1_1_420px]">
-        <h2 className={sectionTitle}>{registered.title}</h2>
-        <p className="mt-3.5 max-w-[520px] text-muted">{registered.text}</p>
-      </div>
-      <dl className="mk-facts mk-glass min-w-0 flex-[1_1_420px] rounded-panel p-6 text-[14px]">
-        {registered.facts.map((fact) => (
-          <Fragment key={fact.term}>
-            <dt>{fact.term}</dt>
-            <dd>{fact.value}</dd>
-          </Fragment>
-        ))}
-      </dl>
-    </section>
-  );
-}
-
 /**
  * How I work (canvas, How-K2 and M-How): the hero, the phases as one flow,
  * a section per phase, how the choice is made on a canvas, the start in one
- * command, the tools, the terms of the work, a link to the blog and the
- * offer with the contacts.
+ * command, the tools, a link to the blog and the offer with the contacts.
  */
 export function HowIWorkPage({ locale, dictionary, slots }: HowIWorkPageProps) {
   const content = getHowIWork(locale);
@@ -222,20 +197,13 @@ export function HowIWorkPage({ locale, dictionary, slots }: HowIWorkPageProps) {
         badge={slots.projectBadge(content.command.project)}
       />
       <Tools tools={content.tools} />
-      <Registered registered={content.registered} />
       <div className={section}>
         <p className="m-0">
           <Link className="mk-link" href={localePath(locale, "/writing")}>
             {copy.blog} <span aria-hidden="true">→</span>
           </Link>
         </p>
-        <Offer
-          locale={locale}
-          offer={content.offer}
-          copy={copy}
-          tiles={slots.contacts.tiles}
-          replies={slots.contacts.replies}
-        />
+        <Offer offer={content.offer} tiles={slots.contacts} />
       </div>
     </>
   );

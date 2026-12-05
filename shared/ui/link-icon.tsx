@@ -1,4 +1,4 @@
-import { Globe, Mail, Rss } from "lucide-react";
+import { Contact, Globe, Mail, Rss } from "lucide-react";
 import type { ReactNode } from "react";
 
 import type { ChannelId } from "@/shared/lib/site";
@@ -13,7 +13,8 @@ import { BrandGlyph } from "@/shared/ui/brand-glyph";
  *
  * One meaning, one sign: a channel — its brand glyph, email — `Mail`; the
  * RSS feed — `Rss`; a live site — `Globe`, as How I work's Launch step;
- * code — the GitHub glyph, only for a link to github.com.
+ * code — the GitHub glyph, only for a link to github.com; the contact page
+ * itself, from How I work's last tile — `Contact` (owner, 2026-12-05).
  *
  * GitHub's glyph, which the brand allows only in black or white, wears the
  * kit's `.mk-glyph-mono`: the theme's text colour, not the link's, so it
@@ -47,6 +48,11 @@ export function ChannelGlyph({ id }: { id: ChannelId }) {
 /** The RSS feed. */
 export function FeedGlyph() {
   return <Rss {...lucide} />;
+}
+
+/** The contact page, from a tile that leads there. */
+export function ContactsGlyph() {
+  return <Contact {...lucide} />;
 }
 
 /** A project's live site. */

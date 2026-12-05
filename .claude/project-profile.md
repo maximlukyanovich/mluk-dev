@@ -23,6 +23,7 @@ both.
 
 ### Targeted checks
 
+<!-- prettier-ignore -->
 | Path class                                          | Command                                                                                                                      |
 | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | `*.ts`, `*.tsx`, `*.mjs`, `*.js` outside `scripts/` | `pnpm exec prettier --check <files> && pnpm exec eslint <files> && pnpm typecheck && pnpm exec vitest related --run <files>` |

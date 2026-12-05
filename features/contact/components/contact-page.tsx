@@ -3,7 +3,7 @@ import type { Locale } from "@/shared/i18n/locales";
 import { cn } from "@/shared/lib/cn";
 import { JsonLd } from "@/shared/ui/json-ld";
 
-import { visibleChannels } from "../lib/channels";
+import { contactTiles } from "../lib/channels";
 import { getContact } from "../lib/content";
 import { utcOffsetNow } from "../lib/offset-now";
 import { contactPageJsonLd } from "../lib/structured-data";
@@ -20,8 +20,9 @@ type ContactPageProps = {
 /**
  * The contact page (canvas, Contact-C and M-Contact): the status eyebrow —
  * "On a project" with the amber dot while the profile shows its status, the
- * reply time alone otherwise — the title and lead, a tile per channel that
- * has an address, and the status row — a pill on a wide screen, a panel on a
+ * reply time alone otherwise — the title and lead, the tiles — the company
+ * the work goes through first, then each channel that has an address — and
+ * the status row — a pill on a wide screen, a panel on a
  * phone.
  */
 export async function ContactPage({
@@ -56,7 +57,7 @@ export async function ContactPage({
       </header>
       <ContactTiles
         className="mt-7 sm:mt-10"
-        channels={visibleChannels(locale)}
+        tiles={contactTiles(locale)}
         label={copy.channels}
         newTab={dictionary.site.newTab}
       />

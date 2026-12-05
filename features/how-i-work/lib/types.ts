@@ -84,29 +84,18 @@ export type HowIWorkContent = {
   /** "A project starts in one command"; `project` is the badge's slug. */
   command: { title: string; text: string; project: string };
   tools: { title: string; groups: { label: string; items: string[] }[] };
-  /** "How I am registered": the terms of the work and the facts list. */
-  registered: {
-    title: string;
-    text: string;
-    facts: { term: string; value: string }[];
-  };
-  /** "Want a site like this one?" at the end of the page. */
+  /** "A similar project" at the end of the page. */
   offer: {
     title: string;
     text: string;
-    /** The kinds of site; `meta` is the card's time ("[a few days]"). */
-    kinds: { meta: string; title: string; text: string }[];
+    /** The kinds of site, as numbered cards. */
+    kinds: { title: string; text: string }[];
     /**
-     * The channel tiles to show — a set: they come in `channelOrder`
-     * (`shared/lib/site.ts`), and those without an address are hidden.
+     * The channel tiles to show between the work tiles and "All contacts" —
+     * a set: they come in `channelOrder` (`shared/lib/site.ts`), and those
+     * without an address are hidden.
      */
     channels: ChannelId[];
-    /**
-     * The line under the tiles, with `{replies}` — the contact page's value.
-     * In Russian that value is written in the genitive ("2 дней"), as the
-     * contact page's own "в течение {replies}" needs.
-     */
-    reply: string;
   };
 };
 

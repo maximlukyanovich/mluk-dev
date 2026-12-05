@@ -11,10 +11,7 @@ const slots = (overrides: Partial<HowIWorkSlots> = {}): HowIWorkSlots => ({
   ribbon: () => <ul data-slot="ribbon" />,
   projectBadge: (slug) => <a data-slot="project">{slug}</a>,
   post: (slug) => <a data-slot="post">{slug}</a>,
-  contacts: {
-    tiles: () => <ul data-slot="tiles" />,
-    replies: "2 days",
-  },
+  contacts: () => <ul data-slot="tiles" />,
   ...overrides,
 });
 
@@ -81,24 +78,21 @@ describe("HowIWorkPage", () => {
     expect(html.match(/data-slot="ribbon"/g)).toHaveLength(examples);
   });
 
-  it("keeps the reply line and the contacts link without any tile", () => {
-    const html = render({
-      contacts: { tiles: () => null, replies: "2 days" },
-    });
-    expect(html).not.toContain('data-slot="tiles"');
-    expect(html).toContain("I reply within 2 days.");
-    expect(html).toContain('href="/en/contact"');
-    expect(html).toMatch(/All contacts <span aria-hidden="true">→<\/span>/);
-  });
-
   it("passes the offer's channels to the tiles", () => {
     let asked: readonly string[] = [];
-    render({
-      contacts: {
-        tiles: (ids) => ((asked = ids), null),
-        replies: "2 days",
-      },
+    const html = render({
+      contacts: (ids) => ((asked = ids), (<ul data-slot="tiles" />)),
     });
     expect(asked).toEqual(content.offer.channels);
+    expect(html).toContain('data-slot="tiles"');
+  });
+
+  // The page shows no legal terms, prices or times while the work goes
+  // through the employer (owner, 2026-12-05).
+  it("keeps the terms of the work off the page", () => {
+    const html = render();
+    expect(html).not.toContain("How I am registered");
+    expect(html).not.toContain("302336078");
+    expect(html).not.toContain("a few days");
   });
 });

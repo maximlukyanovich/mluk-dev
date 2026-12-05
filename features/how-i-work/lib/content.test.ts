@@ -160,10 +160,6 @@ describe("loadHowIWork", () => {
       `Tools of group "${howIWorkContent.en.tools.groups[0].label}" repeat`,
       (b) => b.tools.groups[0].items.push(b.tools.groups[0].items[0]),
     ],
-    [
-      "Registered facts repeat",
-      (b) => b.registered.facts.push(b.registered.facts[0]),
-    ],
     ["Offer kinds repeat", (b) => b.offer.kinds.push(b.offer.kinds[0])],
     [
       'Offer channels repeat: "telegram"',
@@ -191,12 +187,4 @@ describe("loadHowIWork", () => {
       );
     },
   );
-
-  it("refuses a reply line without {replies}", () => {
-    const broken = source();
-    broken.offer.reply = "I reply soon.";
-    expect(() => loadHowIWork(broken)).toThrow(
-      "The offer's reply line must hold {replies} once",
-    );
-  });
 });

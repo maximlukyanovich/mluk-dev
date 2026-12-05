@@ -1,43 +1,36 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 
-import type { Dictionary } from "@/shared/i18n/dictionaries";
-import { localePath, type Locale } from "@/shared/i18n/locales";
 import type { ChannelId } from "@/shared/lib/site";
 
 import { twoDigits } from "../lib/number";
 import type { HowIWorkContent } from "../lib/types";
 
-/** The kinds of site: How-K2's three cards, 240px at the least. */
+/** The kinds of site: How-K2's cards, 240px at the least. */
 const kindsGrid = "grid-cols-[repeat(auto-fit,minmax(240px,1fr))]";
 
 /*
- * The tiles keep the kinds' columns while fewer channels have an address:
- * a track is never narrower than a third of the row (two 24px gaps), and
- * `auto-fill` keeps the empty ones, so a lone tile stands under the first
- * card instead of filling the panel.
+ * The tiles keep three columns while there are fewer of them: a track is
+ * never narrower than a third of the row (two 24px gaps), and `auto-fill`
+ * keeps the empty ones, so a short row does not stretch across the panel.
  */
 const tilesGrid =
   "grid-cols-[repeat(auto-fill,minmax(max(240px,calc((100%-48px)/3)),1fr))]";
 
 type OfferProps = {
-  locale: Locale;
   offer: HowIWorkContent["offer"];
-  copy: Dictionary["howIWork"];
   /**
-   * The channel tiles of `ids` that have an address, in the grid class it is
-   * given; null when none has one, and the list is left out.
+   * The tiles — the work tiles, the channels of `ids` and "All contacts" —
+   * in the grid class it is given.
    */
-  tiles: (ids: readonly ChannelId[], className: string) => ReactNode | null;
-  /** The contact page's reply time. */
-  replies: string;
+  tiles: (ids: readonly ChannelId[], className: string) => ReactNode;
 };
 
 /**
- * "Want a site like this one?" at the end of the page (How-K2): the kinds of
- * site as cards that are not links, the channel tiles and the reply line.
+ * "A similar project" at the end of the page (How-K2): the kinds of site as
+ * cards that are not links, then the tiles — the company the work goes
+ * through first, the email and the contact page (owner, 2026-12-05).
  */
-export function Offer({ locale, offer, copy, tiles, replies }: OfferProps) {
+export function Offer({ offer, tiles }: OfferProps) {
   return (
     <section
       aria-labelledby="offer-title"
@@ -57,7 +50,6 @@ export function Offer({ locale, offer, copy, tiles, replies }: OfferProps) {
           >
             <span className="mk-card-meta p-0">
               <span className="mk-card-no">{twoDigits(index + 1)}</span>
-              <span>{kind.meta}</span>
             </span>
             <h3 className="mt-1.5 font-display text-display-card">
               {kind.title}
@@ -67,15 +59,6 @@ export function Offer({ locale, offer, copy, tiles, replies }: OfferProps) {
         ))}
       </ul>
       {tiles(offer.channels, tilesGrid)}
-      <p className="m-0 font-mono text-meta text-muted">
-        {offer.reply.replace("{replies}", replies)}{" "}
-        <Link
-          className="text-peri transition-[color] duration-(--duration-fast) ease-[ease] hover:text-fg"
-          href={localePath(locale, "/contact")}
-        >
-          {copy.allContacts} <span aria-hidden="true">→</span>
-        </Link>
-      </p>
     </section>
   );
 }

@@ -1,16 +1,28 @@
 {
   "timeZone": "Asia/Tbilisi",
   "replies": "2 дней",
-  "channels": {
-    "email": {
+  "work": [
+    {
+      "company": "secl-group",
+      "href": "https://seclgroup.com/contact/",
+      "text": "Заказы на разработку я принимаю через компанию, в которой работаю.",
       "purpose": "Предпочтительно",
       "action": "Написать",
       "preferred": true
-    },
+    }
+  ],
+  "channels": {
+    "email": { "purpose": "Любые вопросы", "action": "Написать" },
     "linkedin": { "purpose": "Деловые контакты", "action": "Открыть" },
     "github": { "purpose": "Код", "action": "Открыть" },
     "telegram": { "purpose": "Личные контакты", "action": "Открыть" },
     "whatsapp": { "purpose": "Звонки и переписка", "action": "Открыть" },
     "instagram": { "purpose": "Моя жизнь", "action": "Открыть" }
+  },
+  "all": {
+    "purpose": "Остальные каналы",
+    "title": "Все контакты",
+    "handle": "Отвечаю в течение {replies}",
+    "action": "Открыть"
   }
 }

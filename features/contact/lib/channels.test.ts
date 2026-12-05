@@ -3,7 +3,16 @@ import { describe, expect, it } from "vitest";
 import { channelOrder, type Channel, type ChannelId } from "@/shared/lib/site";
 import { jsonShape } from "@/shared/lib/json-shape";
 
-import { joinChannels, pickChannels, visibleChannels } from "./channels";
+import type { Credits } from "@/shared/lib/credits";
+
+import {
+  contactTiles,
+  joinChannels,
+  offerTiles,
+  pickChannels,
+  visibleChannels,
+  workTiles,
+} from "./channels";
 import { contactContent } from "./content";
 
 const known: Record<ChannelId, Channel> = {
@@ -128,9 +137,14 @@ describe("the content", () => {
     expect(jsonShape(contactContent.ru)).toEqual(jsonShape(contactContent.en));
   });
 
-  it("agrees between en and ru on the time zone and the channels", () => {
+  it("agrees between en and ru on the time zone, the work tiles and the channels", () => {
     const fixed = (locale: "en" | "ru") => ({
       timeZone: contactContent[locale].timeZone,
+      work: contactContent[locale].work.map(({ company, href, preferred }) => [
+        company,
+        href,
+        preferred,
+      ]),
       ids: Object.keys(contactContent[locale].channels).sort(),
       preferred: Object.entries(contactContent[locale].channels)
         .filter(([, tile]) => "preferred" in tile && tile.preferred)
@@ -139,16 +153,24 @@ describe("the content", () => {
     expect(fixed("ru")).toEqual(fixed("en"));
   });
 
-  // The kit's Contact README: one badge at most. Counted over every channel,
-  // the hidden ones too — a channel that gains an address would bring its flag.
+  // The kit's Contact README: one badge at most. Counted over the work tiles
+  // and every channel, the hidden ones too — a channel that gains an address
+  // would bring its flag.
+  it.each(["en", "ru"] as const)("prefers one tile at most (%s)", (locale) => {
+    const { work, channels } = contactContent[locale];
+    expect(
+      [...work, ...Object.values(channels)].filter(
+        (tile) => "preferred" in tile && tile.preferred,
+      ).length,
+    ).toBeLessThanOrEqual(1);
+  });
+
   it.each(["en", "ru"] as const)(
-    "prefers one channel at most (%s)",
+    "puts the reply time once into the contacts tile (%s)",
     (locale) => {
-      expect(
-        Object.values(contactContent[locale].channels).filter(
-          (tile) => "preferred" in tile && tile.preferred,
-        ).length,
-      ).toBeLessThanOrEqual(1);
+      expect(contactContent[locale].all.handle.split("{replies}")).toHaveLength(
+        2,
+      );
     },
   );
 
@@ -161,7 +183,7 @@ describe("the content", () => {
     );
   });
 
-  it("shows every channel but WhatsApp, which has no address, the email preferred", () => {
+  it("shows every channel but WhatsApp, which has no address", () => {
     for (const locale of ["en", "ru"] as const) {
       expect(
         visibleChannels(locale).map(({ id, number, preferred }) => [
@@ -170,12 +192,110 @@ describe("the content", () => {
           preferred,
         ]),
       ).toEqual([
-        ["email", 1, true],
+        ["email", 1, false],
         ["linkedin", 2, false],
         ["github", 3, false],
         ["telegram", 4, false],
         ["instagram", 5, false],
       ]);
     }
+  });
+});
+
+const directory: Credits = {
+  people: {},
+  companies: {
+    acme: {
+      name: { en: "Acme", ru: "Акме" },
+      href: "https://acme.example",
+      image: "/credits/acme.svg",
+    },
+    bare: { name: { en: "Bare", ru: "Bare" }, href: null, image: null },
+  },
+};
+const work = (company: string) => ({
+  company,
+  href: "https://acme.example/contact/",
+  text: "Work goes through the company.",
+  purpose: "Preferred",
+  action: "Write",
+  preferred: true,
+});
+
+describe("workTiles", () => {
+  it("takes the company's name in the locale and its logo", () => {
+    expect(workTiles([work("acme")], "ru", directory)).toEqual([
+      {
+        key: "work-acme",
+        sign: { kind: "logo", src: "/credits/acme.svg" },
+        name: "Акме",
+        handle: "Work goes through the company.",
+        href: "https://acme.example/contact/",
+        purpose: "Preferred",
+        action: "Write",
+        preferred: true,
+      },
+    ]);
+  });
+
+  it("refuses an unknown company", () => {
+    expect(() => workTiles([work("nobody")], "en", directory)).toThrow(
+      'Unknown companies id "nobody"',
+    );
+  });
+
+  it("refuses a company without a logo", () => {
+    expect(() => workTiles([work("bare")], "en", directory)).toThrow(
+      'The work tile of "bare" needs its logo',
+    );
+  });
+});
+
+describe("contactTiles", () => {
+  // The company the work goes through stands first and takes the badge
+  // from the email (owner, 2026-12-05).
+  it.each(["en", "ru"] as const)(
+    "puts the company first, then the channels, numbered among them (%s)",
+    (locale) => {
+      expect(
+        contactTiles(locale).map(({ key, number, preferred, sign }) => [
+          key,
+          number,
+          preferred,
+          sign.kind,
+        ]),
+      ).toEqual([
+        ["work-secl-group", 1, true, "logo"],
+        ["email", 2, false, "channel"],
+        ["linkedin", 3, false, "channel"],
+        ["github", 4, false, "channel"],
+        ["telegram", 5, false, "channel"],
+        ["instagram", 6, false, "channel"],
+      ]);
+    },
+  );
+});
+
+describe("offerTiles", () => {
+  it("gives the company, the channels asked for and the contact page", () => {
+    const tiles = offerTiles("en", ["email", "whatsapp"]);
+    expect(tiles.map(({ key, number, href }) => [key, number, href])).toEqual([
+      ["work-secl-group", 1, "https://seclgroup.com/contact/"],
+      ["email", 2, "mailto:hello@mluk.dev"],
+      ["all", 3, "/en/contact"],
+    ]);
+    expect(tiles[2]).toMatchObject({
+      sign: { kind: "contacts" },
+      name: "All contacts",
+      handle: "I reply within 2 days",
+      preferred: false,
+    });
+  });
+
+  it("leads to the contact page of its locale, with the reply time in Russian", () => {
+    expect(offerTiles("ru", ["email"]).at(-1)).toMatchObject({
+      href: "/ru/contact",
+      handle: "Отвечаю в течение 2 дней",
+    });
   });
 });

@@ -1,10 +1,10 @@
 import { cn } from "@/shared/lib/cn";
 
-import type { VisibleChannel } from "../lib/types";
-import { ChannelTile } from "./channel-tile";
+import type { Tile } from "../lib/types";
+import { ContactTile } from "./contact-tile";
 
 type ContactTilesProps = {
-  channels: readonly VisibleChannel[];
+  tiles: readonly Tile[];
   /** The list's `aria-label`. */
   label: string;
   newTab: string;
@@ -12,22 +12,20 @@ type ContactTilesProps = {
 };
 
 /**
- * The channel tiles in the kit's card grid — the contact page's and How I
- * work's. It draws the list it is given, even an empty one: the caller
- * decides whether to show it — How I work leaves it out with no channel to
- * show, the contact page always draws it.
+ * The tiles in the kit's card grid — the contact page's and How I work's
+ * (`contactTiles`, `offerTiles`): it draws the list it is given.
  */
 export function ContactTiles({
-  channels,
+  tiles,
   label,
   newTab,
   className,
 }: ContactTilesProps) {
   return (
     <ul className={cn("mk-cards mk-tiles", className)} aria-label={label}>
-      {channels.map((channel) => (
-        <li key={channel.id}>
-          <ChannelTile channel={channel} newTab={newTab} />
+      {tiles.map((tile) => (
+        <li key={tile.key}>
+          <ContactTile tile={tile} newTab={newTab} />
         </li>
       ))}
     </ul>

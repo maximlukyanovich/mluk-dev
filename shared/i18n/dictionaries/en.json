@@ -154,14 +154,13 @@
   },
   "howIWork": {
     "title": "How I work",
-    "description": "How Maxim Lukyanovich works on a site: from the idea and the design to the launch and the handover.",
+    "description": "How Maxim Lukyanovich runs a project: from the idea and the design to the launch.",
     "startProject": "Start a project",
     "seeProjects": "See projects",
     "repeats": "repeats",
     "inParallel": "in parallel",
     "outcome": "Result",
     "doneThisWay": "Done this way",
-    "allContacts": "All contacts",
     "blog": "More on how I work — in the blog"
   },
   "writing": {

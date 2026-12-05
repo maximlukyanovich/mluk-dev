@@ -494,6 +494,8 @@ html:has(dialog.mk-lightbox[open]) { overflow: hidden; scrollbar-gutter: stable;
 /* Tile: a 24px sign before the channel's name, 10px from it; the name keeps the baseline the phone tile's action sits on. */
 .mk-tile > .mk-card-title { display: flex; align-items: center; gap: 10px; }
 .mk-tile > .mk-card-title > .mk-glyph { width: 24px; height: 24px; margin-right: 0; vertical-align: 0; }
+/* A company's tile (owner, 2026-12-05): its logo in the sign's place — a 24px circle with the Feat avatar's ring. */
+.mk-tile > .mk-card-title > .mk-tile-logo { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; box-shadow: 0 0 0 1px var(--line-field); object-fit: cover; }
 .mk-tile > .mk-card-title > span { align-self: baseline; }
 
 /* ── Reveal: list entrance (owner, 2026-11-21 — as in My Tale) ── */

@@ -1,4 +1,5 @@
-import type { Locale } from "@/shared/i18n/locales";
+import { localePath, type Locale } from "@/shared/i18n/locales";
+import { credit, credits, type Credits } from "@/shared/lib/credits";
 import {
   channelOrder,
   channels,
@@ -7,7 +8,7 @@ import {
 } from "@/shared/lib/site";
 
 import { getContact } from "./content";
-import type { ChannelSource, VisibleChannel } from "./types";
+import type { ChannelSource, Tile, VisibleChannel, WorkSource } from "./types";
 
 /** Throws on an id with no channel, so the build fails instead of hiding it. */
 function assertChannel(id: string): asserts id is ChannelId {
@@ -69,4 +70,84 @@ export function pickChannels(
 /** The channel tiles of `locale` that have an address. */
 export function visibleChannels(locale: Locale): VisibleChannel[] {
   return joinChannels(getContact(locale).channels, channels);
+}
+
+type Unnumbered = Omit<Tile, "number">;
+
+/**
+ * The work tiles: each company's name and logo from `content/credits.json`.
+ * An unknown company, or one without a logo, throws — the tile shows the
+ * logo in its sign's place (owner, 2026-12-05).
+ */
+export function workTiles(
+  work: readonly WorkSource[],
+  locale: Locale,
+  directory: Credits = credits,
+): Unnumbered[] {
+  return work.map(({ company, href, text, purpose, action, preferred }) => {
+    const { name, image } = credit("companies", company, locale, directory);
+    if (image === null) {
+      throw new Error(`The work tile of "${company}" needs its logo`);
+    }
+    return {
+      key: `work-${company}`,
+      sign: { kind: "logo", src: image },
+      name,
+      handle: text,
+      href,
+      purpose,
+      action,
+      preferred: preferred ?? false,
+    };
+  });
+}
+
+function channelTile(channel: VisibleChannel): Unnumbered {
+  const { id, name, handle, href, purpose, action, preferred } = channel;
+  return {
+    key: id,
+    sign: { kind: "channel", id },
+    name,
+    handle,
+    href,
+    purpose,
+    action,
+    preferred,
+  };
+}
+
+const numbered = (tiles: Unnumbered[]): Tile[] =>
+  tiles.map((tile, index) => ({ ...tile, number: index + 1 }));
+
+/**
+ * The contact page's tiles: the work tiles first, then every channel with an
+ * address (owner, 2026-12-05), numbered among them.
+ */
+export function contactTiles(locale: Locale): Tile[] {
+  return numbered([
+    ...workTiles(getContact(locale).work, locale),
+    ...visibleChannels(locale).map(channelTile),
+  ]);
+}
+
+/**
+ * How I work's tiles: the work tiles, the channels of `ids` the contact page
+ * shows, and a tile that leads to the contact page with the reply time.
+ */
+export function offerTiles(locale: Locale, ids: readonly string[]): Tile[] {
+  const { work, all, replies } = getContact(locale);
+  return numbered([
+    ...workTiles(work, locale),
+    ...pickChannels(visibleChannels(locale), ids).map(channelTile),
+    {
+      key: "all",
+      sign: { kind: "contacts" },
+      name: all.title,
+      handle: all.handle.replace("{replies}", replies),
+      href: localePath(locale, "/contact"),
+      purpose: all.purpose,
+      action: all.action,
+      preferred: false,
+    },
+  ]);
 }

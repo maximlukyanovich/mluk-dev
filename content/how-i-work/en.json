@@ -1,6 +1,6 @@
 {
   "hero": {
-    "lead": "From an idea to a site that is live and handed over to you. Design is one part of it: the idea, the logic, the code, the launch and the handover get the same care."
+    "lead": "How I take a project from an idea to launch. Design is one part of it: the idea, the logic, the code and the launch get the same care."
   },
   "flow": {
     "lanes": [
@@ -133,12 +133,12 @@
         {
           "icon": "key-round",
           "title": "Handover",
-          "text": "Repository, accesses and short docs; a walkthrough of updating content."
+          "text": "The repository, accesses and short docs, including how to update the content."
         },
         {
           "icon": "life-buoy",
           "title": "Support",
-          "text": "For a month after launch I fix bugs free of charge; further changes and ongoing support are agreed separately."
+          "text": "Fixes and further changes after launch."
         }
       ],
       "lanes": []
@@ -183,44 +183,19 @@
       }
     ]
   },
-  "registered": {
-    "title": "How I am registered",
-    "text": "Work goes under a contract with invoices and closing documents; prices are fixed per step or per project before the work starts.",
-    "facts": [
-      {
-        "term": "Status",
-        "value": "Individual entrepreneur (small\u00a0business)"
-      },
-      { "term": "Country", "value": "Georgia" },
-      { "term": "Tax ID", "value": "302336078" },
-      { "term": "Contract", "value": "A services agreement for each project" },
-      {
-        "term": "Payment",
-        "value": "Bank transfer (SWIFT) in USD, EUR or GEL · Payoneer · in stages"
-      }
-    ]
-  },
   "offer": {
-    "title": "Want a site like this one?",
-    "text": "A few days of development and agreeing the requirements — or longer, for something bigger.",
+    "title": "A similar project",
+    "text": "The same process works for a personal site, a shop or service site, and for bigger projects too.",
     "kinds": [
       {
-        "meta": "a few days",
         "title": "Personal or business card site",
         "text": "Like this one, or a few pages about you and what you offer."
       },
       {
-        "meta": "from two weeks",
         "title": "Shop or service site",
         "text": "A catalogue or price list, a request or booking form."
-      },
-      {
-        "meta": "by estimate",
-        "title": "Something bigger",
-        "text": "Every requirement taken into account, with support and room to grow."
       }
     ],
-    "channels": ["email", "telegram", "whatsapp"],
-    "reply": "Tell me about the idea in a few lines — I reply within {replies}."
+    "channels": ["email"]
   }
 }

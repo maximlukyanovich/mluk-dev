@@ -8,6 +8,7 @@ import type { Locale } from "@/shared/i18n/locales";
 import { mentionHref } from "../lib/case-path";
 import { mentionedProject } from "../lib/content";
 import type { Project } from "../lib/types";
+import { CoverScheme } from "./cover-scheme";
 
 type ProjectRibbonProps = {
   locale: Locale;
@@ -50,8 +51,9 @@ export function ProjectRibbon({
 }
 
 /**
- * One project as the kit's Mini pill: the cover (`ph` without one), the
- * name, the type and the status, one link to its case or to Projects.
+ * One project as the kit's Mini pill: the cover — without one, the scheme of
+ * its type, as the Card without a cover (owner, 2026-12-04) — the name, the
+ * type and the status, one link to its case or to Projects.
  */
 function ProjectMini({
   locale,
@@ -72,8 +74,10 @@ function ProjectMini({
   return (
     <Link className="mk-mini" href={mentionHref(locale, project)}>
       <span className="mk-mini-media" aria-hidden="true">
-        {project.cover && (
+        {project.cover ? (
           <Image src={project.cover} alt="" width={56} height={36} />
+        ) : (
+          <CoverScheme type={project.type} />
         )}
       </span>
       <span className="min-w-0">

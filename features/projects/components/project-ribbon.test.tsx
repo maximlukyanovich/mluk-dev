@@ -64,9 +64,15 @@ describe("ProjectRibbon", () => {
     expect(html).toContain('<span class="mk-mini-meta">Product</span>');
   });
 
-  it("shows the cover only when the project has one", () => {
-    expect(ribbon(["with-case"])).toMatch(/<img [^>]*alt=""/);
-    expect(ribbon(["without-case"])).not.toContain("<img");
+  it("shows the cover, and the scheme of the type without one", () => {
+    const withCover = ribbon(["with-case"]);
+    expect(withCover).toMatch(/<img [^>]*alt=""/);
+    expect(withCover).not.toContain("mk-scheme");
+    const withoutCover = ribbon(["without-case"]);
+    expect(withoutCover).not.toContain("<img");
+    expect(withoutCover).toMatch(
+      /<svg class="mk-scheme"[^>]*aria-hidden="true"/,
+    );
   });
 
   it("leaves out an unpublished project", () => {

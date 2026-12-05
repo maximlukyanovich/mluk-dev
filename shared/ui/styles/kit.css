@@ -452,7 +452,8 @@ html:has(dialog.mk-lightbox[open]) { overflow: hidden; scrollbar-gutter: stable;
 .mk-tile { gap: 10px; padding: 22px 20px 24px; }
 .mk-tile > :is(.mk-card-meta, .mk-card-title) { padding: 0; }
 .mk-tile > .mk-card-title { margin-top: 18px; }
-.mk-tile-handle { color: var(--muted); }
+/* The free height of a tile stretched by its row goes under the handle: the actions of one row sit on one line at the bottom, 12px from the handle at the least (owner, 2026-12-05). */
+.mk-tile-handle { margin-bottom: auto; color: var(--muted); }
 .mk-tile-action { margin-top: 12px; font-weight: 700; color: var(--peri); }
 /* The preferred channel (owner, 2026-12-02): its purpose as a lime pill, the look of Done in the meta row's type; the negative margin keeps the row's height. */
 .mk-tile-badge { margin-block: -2px; padding: 2px 8px; border-radius: var(--radius-pill); background: var(--lime); color: var(--on-lime); font-weight: 600; }

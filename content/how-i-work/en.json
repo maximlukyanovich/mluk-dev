@@ -194,6 +194,10 @@
       {
         "title": "Shop or service site",
         "text": "A catalogue or price list, a request or booking form."
+      },
+      {
+        "title": "Something bigger",
+        "text": "Every requirement taken into account, with support and room to grow."
       }
     ],
     "channels": ["email"]

@@ -23,6 +23,14 @@ describe("ChannelGlyph", () => {
     expect(tags[0]).toContain('aria-hidden="true"');
   });
 
+  it("keeps GitHub in the theme's text colour, every other sign as it is", () => {
+    for (const id of channelOrder) {
+      const [tag] = svgs(renderToStaticMarkup(<ChannelGlyph id={id} />));
+      if (id === "github") expect(tag).toMatch(/class="[^"]*\bmk-glyph-mono\b/);
+      else expect(tag).not.toContain("mk-glyph-mono");
+    }
+  });
+
   it("signs email with lucide Mail, not a brand", () => {
     const html = renderToStaticMarkup(<ChannelGlyph id="email" />);
     expect(html).toContain("lucide-mail");
@@ -49,9 +57,8 @@ describe("codeGlyph", () => {
     const html = renderToStaticMarkup(
       <>{codeGlyph("https://github.com/maximlukyanovich/mluk-dev")}</>,
     );
-    expect(html).toBe(
-      renderToStaticMarkup(<BrandGlyph brand="github" className="mk-glyph" />),
-    );
+    expect(html).toBe(renderToStaticMarkup(<ChannelGlyph id="github" />));
+    expect(html).toContain("mk-glyph-mono");
   });
 
   it.each([

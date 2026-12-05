@@ -1,6 +1,6 @@
 /*
  * kit.css — the kit's project/components/bundle.css, verbatim from its line 2
- * on (version 1796411567-813c, 2026-12-04). Line 1, the Google Fonts @import,
+ * on (version 1796465301-175b, 2026-12-05). Line 1, the Google Fonts @import,
  * is dropped: next/font serves the same families (shared/ui/fonts.ts).
  * Prettier skips this file so it stays diffable against the kit:
  *   diff <(tail -n +2 bundle.css) <(tail -n +9 kit.css)
@@ -486,6 +486,8 @@ html:has(dialog.mk-lightbox[open]) { overflow: hidden; scrollbar-gutter: stable;
 /* A network's, the feed's or a live site's sign before the word, on the text's line, 6px from it. The sign and the word sit in one nowrap span: they never part, and the footer's phone link (inline-flex) keeps the text's baseline. A new-tab sign after the word keeps its 4px. */
 .mk-glyph-label { white-space: nowrap; }
 .mk-glyph { display: inline-block; flex-shrink: 0; width: 16px; height: 16px; margin-right: 6px; vertical-align: -0.15em; }
+/* A brand that allows only black or white (GitHub): the theme's text colour, not the link's — it stays put while the link's colour changes on hover (owner, 2026-12-05). */
+.mk-glyph-mono { color: var(--fg); }
 :is(.mk-footer, .mk-author) .mk-glyph { width: 14px; height: 14px; }
 /* In a button the button's 8px gap spaces it (.mk-btn svg is 16px). */
 .mk-btn > .mk-glyph { margin-right: 0; vertical-align: 0; }

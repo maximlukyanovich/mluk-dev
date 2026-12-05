@@ -36,7 +36,7 @@ describe("ProfileLinks", () => {
     expect(texts).toHaveLength(2);
     texts.forEach((inner, index) => {
       expect(inner).toMatch(
-        /^<span class="mk-glyph-label"><svg(?=[^>]*class="mk-glyph")(?=[^>]*aria-hidden="true")[^>]*>/,
+        /^<span class="mk-glyph-label"><svg(?=[^>]*class="mk-glyph(?: [^"]*)?")(?=[^>]*aria-hidden="true")[^>]*>/,
       );
       expect(inner.replace(/<[^>]+>/g, "")).toBe(
         `${["LinkedIn", "GitHub"][index]} (opens in a new tab)`,

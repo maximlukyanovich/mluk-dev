@@ -1,12 +1,28 @@
 {
   "timeZone": "Asia/Tbilisi",
   "replies": "2 days",
+  "work": [
+    {
+      "company": "secl-group",
+      "href": "https://seclgroup.com/contact/",
+      "text": "I take on development work through the company I work for.",
+      "purpose": "Preferred",
+      "action": "Write",
+      "preferred": true
+    }
+  ],
   "channels": {
-    "email": { "purpose": "Preferred", "action": "Write", "preferred": true },
+    "email": { "purpose": "Any questions", "action": "Write" },
     "linkedin": { "purpose": "Business contacts", "action": "Open" },
     "github": { "purpose": "Code", "action": "Open" },
     "telegram": { "purpose": "Personal contacts", "action": "Open" },
     "whatsapp": { "purpose": "Calls and chats", "action": "Open" },
     "instagram": { "purpose": "My life", "action": "Open" }
+  },
+  "all": {
+    "purpose": "Other channels",
+    "title": "All contacts",
+    "handle": "I reply within {replies}",
+    "action": "Open"
   }
 }

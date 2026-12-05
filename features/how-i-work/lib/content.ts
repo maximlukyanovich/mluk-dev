@@ -142,15 +142,10 @@ export function loadHowIWork(source: HowIWorkSource): HowIWorkContent {
     noRepeats(group.items, `Tools of group "${group.label}"`);
   }
   noRepeats(
-    source.registered.facts.map((fact) => fact.term),
-    "Registered facts",
-  );
-  noRepeats(
     source.offer.kinds.map((kind) => kind.title),
     "Offer kinds",
   );
   noRepeats(source.offer.channels, "Offer channels");
-  placeholderOnce(source.offer.reply, "replies", "The offer's reply line");
   return {
     ...source,
     flow: { lanes: source.flow.lanes.map(loadLane) },

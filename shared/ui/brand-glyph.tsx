@@ -5,7 +5,9 @@ import { useId, type ReactNode, type SVGProps } from "react";
  * grid, a brand's own colours in both themes — Telegram's blue with a white
  * plane, LinkedIn's blue with a white "in" (Simple Icons 9.21), Instagram's
  * radial gradient, WhatsApp's green — and `currentColor` for X and GitHub,
- * which allow only black or white (owner, 2026-12-04; pages canvas 9 · В).
+ * which allow only black or white (owner, 2026-12-04; pages canvas 9 · В);
+ * before a link's text `link-icon` sets that colour to the theme's text, not
+ * the link's (owner, 2026-12-05).
  * A lucide icon never stands in for a brand.
  *
  * Instagram's gradient is referenced by an id from `useId`, unique within one

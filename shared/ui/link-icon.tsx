@@ -14,6 +14,11 @@ import { BrandGlyph } from "@/shared/ui/brand-glyph";
  * One meaning, one sign: a channel — its brand glyph, email — `Mail`; the
  * RSS feed — `Rss`; a live site — `Globe`, as How I work's Launch step;
  * code — the GitHub glyph, only for a link to github.com.
+ *
+ * GitHub's glyph, which the brand allows only in black or white, wears the
+ * kit's `.mk-glyph-mono`: the theme's text colour, not the link's, so it
+ * stays put on hover as the other brands' colours do (owner, 2026-12-05).
+ * Mail, Rss and Globe are the link's own signs and follow its colour.
  */
 const lucide = {
   className: "mk-glyph",
@@ -21,11 +26,15 @@ const lucide = {
   "aria-hidden": true,
 } as const;
 
+const githubGlyph = () => (
+  <BrandGlyph brand="github" className="mk-glyph mk-glyph-mono" />
+);
+
 /** Every channel has its sign: a new `ChannelId` does not compile without one. */
 const channelGlyphs: Record<ChannelId, () => ReactNode> = {
   email: () => <Mail {...lucide} />,
   linkedin: () => <BrandGlyph brand="linkedin" className="mk-glyph" />,
-  github: () => <BrandGlyph brand="github" className="mk-glyph" />,
+  github: githubGlyph,
   telegram: () => <BrandGlyph brand="telegram" className="mk-glyph" />,
   whatsapp: () => <BrandGlyph brand="whatsapp" className="mk-glyph" />,
   instagram: () => <BrandGlyph brand="instagram" className="mk-glyph" />,
@@ -56,9 +65,7 @@ export function codeGlyph(href: string): ReactNode {
   } catch {
     return null;
   }
-  return host === "github.com" ? (
-    <BrandGlyph brand="github" className="mk-glyph" />
-  ) : null;
+  return host === "github.com" ? githubGlyph() : null;
 }
 
 /**

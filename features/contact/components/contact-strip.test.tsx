@@ -57,7 +57,7 @@ describe("ContactStrip", () => {
     ]) {
       expect(link(href)).toMatch(
         new RegExp(
-          `^<span class="mk-glyph-label"><svg(?=[^>]*class="mk-glyph")(?=[^>]*aria-hidden="true")[^>]*>.*?</svg>${name}</span><svg [^>]*class="[^"]*mk-newtab`,
+          `^<span class="mk-glyph-label"><svg(?=[^>]*class="mk-glyph(?: [^"]*)?")(?=[^>]*aria-hidden="true")[^>]*>.*?</svg>${name}</span><svg [^>]*class="[^"]*mk-newtab`,
         ),
       );
     }

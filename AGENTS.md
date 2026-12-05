@@ -177,6 +177,12 @@ conflict between two sources, show it to the owner — never pick one silently.
   build is refused, so the hashes in `source.json` are what the PDFs show.
   Whether a change fits is told by `pnpm cv:pdf`, not by a browser: Chrome
   wraps the sheet's lines otherwise than the Chromium it prints with.
+- **Fonts.** `shared/ui/fonts.ts` loads Unbounded at 600 alone — the kit's
+  one display weight — as a static file, about 50 KB less on every page
+  than its variable axis: a new display weight in the kit is added there,
+  or the browser fakes it. Cyrillic stays preloaded in both locales;
+  without it a Russian page drew its first screen in the fallback font
+  on a slow network (owner, 2026-12-05).
 - **Security headers and CSP.** Every path gets them from
   `shared/lib/security-headers.ts` through `next.config.ts`. The CSP has no
   nonce — a nonce renders every page per request — so inline scripts are

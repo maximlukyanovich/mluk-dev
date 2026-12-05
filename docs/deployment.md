@@ -13,7 +13,8 @@ Cloudflare, the registration stays with the registrar (Hostinger).
 
 The one place that says what is connected; `AGENTS.md`, the project profile
 and `README.md` point here. Checked live on 2026-12-01, mail on 2026-12-02,
-analytics on 2026-12-03, search-engine verification on 2026-12-05.
+analytics on 2026-12-03, search-engine verification on 2026-12-05, indexing
+on 2026-12-06.
 
 - **Working:** the Vercel project; production from `main` at
   `https://mluk.dev` (a Let's Encrypt certificate, functions in `fra1`);
@@ -23,9 +24,13 @@ analytics on 2026-12-03, search-engine verification on 2026-12-05.
   domain is refused (Mail, below); Web Analytics and Speed Insights, both
   collecting from the preview of PR #25 (Analytics, below); the domain
   verified in Google Search Console, Yandex Webmaster and Bing Webmaster
-  Tools (Search engines, below).
-- **Not yet:** indexing — `ALLOW_INDEXING` waits for launch (below), so every
-  response is `noindex`, and no sitemap is submitted to the search engines.
+  Tools (Search engines, below); indexing, open since launch on 2026-12-06 —
+  robots.txt allows every path and names the sitemap, production sends no
+  `X-Robots-Tag`, previews stay `noindex` (Indexing, below); the sitemap
+  accepted by Google Search Console and Bing Webmaster Tools, 46 URLs.
+- **Not yet:** the sitemap in Yandex Webmaster — its Sitemap files tool was
+  read-only on 2026-12-06, refusing new files; Yandex reads the sitemap from
+  robots.txt meanwhile. Submit it there once the tool takes files again.
 
 ## Vercel project
 
@@ -41,7 +46,7 @@ repository only.
   | Variable                       | Production         | Preview | Why                                                                                                                                      |
   | ------------------------------ | ------------------ | ------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
   | `ENABLE_EXPERIMENTAL_COREPACK` | `1`                | `1`     | Vercel installs with the pnpm of `packageManager` (11) only through Corepack; by the lockfile's version alone it would pick pnpm 9 or 10 |
-  | `ALLOW_INDEXING`               | `true` from launch | never   | Opens robots.txt and drops the `noindex` header (below)                                                                                  |
+  | `ALLOW_INDEXING`               | `true`, 2026-12-06 | never   | Opens robots.txt and drops the `noindex` header (below)                                                                                  |
 
 - **Vercel Toolbar** off for Preview and Production: its script comes from
   `vercel.live`, which the CSP (`shared/lib/security-headers.ts`) does not
@@ -168,19 +173,22 @@ DNS, above); the site's code holds no verification tag or file.
   the same TXT record through access to the Cloudflare account.
 - `www` is not a property of its own: Google's domain property covers it,
   and in Yandex and Bing it only redirects to the apex.
-- **No sitemap before launch** — robots.txt disallows every path until then
-  (below); it is submitted at launch.
+- **The sitemap** `https://mluk.dev/sitemap.xml` is submitted in Google Search
+  Console and Bing Webmaster Tools from launch (below), in Yandex Webmaster
+  once its Sitemap files tool takes new files again (Status, above);
+  robots.txt names it too, which is how Yandex finds it meanwhile.
 - **Check:** `dig TXT mluk.dev @1.1.1.1` lists the two codes beside SPF;
   `dig CNAME <code>.mluk.dev @1.1.1.1` answers `verify.bing.com`.
 
 ## Indexing before launch
 
-Until launch, search engines are kept out: without `ALLOW_INDEXING=true`
-robots.txt disallows every path and names no sitemap, and every response
-carries `X-Robots-Tag: noindex, nofollow` (`shared/lib/indexing.ts`). Both are
-read at build time.
+Without `ALLOW_INDEXING=true` — every build but Production since launch on
+2026-12-06 — search engines are kept out: robots.txt disallows every path and
+names no sitemap, and every response carries `X-Robots-Tag: noindex, nofollow`
+(`shared/lib/indexing.ts`). Both are read at build time.
 
-**Launch:** Vercel → Settings → Environment Variables → `ALLOW_INDEXING` =
+**Launch** (done on 2026-12-06; the same steps close the site again with the
+variable removed): Vercel → Settings → Environment Variables → `ALLOW_INDEXING` =
 `true` for Production, then Deployments → the current production → Redeploy.
 Check:
 
@@ -188,6 +196,9 @@ Check:
 curl -s https://mluk.dev/robots.txt          # Allow: / and the sitemap
 curl -sI https://mluk.dev/en | grep -i robots # nothing
 ```
+
+The check is not skipped: at launch the first redeploy still served the closed
+robots.txt and the header ten minutes on; a second one opened the site.
 
 Then submit `https://mluk.dev/sitemap.xml` in each console: Search Console →
 Sitemaps, Yandex Webmaster → Indexing → Sitemap files, Bing Webmaster Tools →

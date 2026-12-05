@@ -20,7 +20,7 @@ mluk.dev — a personal site. The first wave is the blog with RSS, About/CV
 (with a PDF), Projects and Contact; the second wave adds comments (Giscus),
 likes (Upstash Redis), share links, `/now`, `/uses`, notes, search and a
 newsletter. One repository, no siblings. The site is bilingual (en, ru) and
-deploys to Vercel from `main` — what is connected and what waits for launch:
+deploys to Vercel from `main` — what is connected and what is still to do:
 `docs/deployment.md`, Status. No phase restriction: production code may be
 written now.
 

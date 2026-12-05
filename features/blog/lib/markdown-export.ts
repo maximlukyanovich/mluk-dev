@@ -22,8 +22,19 @@ export type ExportContext = {
   date: string;
   /** A picture the post imports (`./shot.webp`): its URL, root-relative or absolute. */
   image: (file: string) => Promise<string>;
-  /** `<Project slug>`: the name and where it leads; null when unpublished. */
+  /**
+   * `<Project slug>` and `<ProjectCard slug>`: the name and where it leads;
+   * null when unpublished.
+   */
   mention: (slug: string) => { name: string; href: string } | null;
+  /**
+   * `<Post>` and `<PostCard>`: the post's title, where it leads and the
+   * section's heading; throws on an unknown post or section (`postLink`).
+   */
+  post: (
+    slug: string,
+    section?: string,
+  ) => { title: string; href: string; section?: string };
 };
 
 type JsxElement = Extract<
@@ -122,6 +133,19 @@ const videoServices: Record<string, VideoService> = {
 };
 
 /**
+ * The elements that stand on a line of their own: a block on the page, which
+ * a sentence's `<p>` cannot hold. The copy refuses one inside a sentence, and
+ * so does the test over every post and case (`markdown-export.test.ts`).
+ */
+export const ownLineElements: ReadonlySet<string> = new Set([
+  "Figure",
+  "Note",
+  ...Object.keys(videoServices),
+  "ProjectCard",
+  "PostCard",
+]);
+
+/**
  * A post's own element as plain Markdown — the set `mediaComponents` and
  * the route's slots render. Any other element fails: a new component needs
  * its Markdown form here, or the copy would lose it silently.
@@ -129,9 +153,9 @@ const videoServices: Record<string, VideoService> = {
 function element(node: JsxElement, env: Env): Nodes[] {
   const { ctx } = env;
   const children = () => node.children.flatMap((child) => rewrite(child, env));
+  if (node.name && ownLineElements.has(node.name)) flowOnly(node);
 
   if (node.name === "Figure") {
-    flowOnly(node);
     return [
       paragraph([
         {
@@ -144,12 +168,10 @@ function element(node: JsxElement, env: Env): Nodes[] {
     ];
   }
   if (node.name === "Note") {
-    flowOnly(node);
     return [{ type: "blockquote", children: children() } as Nodes];
   }
   const service = node.name ? videoServices[node.name] : undefined;
   if (service) {
-    flowOnly(node);
     const { page } = videoUrls(service, required(node, "id"));
     return [
       paragraph([
@@ -174,6 +196,32 @@ function element(node: JsxElement, env: Env): Nodes[] {
       : words;
     if (node.type === "mdxJsxTextElement") return inline;
     return inline.length ? [paragraph(inline)] : [];
+  }
+  if (node.name === "ProjectCard") {
+    const link = ctx.mention(required(node, "slug"));
+    // The card on a line of its own; an unpublished project draws none.
+    return link
+      ? [
+          paragraph([
+            {
+              type: "link",
+              url: absolute(link.href, ctx),
+              children: [text(link.name)],
+            },
+          ]),
+        ]
+      : [];
+  }
+  if (node.name === "Post" || node.name === "PostCard") {
+    const link = ctx.post(required(node, "slug"), attribute(node, "section"));
+    const url = absolute(link.href, ctx);
+    if (node.name === "Post") {
+      // A badge in a sentence: the title, linked, as the page draws it.
+      return [{ type: "link", url, children: [text(link.title)] }];
+    }
+    // The card on a line of its own: its title, and the section it leads to.
+    const label = link.section ? `${link.title} — ${link.section}` : link.title;
+    return [paragraph([{ type: "link", url, children: [text(label)] }])];
   }
   throw new Error(`${describe(node)} has no Markdown form`);
 }

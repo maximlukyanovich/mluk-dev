@@ -11,15 +11,19 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { locales } from "@/shared/i18n/locales";
 
 import {
   buildPosts,
   countTags,
+  getPost,
+  getPosts,
+  postLocales,
   postsDir,
   readPostSources,
+  referenceSlug,
   templateDir,
   type PostSource,
 } from "./posts";
@@ -177,6 +181,29 @@ describe("countTags", () => {
       { tag: "css", count: 1 },
       { tag: "mdx", count: 1 },
     ]);
+  });
+});
+
+describe("the reference post", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("is served by its slug under next dev, in every locale it has", () => {
+    vi.stubEnv("NODE_ENV", "development");
+    expect(getPost("ru", referenceSlug)?.slug).toBe("_elements");
+    expect(postLocales(referenceSlug)).toEqual(["en", "ru"]);
+  });
+
+  it("stays out of the list under next dev", () => {
+    vi.stubEnv("NODE_ENV", "development");
+    expect(getPosts("en").map(({ slug }) => slug)).not.toContain(referenceSlug);
+  });
+
+  it("is no page of a build", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    expect(getPost("en", referenceSlug)).toBeUndefined();
+    expect(postLocales(referenceSlug)).toEqual([]);
   });
 });
 

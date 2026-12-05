@@ -7,6 +7,7 @@ import type { Locale } from "@/shared/i18n/locales";
 
 import { mentionHref } from "../lib/case-path";
 import { mentionedProject } from "../lib/content";
+import type { Project } from "../lib/types";
 
 type ProjectRibbonProps = {
   locale: Locale;
@@ -28,7 +29,6 @@ export function ProjectRibbon({
   label,
   dictionary,
 }: ProjectRibbonProps) {
-  const copy = dictionary.projects;
   const projects = slugs
     .map((slug) => mentionedProject(locale, slug))
     .filter((project) => project !== null);
@@ -36,30 +36,72 @@ export function ProjectRibbon({
 
   return (
     <ul className="mk-ribbon" aria-label={label}>
-      {projects.map((project) => {
-        const meta = [
-          copy.type[project.type],
-          project.status && copy.status[project.status],
-        ]
-          .filter(Boolean)
-          .join(" · ");
-        return (
-          <li key={project.slug}>
-            <Link className="mk-mini" href={mentionHref(locale, project)}>
-              <span className="mk-mini-media" aria-hidden="true">
-                {project.cover && (
-                  <Image src={project.cover} alt="" width={56} height={36} />
-                )}
-              </span>
-              <span>
-                <span className="mk-mini-title">{project.name}</span>
-                <span className="mk-mini-meta">{meta}</span>
-              </span>
-            </Link>
-          </li>
-        );
-      })}
+      {projects.map((project) => (
+        <li key={project.slug}>
+          <ProjectMini
+            locale={locale}
+            project={project}
+            dictionary={dictionary}
+          />
+        </li>
+      ))}
     </ul>
+  );
+}
+
+/**
+ * One project as the kit's Mini pill: the cover (`ph` without one), the
+ * name, the type and the status, one link to its case or to Projects.
+ */
+function ProjectMini({
+  locale,
+  project,
+  dictionary,
+}: {
+  locale: Locale;
+  project: Project;
+  dictionary: Dictionary;
+}) {
+  const copy = dictionary.projects;
+  const meta = [
+    copy.type[project.type],
+    project.status && copy.status[project.status],
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  return (
+    <Link className="mk-mini" href={mentionHref(locale, project)}>
+      <span className="mk-mini-media" aria-hidden="true">
+        {project.cover && (
+          <Image src={project.cover} alt="" width={56} height={36} />
+        )}
+      </span>
+      <span className="min-w-0">
+        <span className="mk-mini-title">{project.name}</span>
+        <span className="mk-mini-meta">{meta}</span>
+      </span>
+    </Link>
+  );
+}
+
+/**
+ * `<ProjectCard slug>` of a post or a case: the project's Mini on a line of
+ * its own, under a sentence that ends with a colon, where a badge would
+ * crowd the line. An unpublished project shows none.
+ */
+export function ProjectCard({
+  locale,
+  slug,
+  dictionary,
+}: {
+  locale: Locale;
+  slug: string;
+  dictionary: Dictionary;
+}) {
+  const project = mentionedProject(locale, slug);
+  if (!project) return null;
+  return (
+    <ProjectMini locale={locale} project={project} dictionary={dictionary} />
   );
 }
 

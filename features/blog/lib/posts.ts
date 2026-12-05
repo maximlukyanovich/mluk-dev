@@ -42,6 +42,13 @@ const projectName =
     projectsContent[locale].projects.find((project) => project.slug === slug)
       ?.name;
 
+/**
+ * The reference post of every element, `content/posts/_elements/`. Not a
+ * post: `next dev` alone serves it at `/<lang>/writing/_elements`, outside
+ * the list, the tags, the feed and the sitemap; a build has no such page.
+ */
+export const referenceSlug = "_elements";
+
 /** Slugs that would shadow a route under `/writing/` (`page/2`, `tag/x`). */
 export const reservedSlugs: readonly string[] = ["page", "tag"];
 
@@ -77,17 +84,24 @@ export function readPostSources(dir: string): PostSource[] {
         `${folder}: \`${slug}\` is reserved for a /writing/ route`,
       );
     }
-    for (const name of readdirSync(folder)) {
-      if (!name.endsWith(".mdx")) continue;
-      const file = path.join(folder, name);
-      const locale = name.slice(0, -".mdx".length);
-      if (!hasLocale(locale)) {
-        throw new Error(
-          `${file}: a post file is named after a locale (${locales.join(", ")})`,
-        );
-      }
-      sources.push({ slug, locale, file, source: readFileSync(file, "utf8") });
+    sources.push(...readPostFolder(folder, slug));
+  }
+  return sources;
+}
+
+/** The post files of one folder, an `.mdx` per locale; images left alone. */
+function readPostFolder(folder: string, slug: string): PostSource[] {
+  const sources: PostSource[] = [];
+  for (const name of readdirSync(folder)) {
+    if (!name.endsWith(".mdx")) continue;
+    const file = path.join(folder, name);
+    const locale = name.slice(0, -".mdx".length);
+    if (!hasLocale(locale)) {
+      throw new Error(
+        `${file}: a post file is named after a locale (${locales.join(", ")})`,
+      );
     }
+    sources.push({ slug, locale, file, source: readFileSync(file, "utf8") });
   }
   return sources;
 }
@@ -163,8 +177,21 @@ export function getPosts(locale: Locale): Post[] {
   return allPosts().filter((post) => post.locale === locale);
 }
 
+/**
+ * The posts a slug may name: every post, and under `next dev` the reference
+ * too, read on each call as the posts are. Lists use `allPosts`.
+ */
+function servedPosts(slug: string): Post[] {
+  if (slug === referenceSlug && process.env.NODE_ENV === "development") {
+    return buildPosts(
+      readPostFolder(path.join(postsDir, referenceSlug), referenceSlug),
+    );
+  }
+  return allPosts();
+}
+
 export function getPost(locale: Locale, slug: string): Post | undefined {
-  return allPosts().find(
+  return servedPosts(slug).find(
     (post) => post.locale === locale && post.slug === slug,
   );
 }
@@ -172,7 +199,9 @@ export function getPost(locale: Locale, slug: string): Post | undefined {
 /** The locales a post is written in, in the site's order. */
 export function postLocales(slug: string): Locale[] {
   const present = new Set(
-    allPosts().flatMap((post) => (post.slug === slug ? [post.locale] : [])),
+    servedPosts(slug).flatMap((post) =>
+      post.slug === slug ? [post.locale] : [],
+    ),
   );
   return locales.filter((locale) => present.has(locale));
 }

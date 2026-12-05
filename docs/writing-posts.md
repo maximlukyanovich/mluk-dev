@@ -4,7 +4,9 @@ A post is a folder under `content/posts/` with one MDX file per locale. Start
 one by copying `content/posts/_template/` to `content/posts/<slug>/`. The
 reference `content/posts/_elements/` uses every element below; copy from its
 source. Like the template, it is not published: the build compiles it, and a
-test checks its frontmatter.
+test checks its frontmatter. `pnpm dev` alone serves it as a page,
+`/en/writing/_elements` and `/ru/writing/_elements`, outside the list, the
+tags, the feed and the sitemap (owner, 2026-12-05).
 
 ## Files
 
@@ -90,6 +92,17 @@ import shot from "./shot.png";
 
 Rules live in <Project slug="agent-tools" />, my library of plugins.
 It grew out of <Project slug="clinical-trials-platform">that platform</Project>.
+
+It is built on this one:
+
+<ProjectCard slug="mluk-dev" />
+
+The library at work is in <Post slug="how-this-site-was-made" />; its price,
+in <Post slug="how-this-site-was-made" section="what-it-cost" />.
+
+How the work went, with its numbers, is in the post:
+
+<PostCard slug="how-this-site-was-made" />
 ```
 
 - **`Figure`** — a picture with an optional caption; a click opens it full
@@ -109,11 +122,25 @@ It grew out of <Project slug="clinical-trials-platform">that platform</Project>.
   a plain link of those words to the same page, no badge: for a name that
   takes a case ending, or a phrase; the excerpt reads the words. Before
   choosing the words form over a badge — a long name would break the line —
-  the agent asks the owner whether a card under the paragraph would serve
-  better: the kit's Mini, as How I work's project ribbon draws it, not
-  inline (owner, 2026-12-02). Name a
+  the agent asks the owner whether `ProjectCard` under the paragraph would
+  serve better (owner, 2026-12-02). Name a
   published project only: a hidden one would leave a hole in the sentence
   (its words alone stay, unlinked), and the tests fail on it.
+- **`ProjectCard`** — the same project as the kit's Mini, as How I work's
+  project ribbon draws it — cover, name, type and status — on a line of its
+  own under a sentence that ends with a colon (owner, 2026-12-05). Name a
+  published project only, as with `Project`: a hidden one draws nothing.
+- **`Post`** — another post of the site named inside a sentence, by its
+  slug: the kit's Badge with the post's picture, its title as the text.
+  `section` — the id of one of the post's `##` headings, as the page's
+  table of contents links it (`what-it-cost`, `сколько-это-стоило`) — leads
+  to that section; the badge still shows the post's title.
+- **`PostCard`** — the same post as the kit's Mini, on a line of its own
+  under a sentence that ends with a colon: the picture, the title, and the
+  date with the reading time, or the section's heading when `section` is
+  given. Use it in place of a plain link to a post (owner, 2026-12-05).
+  For either, a post the page's locale lacks, or a section the post does
+  not have, fails the build with the sections it has.
 - **A project's name as plain text** — a proper name (Expera, My Tale,
   agent-tools) written without `Project`, such as a case's own name or a
   name repeated in its own case, is bold: `**Expera**`. Not in a `title`,
@@ -123,7 +150,8 @@ It grew out of <Project slug="clinical-trials-platform">that platform</Project>.
 **A post as Markdown.** The share menu's "Copy as Markdown" and "Download
 .md" take the post from `/<lang>/writing/<slug>/index.md`, built from the MDX
 by `features/blog/lib/markdown-export.ts`: each component above has a plain
-Markdown form there — `Figure` a picture with its caption, `Project` a link,
+Markdown form there — `Figure` a picture with its caption, `Project` and
+`Post` a link, `ProjectCard` and `PostCard` a link on a line of its own,
 a video a link to its page, `Note` a quote. A new component gets its form in
 that file in the same change: an element or an expression without one fails
 the build instead of vanishing from the copy.
@@ -149,7 +177,8 @@ The sections, in this order (ru in brackets):
 | `## Result` (`Результат`)     | yes      | The product's state, numbers where there are any                    |
 
 - Any section may hold `###` subsections and the post's elements: `Figure`,
-  `Note`, `YouTube`, `Vimeo`, `Project`, code blocks. Pictures lie beside the case, as a
+  `Note`, `YouTube`, `Vimeo`, `Project`, `ProjectCard`, `Post`, `PostCard`,
+  code blocks. Pictures lie beside the case, as a
   post's do.
 - A case has no table of contents: the facts panel takes the place beside the
   text.

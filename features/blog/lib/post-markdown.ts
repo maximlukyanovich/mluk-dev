@@ -7,6 +7,7 @@ import { localePath, type Locale } from "@/shared/i18n/locales";
 import { siteUrl } from "@/shared/lib/site";
 
 import { toMarkdown, type ExportContext } from "./markdown-export";
+import { postLink } from "./post-link";
 import { getPost, postsDir } from "./posts";
 
 /** A post's Markdown copy, `/<lang>/writing/<slug>/index.md`. */
@@ -55,5 +56,9 @@ export async function postMarkdown(
     date: post.date,
     image: (picture) => pictureUrl(slug, picture),
     mention,
+    post: (target, section) => {
+      const { post, href, heading } = postLink(locale, target, section);
+      return { title: post.title, href, section: heading?.text };
+    },
   });
 }

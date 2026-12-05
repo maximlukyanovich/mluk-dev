@@ -1,9 +1,22 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
+import type { Root } from "mdast";
+import remarkFrontmatter from "remark-frontmatter";
+import remarkGfm from "remark-gfm";
+import remarkMdx from "remark-mdx";
+import remarkParse from "remark-parse";
+import { unified } from "unified";
+import { visit } from "unist-util-visit";
 import { describe, expect, it } from "vitest";
 
-import { toMarkdown, type ExportContext } from "./markdown-export";
+import { locales } from "@/shared/i18n/locales";
+
+import {
+  ownLineElements,
+  toMarkdown,
+  type ExportContext,
+} from "./markdown-export";
 import { postsDir, readPostSources } from "./posts";
 
 const ctx: ExportContext = {
@@ -18,6 +31,11 @@ const ctx: ExportContext = {
     slug === "hidden"
       ? null
       : { name: `Project ${slug}`, href: `/en/projects/${slug}` },
+  post: (slug, section) => ({
+    title: `Post ${slug}`,
+    href: `/en/writing/${slug}${section ? `#${section}` : ""}`,
+    section: section && `Section ${section}`,
+  }),
 };
 
 /** The text after the header's three blocks (title, lead, source line). */
@@ -81,6 +99,57 @@ describe("toMarkdown", () => {
     );
     expect(out).toBe(
       "See [Project site](https://mluk.dev/en/projects/site) and [my tools](https://mluk.dev/en/projects/tools).\n",
+    );
+  });
+
+  it("turns a ProjectCard into a link of its own, or nothing", async () => {
+    const out = await body(
+      [
+        "Done this way:",
+        "",
+        '<ProjectCard slug="site" />',
+        "",
+        '<ProjectCard slug="hidden" />',
+      ].join("\n"),
+    );
+    expect(out).toBe(
+      "Done this way:\n\n[Project site](https://mluk.dev/en/projects/site)\n",
+    );
+  });
+
+  it("turns a Post in a sentence into a link to the post or its section", async () => {
+    const out = await body(
+      'See <Post slug="one" /> and <Post slug="two" section="cost" />.\n',
+    );
+    expect(out).toBe(
+      "See [Post one](https://mluk.dev/en/writing/one) and [Post two](https://mluk.dev/en/writing/two#cost).\n",
+    );
+  });
+
+  it("turns a PostCard into a link of its own, naming the section", async () => {
+    const out = await body(
+      [
+        "In the post:",
+        "",
+        '<PostCard slug="one" />',
+        "",
+        '<PostCard slug="two" section="cost" />',
+      ].join("\n"),
+    );
+    expect(out).toBe(
+      [
+        "In the post:",
+        "",
+        "[Post one](https://mluk.dev/en/writing/one)",
+        "",
+        "[Post two — Section cost](https://mluk.dev/en/writing/two#cost)\n",
+      ].join("\n"),
+    );
+  });
+
+  it("refuses a PostCard inside a sentence", async () => {
+    await expect(body('See <PostCard slug="one" />.\n')).rejects.toThrow(
+      "must stand on a line of its own",
     );
   });
 
@@ -195,6 +264,49 @@ describe("toMarkdown on the real posts", () => {
       for (const [, url] of text.matchAll(/\]\(([^)\s]+)/g)) {
         expect(url).toMatch(/^(https:\/\/|mailto:)/);
       }
+    },
+  );
+});
+
+describe("a case's own-line elements", () => {
+  // A post's are checked by its Markdown copy above; a case has no copy, so
+  // a card or a figure inside one of its sentences would render a block
+  // inside a `<p>`. Every case folder, the template included.
+  const casesDir = path.join(process.cwd(), "content", "projects");
+  const files = readdirSync(casesDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && !entry.name.startsWith("."))
+    .flatMap((folder) =>
+      locales.map((locale) =>
+        path.join(casesDir, folder.name, `${locale}.mdx`),
+      ),
+    )
+    .filter((file) => existsSync(file));
+  const mdx = unified()
+    .use(remarkParse)
+    .use(remarkFrontmatter)
+    .use(remarkMdx)
+    .use(remarkGfm);
+
+  it("reads the cases", () => {
+    expect(files.length).toBeGreaterThan(0);
+  });
+
+  it.each(files.map((file) => [path.relative(casesDir, file), file]))(
+    "%s stands each on a line of its own",
+    (_name, file) => {
+      const inSentence: string[] = [];
+      visit(mdx.parse(readFileSync(file, "utf8")) as Root, (node) => {
+        if (
+          node.type === "mdxJsxTextElement" &&
+          node.name &&
+          ownLineElements.has(node.name)
+        ) {
+          inSentence.push(
+            `<${node.name}> on line ${node.position?.start.line}`,
+          );
+        }
+      });
+      expect(inSentence).toEqual([]);
     },
   );
 });

@@ -2,6 +2,7 @@ export { CasePage } from "./components/case-page";
 export { ProjectsPage } from "./components/projects-page";
 export {
   ProjectBadge,
+  ProjectCard,
   ProjectMention,
   ProjectRibbon,
 } from "./components/project-ribbon";

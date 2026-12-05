@@ -13,8 +13,9 @@ type PostMiniProps = {
 /**
  * A post on a line of its own under a sentence — the kit's Mini, a post's
  * (`.mk-mini-post`): its picture (`cardPicture`), the title, and the date
- * with the reading time, or the section it leads to. One link, named by the
- * title.
+ * with the reading time, or the section it leads to. One link; its
+ * accessible name is all its text — the title, then the date and reading
+ * time, or the section.
  */
 export async function PostMini({ link, readingTime }: PostMiniProps) {
   const { post, href, heading } = link;

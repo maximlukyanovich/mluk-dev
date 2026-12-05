@@ -1,9 +1,22 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
+import type { Root } from "mdast";
+import remarkFrontmatter from "remark-frontmatter";
+import remarkGfm from "remark-gfm";
+import remarkMdx from "remark-mdx";
+import remarkParse from "remark-parse";
+import { unified } from "unified";
+import { visit } from "unist-util-visit";
 import { describe, expect, it } from "vitest";
 
-import { toMarkdown, type ExportContext } from "./markdown-export";
+import { locales } from "@/shared/i18n/locales";
+
+import {
+  ownLineElements,
+  toMarkdown,
+  type ExportContext,
+} from "./markdown-export";
 import { postsDir, readPostSources } from "./posts";
 
 const ctx: ExportContext = {
@@ -251,6 +264,49 @@ describe("toMarkdown on the real posts", () => {
       for (const [, url] of text.matchAll(/\]\(([^)\s]+)/g)) {
         expect(url).toMatch(/^(https:\/\/|mailto:)/);
       }
+    },
+  );
+});
+
+describe("a case's own-line elements", () => {
+  // A post's are checked by its Markdown copy above; a case has no copy, so
+  // a card or a figure inside one of its sentences would render a block
+  // inside a `<p>`. Every case folder, the template included.
+  const casesDir = path.join(process.cwd(), "content", "projects");
+  const files = readdirSync(casesDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && !entry.name.startsWith("."))
+    .flatMap((folder) =>
+      locales.map((locale) =>
+        path.join(casesDir, folder.name, `${locale}.mdx`),
+      ),
+    )
+    .filter((file) => existsSync(file));
+  const mdx = unified()
+    .use(remarkParse)
+    .use(remarkFrontmatter)
+    .use(remarkMdx)
+    .use(remarkGfm);
+
+  it("reads the cases", () => {
+    expect(files.length).toBeGreaterThan(0);
+  });
+
+  it.each(files.map((file) => [path.relative(casesDir, file), file]))(
+    "%s stands each on a line of its own",
+    (_name, file) => {
+      const inSentence: string[] = [];
+      visit(mdx.parse(readFileSync(file, "utf8")) as Root, (node) => {
+        if (
+          node.type === "mdxJsxTextElement" &&
+          node.name &&
+          ownLineElements.has(node.name)
+        ) {
+          inSentence.push(
+            `<${node.name}> on line ${node.position?.start.line}`,
+          );
+        }
+      });
+      expect(inSentence).toEqual([]);
     },
   );
 });

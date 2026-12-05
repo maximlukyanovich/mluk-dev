@@ -1,6 +1,7 @@
 import type { Dictionary } from "@/shared/i18n/dictionaries";
 import type { Locale } from "@/shared/i18n/locales";
 import type { PathFallbacks } from "@/shared/i18n/switch-href";
+import { FeedGlyph, GlyphLabel } from "@/shared/ui/link-icon";
 
 import { FooterLanguages } from "./footer-languages";
 
@@ -13,8 +14,8 @@ type FooterProps = {
 
 /**
  * The kit's Footer: the copyright and, joined by " / " and " · ", the
- * languages, RSS and the sitemap. On a phone kit.css centres it with the
- * links on top, each 44px tall.
+ * languages, RSS — with its sign (pages canvas 15 · А) — and the sitemap.
+ * On a phone kit.css centres it with the links on top, each 44px tall.
  */
 export function Footer({ locale, dictionary, fallbacks }: FooterProps) {
   const { footer } = dictionary.site;
@@ -30,7 +31,9 @@ export function Footer({ locale, dictionary, fallbacks }: FooterProps) {
           fallbacks={fallbacks}
         />
         {" · "}
-        <a href={`/${locale}/feed.xml`}>{footer.rss}</a>
+        <a href={`/${locale}/feed.xml`}>
+          <GlyphLabel glyph={<FeedGlyph />}>{footer.rss}</GlyphLabel>
+        </a>
         {" · "}
         <a href="/sitemap.xml">{footer.sitemap}</a>
       </p>

@@ -3,6 +3,7 @@ import type { Locale } from "@/shared/i18n/locales";
 import { cn } from "@/shared/lib/cn";
 import { buttonVariants } from "@/shared/ui/button";
 import { ExternalLink } from "@/shared/ui/external-link";
+import { ChannelGlyph, GlyphLabel } from "@/shared/ui/link-icon";
 
 import { visibleChannels } from "../lib/channels";
 
@@ -13,7 +14,8 @@ type ContactStripProps = {
 
 /**
  * Contact on the home page (canvas, Main and M-Home): the title, a link per
- * channel and the email as the primary button — a pill on a wide screen, a
+ * channel with its sign before the name and the email as the primary button
+ * with `Mail` (pages canvas 13 · А) — a pill on a wide screen, a
  * panel on a phone. The button shows only once the email has an address;
  * until then the pill keeps even padding at both ends.
  */
@@ -50,7 +52,9 @@ export function ContactStrip({ locale, dictionary }: ContactStripProps) {
                 href={channel.href}
                 newTab={dictionary.site.newTab}
               >
-                {channel.name}
+                <GlyphLabel glyph={<ChannelGlyph id={channel.id} />}>
+                  {channel.name}
+                </GlyphLabel>
               </ExternalLink>
             </li>
           ))}
@@ -58,6 +62,7 @@ export function ContactStrip({ locale, dictionary }: ContactStripProps) {
       )}
       {email && (
         <a className={buttonVariants({ variant: "primary" })} href={email.href}>
+          <ChannelGlyph id="email" />
           {email.handle}
         </a>
       )}

@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import type { Dictionary } from "@/shared/i18n/dictionaries";
 import { localePath, type Locale } from "@/shared/i18n/locales";
+import { FeedGlyph, GlyphLabel } from "@/shared/ui/link-icon";
 
 import { listPath } from "../lib/list";
 import type { TagCount } from "../lib/types";
@@ -68,7 +69,7 @@ export function TagFilter({ tags, current, locale, copy }: TagFilterProps) {
         href={localePath(locale, "/feed.xml")}
         type="application/rss+xml"
       >
-        {copy.rssFeed}
+        <GlyphLabel glyph={<FeedGlyph />}>{copy.rssFeed}</GlyphLabel>
       </a>
     </div>
   );

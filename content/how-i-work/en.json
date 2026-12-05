@@ -13,7 +13,7 @@
     {
       "id": "discover",
       "title": "Discover",
-      "summary": "The idea, the business logic and, when the project needs it, a spec.",
+      "summary": "The idea, the business logic and, when the project needs it, a spec. New requirements are refined and added to the plan as the work goes.",
       "loop": "questions ↔ answers",
       "outcome": "scenarios and the spec",
       "illustration": {
@@ -45,7 +45,7 @@
       "title": "Design",
       "summary": "From the whole to the details — each level approved before the next.",
       "loop": "variants → comments → revise",
-      "outcome": "concept, components, pages",
+      "outcome": "concept, pages, components",
       "illustration": {
         "kind": "variants",
         "label": "Variants with one chosen",
@@ -70,7 +70,7 @@
         {
           "icon": "panels-top-left",
           "title": "All pages",
-          "text": "Every page from the kit, in both themes and languages."
+          "text": "Every page from the kit, for phone and desktop, in each of the site's colour themes."
         }
       ],
       "lanes": [
@@ -108,7 +108,7 @@
         {
           "icon": "circle-check",
           "title": "Checks",
-          "text": "Tests, accessibility, both themes and languages before a slice is done."
+          "text": "Tests, accessibility, phone and desktop, every colour theme before a slice is done."
         }
       ],
       "lanes": ["Content filling", "Integrations — forms, analytics, payments"],

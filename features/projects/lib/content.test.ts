@@ -35,7 +35,7 @@ const mdx = unified()
   .use(remarkGfm);
 
 /**
- * Every `<Project>` in an MDX file, as the page compiles it: any quotes,
+ * Every `<Project>` and `<ProjectCard>` in an MDX file, as the page compiles it: any quotes,
  * any attribute order. A slug that is not a string literal is kept as is,
  * for the test to fail on.
  */
@@ -45,7 +45,7 @@ function projectMentions(text: string) {
     if (
       (node.type === "mdxJsxTextElement" ||
         node.type === "mdxJsxFlowElement") &&
-      node.name === "Project"
+      (node.name === "Project" || node.name === "ProjectCard")
     ) {
       const slug = node.attributes.find(
         (attribute) =>
@@ -351,9 +351,9 @@ describe("findMentioned", () => {
 });
 
 describe("<Project slug> in the MDX", () => {
-  // A post or a case names a project inside a sentence; the route draws it
-  // as the badge, which is empty for a hidden project — a hole in the
-  // sentence. Unpublished folders (`_elements`, the templates) are written
+  // A post or a case names a project inside a sentence, or under one as its
+  // card; the route draws nothing for a hidden project — a hole in the
+  // sentence, or a colon with nothing after it. Unpublished folders (`_elements`, the templates) are written
   // as well, so they are read too.
   const contentDir = path.join(process.cwd(), "content");
   const files = ["posts", "projects"].flatMap((section) =>

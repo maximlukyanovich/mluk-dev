@@ -89,6 +89,21 @@ describe("toMarkdown", () => {
     );
   });
 
+  it("turns a ProjectCard into a link of its own, or nothing", async () => {
+    const out = await body(
+      [
+        "Done this way:",
+        "",
+        '<ProjectCard slug="site" />',
+        "",
+        '<ProjectCard slug="hidden" />',
+      ].join("\n"),
+    );
+    expect(out).toBe(
+      "Done this way:\n\n[Project site](https://mluk.dev/en/projects/site)\n",
+    );
+  });
+
   it("turns a Post in a sentence into a link to the post or its section", async () => {
     const out = await body(
       'See <Post slug="one" /> and <Post slug="two" section="cost" />.\n',

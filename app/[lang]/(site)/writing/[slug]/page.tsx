@@ -11,7 +11,7 @@ import {
   postLocales,
 } from "@/features/blog";
 import { getProfile } from "@/features/cv";
-import { ProjectMention } from "@/features/projects";
+import { ProjectCard, ProjectMention } from "@/features/projects";
 import { alternates } from "@/shared/i18n/alternates";
 import { getDictionary, getLocale } from "@/shared/i18n/get-dictionary";
 import { localePath, ogLocale } from "@/shared/i18n/locales";
@@ -104,6 +104,10 @@ export default async function PostPage({ params }: Props) {
           // `<Project slug="…">words</Project>` — the words, linked.
           Project: (props: { slug: string; children?: ReactNode }) => (
             <ProjectMention locale={locale} {...props} />
+          ),
+          // `<ProjectCard slug="…" />` — its Mini, on a line of its own.
+          ProjectCard: ({ slug }: { slug: string }) => (
+            <ProjectCard locale={locale} slug={slug} dictionary={dictionary} />
           ),
         }}
       />

@@ -22,7 +22,10 @@ export type ExportContext = {
   date: string;
   /** A picture the post imports (`./shot.webp`): its URL, root-relative or absolute. */
   image: (file: string) => Promise<string>;
-  /** `<Project slug>`: the name and where it leads; null when unpublished. */
+  /**
+   * `<Project slug>` and `<ProjectCard slug>`: the name and where it leads;
+   * null when unpublished.
+   */
   mention: (slug: string) => { name: string; href: string } | null;
   /**
    * `<Post>` and `<PostCard>`: the post's title, where it leads and the
@@ -182,6 +185,22 @@ function element(node: JsxElement, env: Env): Nodes[] {
       : words;
     if (node.type === "mdxJsxTextElement") return inline;
     return inline.length ? [paragraph(inline)] : [];
+  }
+  if (node.name === "ProjectCard") {
+    flowOnly(node);
+    const link = ctx.mention(required(node, "slug"));
+    // The card on a line of its own; an unpublished project draws none.
+    return link
+      ? [
+          paragraph([
+            {
+              type: "link",
+              url: absolute(link.href, ctx),
+              children: [text(link.name)],
+            },
+          ]),
+        ]
+      : [];
   }
   if (node.name === "Post" || node.name === "PostCard") {
     const link = ctx.post(required(node, "slug"), attribute(node, "section"));

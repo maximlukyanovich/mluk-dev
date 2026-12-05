@@ -645,7 +645,7 @@ a.mk-mini:hover, .mk-mini.is-hover { border-color: var(--peri); }
 .mk-mini-title { display: block; font-size: 14px; font-weight: 700; line-height: 1.6; }
 .mk-mini-meta { display: block; font-family: var(--font-mono); font-size: 11px; line-height: 1.6; color: var(--muted); }
 .mk-badge-thumb > img, .mk-mini-media > img { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* A Mini in text — a post on a line of its own under a sentence: as wide as its content; it outweighs `.mk-prose a` as a badge does, so its colour, no underline and its border's transition hold (owner, 2026-12-05). */
+/* A Mini in text — a project or a post on a line of its own under a sentence: as wide as its content; it outweighs `.mk-prose a` as a badge does, so its colour, no underline and its border's transition hold (owner, 2026-12-05). */
 a.mk-mini { color: var(--fg); text-decoration: none; transition: border-color var(--duration-fast, 150ms) ease; }
 .mk-prose .mk-mini { width: fit-content; max-width: 100%; margin-top: 16px; }
 /* A post's picture keeps a square's corners, as its badge does; a project's stays a pill. */

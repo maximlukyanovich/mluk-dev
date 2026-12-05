@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { mdxComponents } from "@/features/blog";
 import {
   CasePage,
+  ProjectCard,
   ProjectMention,
   caseImage,
   caseLocales,
@@ -80,6 +81,10 @@ export default async function CaseRoute({ params }: Props) {
         // `<Project slug="…">words</Project>` — the words, linked.
         Project: (props: { slug: string; children?: ReactNode }) => (
           <ProjectMention locale={locale} {...props} />
+        ),
+        // `<ProjectCard slug="…" />` — its Mini, on a line of its own.
+        ProjectCard: ({ slug }: { slug: string }) => (
+          <ProjectCard locale={locale} slug={slug} dictionary={dictionary} />
         ),
       })}
     />

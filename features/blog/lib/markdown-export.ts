@@ -24,6 +24,14 @@ export type ExportContext = {
   image: (file: string) => Promise<string>;
   /** `<Project slug>`: the name and where it leads; null when unpublished. */
   mention: (slug: string) => { name: string; href: string } | null;
+  /**
+   * `<Post>` and `<PostCard>`: the post's title, where it leads and the
+   * section's heading; throws on an unknown post or section (`postLink`).
+   */
+  post: (
+    slug: string,
+    section?: string,
+  ) => { title: string; href: string; section?: string };
 };
 
 type JsxElement = Extract<
@@ -174,6 +182,18 @@ function element(node: JsxElement, env: Env): Nodes[] {
       : words;
     if (node.type === "mdxJsxTextElement") return inline;
     return inline.length ? [paragraph(inline)] : [];
+  }
+  if (node.name === "Post" || node.name === "PostCard") {
+    const link = ctx.post(required(node, "slug"), attribute(node, "section"));
+    const url = absolute(link.href, ctx);
+    if (node.name === "Post") {
+      // A badge in a sentence: the title, linked, as the page draws it.
+      return [{ type: "link", url, children: [text(link.title)] }];
+    }
+    flowOnly(node);
+    // The card on a line of its own: its title, and the section it leads to.
+    const label = link.section ? `${link.title} — ${link.section}` : link.title;
+    return [paragraph([{ type: "link", url, children: [text(label)] }])];
   }
   throw new Error(`${describe(node)} has no Markdown form`);
 }

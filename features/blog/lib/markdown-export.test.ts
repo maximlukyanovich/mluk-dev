@@ -18,6 +18,11 @@ const ctx: ExportContext = {
     slug === "hidden"
       ? null
       : { name: `Project ${slug}`, href: `/en/projects/${slug}` },
+  post: (slug, section) => ({
+    title: `Post ${slug}`,
+    href: `/en/writing/${slug}${section ? `#${section}` : ""}`,
+    section: section && `Section ${section}`,
+  }),
 };
 
 /** The text after the header's three blocks (title, lead, source line). */
@@ -81,6 +86,42 @@ describe("toMarkdown", () => {
     );
     expect(out).toBe(
       "See [Project site](https://mluk.dev/en/projects/site) and [my tools](https://mluk.dev/en/projects/tools).\n",
+    );
+  });
+
+  it("turns a Post in a sentence into a link to the post or its section", async () => {
+    const out = await body(
+      'See <Post slug="one" /> and <Post slug="two" section="cost" />.\n',
+    );
+    expect(out).toBe(
+      "See [Post one](https://mluk.dev/en/writing/one) and [Post two](https://mluk.dev/en/writing/two#cost).\n",
+    );
+  });
+
+  it("turns a PostCard into a link of its own, naming the section", async () => {
+    const out = await body(
+      [
+        "In the post:",
+        "",
+        '<PostCard slug="one" />',
+        "",
+        '<PostCard slug="two" section="cost" />',
+      ].join("\n"),
+    );
+    expect(out).toBe(
+      [
+        "In the post:",
+        "",
+        "[Post one](https://mluk.dev/en/writing/one)",
+        "",
+        "[Post two — Section cost](https://mluk.dev/en/writing/two#cost)\n",
+      ].join("\n"),
+    );
+  });
+
+  it("refuses a PostCard inside a sentence", async () => {
+    await expect(body('See <PostCard slug="one" />.\n')).rejects.toThrow(
+      "must stand on a line of its own",
     );
   });
 

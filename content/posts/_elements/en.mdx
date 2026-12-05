@@ -122,4 +122,18 @@ A video comes from YouTube or Vimeo by its id. Until the reader presses play, th
 
 <Vimeo id="1084537" title="Big Buck Bunny" caption="The same film on Vimeo" />
 
+## Links to posts
+
+Another post of the site is named by its slug. In a sentence, <Post slug="how-this-site-was-made" /> is drawn as a badge with the post's picture. With `section` — the id of a second-level heading — the badge leads to that section: <Post slug="how-this-site-was-made" section="what-it-cost" />.
+
+When the post carries the thought further, the sentence ends with a colon and the card stands on its own line below it:
+
+<PostCard slug="how-this-site-was-made" />
+
+A card with `section` leads to the section and names it in place of the date:
+
+<PostCard slug="how-this-site-was-made" section="how-the-work-went" />
+
+A post or a section that does not exist stops the build with an error.
+
 [^footnotes]: Footnotes collect at the end of the post, under a rule, each with a link back to its place in the text.

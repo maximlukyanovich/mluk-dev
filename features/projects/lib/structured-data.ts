@@ -13,11 +13,12 @@ function contributor({ name, href }: Credit) {
 
 /**
  * A project as a schema.org CreativeWork by the site's Person. Its URL is the
- * live site, else the code, and is left out when the project has neither.
+ * live site, else the demo, else the code, and is left out when the project
+ * has none.
  */
 function work(project: Project) {
   // `||`: an empty string is no link, as on the card.
-  const url = project.links.live || project.links.code;
+  const url = project.links.live || project.links.demo || project.links.code;
   return {
     "@type": "CreativeWork",
     name: project.name,

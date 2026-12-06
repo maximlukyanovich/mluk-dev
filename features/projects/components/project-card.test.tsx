@@ -97,7 +97,11 @@ describe("ProjectCard", () => {
 
   it("keeps the co-author and the buttons links of their own", () => {
     const project = testProject(1, "personal", "product", {
-      links: { live: "https://example.com", code: "https://github.com/x/y" },
+      links: {
+        live: "https://example.com",
+        demo: null,
+        code: "https://github.com/x/y",
+      },
       feat: { name: "Ann", href: "https://ann.example", image: null },
     });
     const html = render(project, "/en/projects/project-1", "row");
@@ -109,6 +113,21 @@ describe("ProjectCard", () => {
     expect(html).toMatch(
       /class="mk-card-above"[^]*href="https:\/\/example\.com"[^]*href="https:\/\/github\.com\/x\/y"/,
     );
+  });
+
+  it("links a demo as Demo between Live and Code, above the stretched link", () => {
+    const project = testProject(1, "personal", "product", {
+      links: {
+        live: null,
+        demo: "https://demo.example",
+        code: "https://github.com/x/y",
+      },
+    });
+    const html = render(project, "/en/projects/project-1", "row");
+    expect(html).toMatch(
+      /class="mk-card-above"[^]*href="https:\/\/demo\.example"[^>]*>[^]*?Demo[^]*href="https:\/\/github\.com\/x\/y"/,
+    );
+    expect(html).not.toContain(`>${en.projects.live}<`);
   });
 
   const acme = { name: "Acme", href: "https://acme.example", image: null };

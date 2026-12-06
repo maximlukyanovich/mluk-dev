@@ -21,6 +21,7 @@
       "cover": null,
       "links": {
         "live": null,
+        "demo": null,
         "code": null
       },
       "feat": null,
@@ -42,6 +43,7 @@
       "cover": null,
       "links": {
         "live": null,
+        "demo": null,
         "code": null
       },
       "feat": "artem-lukyanovich",
@@ -63,6 +65,7 @@
       "cover": "/projects/mluk-dev/cover.jpg",
       "links": {
         "live": "https://mluk.dev",
+        "demo": null,
         "code": "https://github.com/maximlukyanovich/mluk-dev"
       },
       "feat": null,
@@ -84,6 +87,7 @@
       "cover": null,
       "links": {
         "live": null,
+        "demo": null,
         "code": "https://github.com/maximlukyanovich/agent-tools"
       },
       "feat": null,
@@ -105,6 +109,7 @@
       "cover": null,
       "links": {
         "live": null,
+        "demo": null,
         "code": "https://github.com/maximlukyanovich/work-agent-tools"
       },
       "feat": null,
@@ -126,7 +131,8 @@
       "cover": "/projects/expera/cover.jpg",
       "links": {
         "live": null,
-        "code": null
+        "demo": "https://expera.mluk.dev",
+        "code": "https://github.com/maximlukyanovich/expera-demo"
       },
       "feat": null,
       "company": null,
@@ -153,6 +159,7 @@
       "cover": null,
       "links": {
         "live": null,
+        "demo": null,
         "code": null
       },
       "feat": null,
@@ -180,6 +187,7 @@
       "cover": null,
       "links": {
         "live": null,
+        "demo": null,
         "code": null
       },
       "feat": null,
@@ -201,6 +209,7 @@
       "cover": null,
       "links": {
         "live": null,
+        "demo": null,
         "code": null
       },
       "feat": null,
@@ -222,6 +231,7 @@
       "cover": null,
       "links": {
         "live": null,
+        "demo": null,
         "code": null
       },
       "feat": null,
@@ -243,6 +253,7 @@
       "cover": null,
       "links": {
         "live": null,
+        "demo": null,
         "code": null
       },
       "feat": null,
@@ -264,6 +275,7 @@
       "cover": null,
       "links": {
         "live": null,
+        "demo": null,
         "code": null
       },
       "feat": null,
@@ -285,6 +297,7 @@
       "cover": null,
       "links": {
         "live": null,
+        "demo": null,
         "code": null
       },
       "feat": null,

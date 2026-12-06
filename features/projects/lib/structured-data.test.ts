@@ -43,14 +43,48 @@ describe("projectsJsonLd", () => {
     });
   });
 
-  it("takes the live site for the URL, else the code", () => {
+  it("takes the live site for the URL, else the demo, else the code", () => {
     const urls = projectsJsonLd(
       [
         testProject(1, "personal", "oss", {
-          links: { live: "https://a.dev", code: "https://github.com/a" },
+          links: {
+            live: "https://a.dev",
+            demo: "https://demo.a.dev",
+            code: "https://github.com/a",
+          },
         }),
         testProject(2, "personal", "oss", {
-          links: { live: null, code: "https://github.com/b" },
+          links: {
+            live: null,
+            demo: "https://demo.b.dev",
+            code: "https://github.com/b",
+          },
+        }),
+        testProject(3, "personal", "oss", {
+          links: { live: "", demo: "", code: "https://github.com/c" },
+        }),
+      ],
+      "en",
+    ).mainEntity.itemListElement.map(({ item }) => item.url);
+    expect(urls).toEqual([
+      "https://a.dev",
+      "https://demo.b.dev",
+      "https://github.com/c",
+    ]);
+  });
+
+  it("takes the live site for the URL, else the code, without a demo", () => {
+    const urls = projectsJsonLd(
+      [
+        testProject(1, "personal", "oss", {
+          links: {
+            live: "https://a.dev",
+            demo: null,
+            code: "https://github.com/a",
+          },
+        }),
+        testProject(2, "personal", "oss", {
+          links: { live: null, demo: null, code: "https://github.com/b" },
         }),
       ],
       "en",
@@ -62,7 +96,7 @@ describe("projectsJsonLd", () => {
     const [{ item }] = projectsJsonLd(
       [
         testProject(1, "personal", "oss", {
-          links: { live: "", code: "https://github.com/c" },
+          links: { live: "", demo: null, code: "https://github.com/c" },
         }),
       ],
       "en",
@@ -94,7 +128,7 @@ describe("caseJsonLd", () => {
     expect(
       caseJsonLd(
         testProject(2, "personal", "oss", {
-          links: { live: "https://a.dev", code: null },
+          links: { live: "https://a.dev", demo: null, code: null },
         }),
         "ru",
       ),

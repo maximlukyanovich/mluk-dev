@@ -178,7 +178,7 @@ describe("loadProjects", () => {
     role: "Developer",
     team: null,
     cover: null,
-    links: { live: null, code: null },
+    links: { live: null, demo: null, code: null },
     feat: null,
     company: null,
     published: true,

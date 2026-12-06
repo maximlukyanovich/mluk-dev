@@ -15,7 +15,7 @@ import { CoverScheme } from "./cover-scheme";
 
 export type ProjectCardCopy = Pick<
   Dictionary["projects"],
-  "featured" | "role" | "stack" | "when" | "live" | "code" | "feat"
+  "featured" | "role" | "stack" | "when" | "live" | "demo" | "code" | "feat"
 > & { newTab: string };
 
 type ProjectCardProps = {
@@ -100,6 +100,7 @@ export function ProjectCard({
   const stack = project.stack.join(" · ");
   const links = [
     { href: project.links.live, label: copy.live, glyph: <LiveGlyph /> },
+    { href: project.links.demo, label: copy.demo, glyph: <LiveGlyph /> },
     {
       href: project.links.code,
       label: copy.code,

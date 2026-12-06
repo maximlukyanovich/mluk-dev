@@ -10,7 +10,7 @@ import type { Project, Status } from "../lib/types";
 
 export type CaseFactsCopy = Pick<
   Dictionary["projects"],
-  "status" | "role" | "stack" | "when" | "live" | "code" | "case"
+  "status" | "role" | "stack" | "when" | "live" | "demo" | "code" | "case"
 > & { newTab: string };
 
 type Variant = "primary" | "secondary";
@@ -21,10 +21,11 @@ type CaseFactsProps = {
 };
 
 /**
- * Live (primary) and Code (secondary), each only when the project has the
- * link; in a row under the title, a column in the panel. Live carries the
- * globe, Code the GitHub glyph when it links there (pages canvas 17 · А,
- * 18 · А).
+ * Live and Demo (primary) and Code (secondary), each only when the project
+ * has the link; in a row under the title, a column in the panel. Live and
+ * Demo carry the globe, Code the GitHub glyph when it links there (pages
+ * canvas 17 · А, 18 · А). Demo is a closed project's stand with fictional
+ * data, so it does not read "Live" beside the status "Closed".
  */
 function CaseLinks({
   project,
@@ -36,6 +37,12 @@ function CaseLinks({
     {
       href: project.links.live,
       label: copy.live,
+      variant: "primary",
+      glyph: <LiveGlyph />,
+    },
+    {
+      href: project.links.demo,
+      label: copy.demo,
       variant: "primary",
       glyph: <LiveGlyph />,
     },

@@ -47,8 +47,11 @@ export type Project = {
    * none, and the card keeps its placeholder.
    */
   cover: string | null;
-  /** Each null hides its button. */
-  links: { live: string | null; code: string | null };
+  /**
+   * Each null hides its button. `demo` is a stand with fictional data, for a
+   * project that is not live (one closed before launch).
+   */
+  links: { live: string | null; demo: string | null; code: string | null };
   /** The person the work was done with, shown as "feat." on the card. */
   feat: Credit | null;
   /** Whom the work was done at or for, shown without a prefix. */

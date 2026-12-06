@@ -124,7 +124,7 @@
       "type": "product",
       "status": "closed",
       "stack": ["Next.js 16", "Django", "PostgreSQL", "Celery", "OpenAPI"],
-      "description": "A marketplace of experience gift certificates in Georgia, built spec-first with AI agents: purchase and payment, partner redemption, three languages and SEO with Lighthouse 95+.",
+      "description": "A marketplace of experience gift certificates in Georgia, built spec-first with AI agents: purchase and payment, partner redemption, three languages and SEO with Lighthouse 95+ on desktop.",
       "year": "2026",
       "role": "Founder & Full-Stack Engineer",
       "team": "Solo",

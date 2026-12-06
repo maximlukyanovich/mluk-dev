@@ -124,7 +124,7 @@
       "type": "product",
       "status": "closed",
       "stack": ["Next.js 16", "Django", "PostgreSQL", "Celery", "OpenAPI"],
-      "description": "Маркетплейс подарочных сертификатов на впечатления в Грузии, сделанный spec-first с ИИ-агентами: покупка и оплата, погашение у партнёра, три языка и SEO с Lighthouse 95+.",
+      "description": "Маркетплейс подарочных сертификатов на впечатления в Грузии, сделанный spec-first с ИИ-агентами: покупка и оплата, погашение у партнёра, три языка и SEO с Lighthouse 95+ на десктопе.",
       "year": "2026",
       "role": "Founder & Full-Stack Engineer",
       "team": "Один человек",

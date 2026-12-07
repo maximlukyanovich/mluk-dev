@@ -17,13 +17,21 @@ const withoutCase = testProject(2, "personal", "product", {
   slug: "without-case",
   name: "Without case",
 });
+const withThumb = testProject(3, "personal", "product", {
+  slug: "with-thumb",
+  name: "With thumb",
+  cover: "/projects/with-thumb/cover.jpg",
+  thumb: "/projects/with-thumb/thumb.png",
+});
 
 // What `findMentioned` gives (its own test in `content.test.ts`): a project,
 // null for an unpublished one, an error for a slug the content lacks.
 vi.mock("../lib/content", () => ({
   mentionedProject: (_locale: string, slug: string) => {
     if (slug === "hidden") return null;
-    const project = [withCase, withoutCase].find((item) => item.slug === slug);
+    const project = [withCase, withoutCase, withThumb].find(
+      (item) => item.slug === slug,
+    );
     if (!project) throw new Error(`Unknown project "${slug}"`);
     return project;
   },
@@ -92,6 +100,15 @@ describe("ProjectBadge", () => {
   it("links like the ribbon", () => {
     expect(hrefs(badge("with-case"))).toEqual(["/en/projects/with-case"]);
     expect(hrefs(badge("without-case"))).toEqual(["/en/projects"]);
+  });
+
+  it("takes the project's thumbnail, else its cover, else none", () => {
+    const thumbOf = (slug: string) =>
+      /<img[^>]*src="([^"]+)"/.exec(badge(slug))?.[1] ?? null;
+    expect(thumbOf("with-thumb")).toContain("with-thumb%2Fthumb.png");
+    expect(thumbOf("with-case")).toContain("with-case%2Fcover.jpg");
+    expect(thumbOf("without-case")).toBeNull();
+    expect(badge("without-case")).toContain("mk-badge-plain");
   });
 
   it("is not drawn for an unpublished project", () => {

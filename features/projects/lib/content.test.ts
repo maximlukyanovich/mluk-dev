@@ -74,6 +74,7 @@ describe("the content", () => {
         type: project.type,
         status: project.status,
         cover: project.cover,
+        thumb: project.thumb,
         links: project.links,
         hasCase: project.hasCase,
         feat: project.feat && {
@@ -103,12 +104,14 @@ describe("the content", () => {
     expect(new Set(slugs).size).toBe(slugs.length);
   });
 
-  it("keeps each cover in public/projects/<slug>/, and the file exists", () => {
+  it("keeps each cover and thumbnail in public/projects/<slug>/, and the file exists", () => {
     for (const locale of locales) {
-      for (const { slug, cover } of getProjects(locale)) {
-        if (cover === null) continue;
-        expect(cover).toMatch(new RegExp(`^/projects/${slug}/[^/]+$`));
-        expect(existsSync(path.join(publicDir, cover)), cover).toBe(true);
+      for (const { slug, cover, thumb } of getProjects(locale)) {
+        for (const image of [cover, thumb]) {
+          if (!image) continue;
+          expect(image).toMatch(new RegExp(`^/projects/${slug}/[^/]+$`));
+          expect(existsSync(path.join(publicDir, image)), image).toBe(true);
+        }
       }
     }
   });

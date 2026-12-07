@@ -111,9 +111,9 @@ export function ProjectCard({
 
 /**
  * A project named inside a sentence — the kit's Badge, with a round
- * thumbnail of the cover; a project without one gets the kit's plain Badge,
- * no thumbnail. It links inside the site, so it has no new-tab sign. An
- * unpublished project shows none.
+ * thumbnail: the project's `thumb`, else its cover; a project with neither
+ * gets the kit's plain Badge, no thumbnail. It links inside the site, so it
+ * has no new-tab sign. An unpublished project shows none.
  */
 export function ProjectBadge({
   locale,
@@ -124,20 +124,21 @@ export function ProjectBadge({
 }) {
   const project = mentionedProject(locale, slug);
   if (!project) return null;
+  const thumb = project.thumb ?? project.cover;
 
   return (
     <Link
-      className={project.cover ? "mk-badge" : "mk-badge mk-badge-plain"}
+      className={thumb ? "mk-badge" : "mk-badge mk-badge-plain"}
       href={mentionHref(locale, project)}
     >
-      {project.cover && (
+      {thumb && (
         <span className="mk-badge-thumb" aria-hidden="true">
           {/*
             The kit draws it at 16px; 32 asks for 32w and 64w. A landscape
             cover cropped to the square is held by its height, and 16 gave
             one 32w candidate, upscaled on a 2x screen.
           */}
-          <Image src={project.cover} alt="" width={32} height={32} />
+          <Image src={thumb} alt="" width={32} height={32} />
         </span>
       )}
       {project.name}

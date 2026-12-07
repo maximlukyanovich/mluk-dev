@@ -129,6 +129,7 @@
       "role": "Founder & Full-Stack Engineer",
       "team": "Solo",
       "cover": "/projects/expera/cover.jpg",
+      "thumb": "/projects/expera/thumb.png",
       "links": {
         "live": null,
         "demo": "https://expera.mluk.dev",

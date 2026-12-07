@@ -17,6 +17,7 @@ once per machine).
 | `posts/<slug>/<name>.<locale>.html`    | A post's pictures' sources, a whole stage each (`question-card/recipe.md`, "A post's picture"); `<slug>` is a post under `content/posts/`                                                                                                                                                              |
 | `build.mjs`                            | `pnpm pictures [source.html…]`: builds every picture (or the given ones) into `content/projects/<library>/<name>.webp` or `content/posts/<slug>/<name>.webp`, 1600 px at quality 80, or the width a post's stage names in `data-out-width` (up to its 4x render, rendered finer than 2x when it needs) |
 | `lib/cases.mjs`                        | Which pictures exist and where each one is built to                                                                                                                                                                                                                                                    |
+| `covers/<slug>/cover.html`             | A project's cover, 16:10: `node scripts/pictures/covers/render.mjs <slug>` renders it into `public/projects/<slug>/cover.jpg`, and a `thumb.html` beside it into `thumb.png`, the Badge's round thumbnail                                                                                              |
 
 A template's own `render.mjs` renders one HTML file into a PNG beside it, for
 a check or a post cover; those PNGs are not committed. The markup and the

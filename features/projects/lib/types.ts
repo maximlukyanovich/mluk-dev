@@ -48,6 +48,13 @@ export type Project = {
    */
   cover: string | null;
   /**
+   * A square image under `public/projects/<slug>/`, as a site path: the
+   * round thumbnail of the project's Badge in a sentence, where a centre
+   * crop of the cover would be a slice of it. Absent, the Badge crops the
+   * cover (owner, 2026-12-07).
+   */
+  thumb?: string;
+  /**
    * Each null hides its button. `demo` is a stand with fictional data, for a
    * project that is not live (one closed before launch).
    */

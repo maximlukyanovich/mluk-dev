@@ -29,10 +29,12 @@ both.
 | `*.ts`, `*.tsx`, `*.mjs`, `*.js` outside `scripts/` | `pnpm exec prettier --check <files> && pnpm exec eslint <files> && pnpm typecheck && pnpm exec vitest related --run <files>` |
 | `scripts/**`                                        | `pnpm exec prettier --check --ignore-unknown <files> && pnpm exec eslint <files> && pnpm test`                               |
 | `*.md` outside `content/`, `.claude/**`             | `pnpm exec prettier --check <files>` — `pnpm format:check` reads them                                                        |
+| `content/**/*.mdx`, prose only — text, links, headings; no `import`, component or picture added, removed or renamed | `pnpm exec prettier --check <files>`, then each changed page live on the dev server in every locale it has — the dev render compiles the MDX (owner, 2026-12-09) |
 
 Shared configuration (`package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`,
 `next.config.ts`, `tsconfig.json`, `eslint.config.mjs`, Prettier's config),
-`*.css`, `content/**` and `public/**` have no row: they run `pnpm validate`.
+`*.css`, the rest of `content/**` and `public/**` have no row: they run
+`pnpm validate`.
 
 - hub files: `shared/i18n/locales.ts`, `shared/i18n/dictionaries/*.json` — every page reads them; a change runs the whole suite (`pnpm exec vitest run`)
 

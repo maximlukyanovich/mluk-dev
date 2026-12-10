@@ -108,6 +108,19 @@
   list-style: decimal;
 }
 
+/* web-only: a tall picture in the text stops at 80% of the screen's height,
+   720px at most, and stands centred (owner, 2026-12-10); the kit stretches
+   every picture to the column, so a portrait one filled the screen. The
+   figure takes the width that height allows — its picture's proportions
+   come in --figure-ratio (zoomable-figure.tsx) — so the picture and its zoom
+   button keep the kit's width: 100% and reserve their box before it loads,
+   the icon stays on the picture, and the caption takes the picture's width
+   and left edge. */
+.mk-figure:not(.mk-figure-cover) {
+  width: min(100%, min(80svh, 720px) * var(--figure-ratio, 100));
+  margin-inline: auto;
+}
+
 /* web-only: a larger play triangle in the video facade (owner, 2026-11-21);
    the kit draws it at 24px in the 64px circle. */
 .mk-embed-icon svg {

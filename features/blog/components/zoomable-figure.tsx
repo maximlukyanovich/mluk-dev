@@ -2,7 +2,7 @@
 
 import { Maximize2, X, ZoomIn, ZoomOut } from "lucide-react";
 import type { StaticImageData } from "next/image";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 
 import { FadeImage } from "@/shared/ui/fade-image";
 
@@ -118,6 +118,8 @@ export function ZoomableFigure({
           ref={opener}
           type="button"
           className="mk-figure-zoom"
+          // The picture's proportions, for the cap on a tall one (web.css).
+          style={{ "--figure-ratio": src.width / src.height } as CSSProperties}
           aria-label={labels.open}
           onClick={() => dialog.current?.showModal()}
         >

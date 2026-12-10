@@ -1,3 +1,6 @@
+import adminImagePosition from "./admin-image-position.en.webp";
+import signAgreement from "./sign-agreement.en.webp";
+
 ## Task
 
 **Expera** is a marketplace of experience gift certificates in Georgia: a photo shoot, a master class, a tour from a local partner. A buyer pays by card and picks when the gift arrives. The recipient gets a link and a PDF by email, activates the certificate, sees the partner's contacts and a redemption code, and books the date with the partner. The partner confirms the booking and then marks the service as rendered; only after that does the payout fall due.
@@ -20,11 +23,31 @@ I applied to a number of payment providers, and any one of them would have been 
 
 ### Three languages and legal texts as code
 
-922 interface keys per locale with a parity check, and eight legal and content documents in three languages, about 16,600 words. The partner agreement lives in database migrations and is signed digitally on the site, and each order stores the version of the offer it was bought under. Translating the texts into Georgian, done with a second model playing a native speaker, found six defects in the Russian source.
+922 interface keys per locale with a parity check, and eight legal and content documents in three languages, about 16,600 words. The partner agreement lives in database migrations, and each order stores the version of the offer it was bought under. Translating the texts into Georgian, done with a second model playing a native speaker, found six defects in the Russian source.
+
+### Signing the partner agreement
+
+I issued an agreement from the partner's record in the admin, with the terms for that partner: the commission, the term, the notice period for termination and the city. The partner gets a link, enters their details, previews the PDF and draws a signature on the site. On signing, the agreement's text is fixed in all three languages with the date, so an edit to the template does not change an agreement already signed. WeasyPrint builds the PDF with both parties' signatures before anything is written to the database: if the build fails, nothing is saved. The signature is drawn by hand, and a log proves the signing: the signer's time, IP address and browser. Celery sends the PDF to the partner, with a copy to me. The registered address from the agreement goes to the partner's record and to the seller's details at checkout. On the demo a signing is not stored: the PDF comes back in the server's response.
+
+<Figure
+  src={signAgreement}
+  alt="The agreement signing page on the Expera demo: the agreement's text on the left; on the right the partner's details, a field with the signature “Partner”, consent to the terms ticked and the Preview and Sign buttons"
+  caption="Signing on the demo: the partner's details, a signature drawn with a mouse or a finger, a preview of the PDF."
+/>
 
 ### Delivery and infrastructure
 
 Celery sends each certificate at the time the buyer chose and retries on failure; WeasyPrint renders the PDF. Production and staging ran in Docker Compose on one VPS, deployed by GitHub Actions, and the site on Vercel, in the Frankfurt region; Lighthouse CI kept its scores at 95 and above.
+
+### The operator's admin
+
+I ran the catalog and the payouts to partners in the Django admin, extended for these jobs. One such extension is the alignment of photos. The storefront crops an experience's cover, its main photo, to four aspect ratios: the certificate and its PDF 210:85, the catalog card 16:10, the desktop card 4:3, the gallery 16:9. Which part of the frame stays is a number from 0 to 100, like CSS `object-position`, and it cannot be picked blind. So the field has presets — top, centre, bottom — and frames of all four ratios that recrop as the value is typed, before saving. Each gallery photo has the same widget, with the gallery's frames, and it works in freshly added rows too. An experience without a cover takes the first gallery photo with that photo's alignment.
+
+<Figure
+  src={adminImagePosition}
+  alt="A gallery photo's row in the Expera admin and the same photo on the experience page, in two states: at 50% only the pilot is in the frame, at 26% the paraglider's wing is too"
+  caption="A portrait photo in the gallery: at 50% the paraglider's wing is cut off, at 26% it shows both in the admin's frames and on the experience page."
+/>
 
 ## Challenges
 

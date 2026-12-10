@@ -35,4 +35,13 @@ describe("case cover", () => {
     expect(caseCoverMeta(project, "en")).toBe("Personal · Open source · 2026");
     expect(caseCoverMeta(project, "ru")).toBe("Личный · Открытый код · 2026");
   });
+
+  it("names every type of a project, in the content's order", () => {
+    const project = testProject(1, "personal", ["site", "oss"], {
+      year: "2026",
+    });
+    expect(caseCoverMeta(project, "en")).toBe(
+      "Personal · Website · Open source · 2026",
+    );
+  });
 });

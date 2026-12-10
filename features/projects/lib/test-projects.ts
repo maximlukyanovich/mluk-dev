@@ -4,7 +4,7 @@ import type { Own, Project, ProjectType } from "./types";
 export function testProject(
   number: number,
   own: Own,
-  type: ProjectType,
+  types: ProjectType | readonly ProjectType[],
   overrides: Partial<Project> = {},
 ): Project {
   return {
@@ -13,7 +13,7 @@ export function testProject(
     name: `Project ${number}`,
     featured: false,
     own,
-    type,
+    types: typeof types === "string" ? [types] : types,
     status: null,
     stack: [],
     description: `About project ${number}.`,

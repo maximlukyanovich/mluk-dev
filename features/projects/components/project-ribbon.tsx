@@ -7,6 +7,7 @@ import type { Locale } from "@/shared/i18n/locales";
 
 import { mentionHref } from "../lib/case-path";
 import { mentionedProject } from "../lib/content";
+import { projectTypes } from "../lib/kind";
 import type { Project } from "../lib/types";
 import { CoverScheme } from "./cover-scheme";
 
@@ -52,8 +53,8 @@ export function ProjectRibbon({
 
 /**
  * One project as the kit's Mini pill: the cover — without one, the scheme of
- * its type, as the Card without a cover (owner, 2026-12-04) — the name, the
- * type and the status, one link to its case or to Projects.
+ * its main type, as the Card without a cover (owner, 2026-12-04) — the name,
+ * the types and the status, one link to its case or to Projects.
  */
 function ProjectMini({
   locale,
@@ -66,7 +67,7 @@ function ProjectMini({
 }) {
   const copy = dictionary.projects;
   const meta = [
-    copy.type[project.type],
+    projectTypes(project, copy),
     project.status && copy.status[project.status],
   ]
     .filter(Boolean)
@@ -77,7 +78,7 @@ function ProjectMini({
         {project.cover ? (
           <Image src={project.cover} alt="" width={56} height={36} />
         ) : (
-          <CoverScheme type={project.type} />
+          <CoverScheme type={project.types[0]} />
         )}
       </span>
       <span className="min-w-0">

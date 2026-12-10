@@ -21,6 +21,22 @@ describe("filterProjects", () => {
   ])("%o keeps %o", (filter, expected) => {
     expect(numbers(filterProjects(demoProjects, filter))).toEqual(expected);
   });
+
+  // A site whose code is open is found under either of its types.
+  const both = [
+    testProject(1, "personal", "product"),
+    testProject(2, "personal", ["site", "oss"]),
+    testProject(3, "commercial", ["product", "site"]),
+  ];
+  it.each<[ProjectFilter, number[]]>([
+    [{ own: "all", type: "site" }, [2, 3]],
+    [{ own: "all", type: "oss" }, [2]],
+    [{ own: "all", type: "product" }, [1, 3]],
+    [{ own: "personal", type: "site" }, [2]],
+    [{ own: "commercial", type: "oss" }, []],
+  ])("finds a project of several types: %o keeps %o", (filter, expected) => {
+    expect(numbers(filterProjects(both, filter))).toEqual(expected);
+  });
 });
 
 describe("featuredFirst", () => {

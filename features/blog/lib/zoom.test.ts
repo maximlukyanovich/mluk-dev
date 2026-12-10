@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { zoomScroll, zoomWidth } from "./zoom";
+import { milliseconds, zoomScroll, zoomWidth } from "./zoom";
 
 describe("zoomWidth", () => {
   it("doubles the fitted picture when the file has no more pixels", () => {
@@ -40,5 +40,29 @@ describe("zoomScroll", () => {
     expect(
       zoomScroll({ x: 0.5, y: 0.5, screenX: 640, screenY: 100 }, narrow, view),
     ).toEqual({ left: 960, top: 0 });
+  });
+});
+
+describe("milliseconds", () => {
+  it("reads seconds and milliseconds", () => {
+    expect(milliseconds(".2s")).toBe(200);
+    expect(milliseconds("200ms")).toBe(200);
+    expect(milliseconds("0.15s")).toBe(150);
+  });
+
+  it("reads a token with the space getPropertyValue leaves", () => {
+    expect(milliseconds(" 200ms ")).toBe(200);
+    expect(milliseconds(" .2s")).toBe(200);
+  });
+
+  it("keeps a zero as zero", () => {
+    expect(milliseconds("0s")).toBe(0);
+    expect(milliseconds("0ms")).toBe(0);
+  });
+
+  it("falls back to 200 when the token is not a time", () => {
+    expect(milliseconds("")).toBe(200);
+    expect(milliseconds("  ")).toBe(200);
+    expect(milliseconds("var(--x)")).toBe(200);
   });
 });

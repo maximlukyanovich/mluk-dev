@@ -27,7 +27,7 @@ I applied to a number of payment providers, and any one of them would have been 
 
 ### Signing the partner agreement
 
-I issued an agreement from the partner's record in the admin, with the terms for that partner: the commission, the term, the notice period for termination and the city. The partner gets a link, enters their details, previews the PDF and draws a signature on the site. On signing, the agreement's text is fixed in all three languages with the date, so an edit to the template does not change an agreement already signed. WeasyPrint builds the PDF with both parties' signatures before anything is written to the database: if the build fails, nothing is saved. The signature is drawn by hand, and a log proves the signing: the signer's time, IP address and browser. Celery sends the PDF to the partner, with a copy to me. The registered address from the agreement goes to the partner's record and to the seller's details at checkout. On the demo a signing is not stored: the PDF comes back in the server's response.
+I issued an agreement from the partner's record in the admin, with the terms for that partner: the commission, the term, the notice period for termination and the city. The partner gets a link, enters their details, previews the PDF and draws a signature on the site. On signing, the agreement's text is fixed in all three languages with the date, so an edit to the template does not change an agreement already signed. WeasyPrint builds the PDF with both parties' signatures before anything is written to the database: if the build fails, nothing is saved. The signature is drawn by hand, and a log proves the signing: the signer's time, IP address and browser. Celery sends the PDF to the partner, with a copy to me. The registered address from the signing form goes to the partner's record and to the seller's details at checkout. On the demo a signing is not stored: the PDF comes back in the server's response.
 
 <Figure
   src={signAgreement}
@@ -46,7 +46,7 @@ I ran the catalog and the payouts to partners in the Django admin, extended for 
 <Figure
   src={adminImagePosition}
   alt="A gallery photo's row in the Expera admin and the same photo on the experience page, in two states: at 50% only the pilot is in the frame, at 26% the paraglider's wing is too"
-  caption="A portrait photo in the gallery: at 50% the paraglider's wing is cut off, at 26% it shows both in the admin's frames and on the experience page."
+  caption="A portrait photo in the gallery: at 50% the paraglider's wing is cut off, at 26% it is in the frame both in the admin and on the experience page."
 />
 
 ## Challenges

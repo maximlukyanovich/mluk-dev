@@ -111,11 +111,12 @@
 /* web-only: a tall picture in the text stops at 80% of the screen's height,
    720px at most, and stands centred (owner, 2026-12-10); the kit stretches
    every picture to the column, so a portrait one filled the screen. The
-   zoom button takes the width that height allows — its picture's
-   proportions come in --figure-ratio (zoomable-figure.tsx) — so the picture
-   keeps the kit's width: 100% and reserves its box before it loads, and the
-   icon stays on it. */
-.mk-figure:not(.mk-figure-cover) .mk-figure-zoom {
+   figure takes the width that height allows — its picture's proportions
+   come in --figure-ratio (zoomable-figure.tsx) — so the picture and its zoom
+   button keep the kit's width: 100% and reserve their box before it loads,
+   the icon stays on the picture, and the caption takes the picture's width
+   and left edge. */
+.mk-figure:not(.mk-figure-cover) {
   width: min(100%, min(80svh, 720px) * var(--figure-ratio, 100));
   margin-inline: auto;
 }

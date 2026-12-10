@@ -113,13 +113,15 @@ export function ZoomableFigure({
 
   return (
     <>
-      <figure className="mk-figure">
+      <figure
+        className="mk-figure"
+        // The picture's proportions, for the cap on a tall one (web.css).
+        style={{ "--figure-ratio": src.width / src.height } as CSSProperties}
+      >
         <button
           ref={opener}
           type="button"
           className="mk-figure-zoom"
-          // The picture's proportions, for the cap on a tall one (web.css).
-          style={{ "--figure-ratio": src.width / src.height } as CSSProperties}
           aria-label={labels.open}
           onClick={() => dialog.current?.showModal()}
         >

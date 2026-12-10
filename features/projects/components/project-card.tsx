@@ -149,7 +149,7 @@ export function ProjectCard({
     </span>
   ) : (
     <span className="mk-card-media" aria-hidden="true">
-      <CoverScheme type={project.type} />
+      <CoverScheme type={project.types[0]} />
     </span>
   );
   const title = (

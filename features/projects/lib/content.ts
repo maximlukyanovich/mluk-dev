@@ -14,6 +14,7 @@ import {
   types,
   type Project,
   type ProjectSource,
+  type ProjectType,
 } from "./types";
 
 /** `content/projects/<slug>/<locale>.mdx` — a project's case, if it has one. */
@@ -42,6 +43,18 @@ function oneOf<T extends string>(
   );
 }
 
+/** A project's types: each of the set, at least one, none twice. */
+function kindsOf(values: readonly string[], slug: string): ProjectType[] {
+  if (values.length === 0) {
+    throw new Error(`Project ${slug} has no type; give at least one`);
+  }
+  const checked = values.map((value) => oneOf(types, value, `type of ${slug}`));
+  if (new Set(checked).size !== checked.length) {
+    throw new Error(`Project ${slug} names a type twice: ${values.join(", ")}`);
+  }
+  return checked;
+}
+
 /**
  * Checks the closed sets of the content, finds the co-author and the company
  * in `content/credits.json` in `locale` and asks `hasCase` whether each slug
@@ -62,7 +75,7 @@ export function loadProjects(
       project: {
         ...project,
         own: oneOf(owns, project.own, `own of ${project.slug}`),
-        type: oneOf(types, project.type, `type of ${project.slug}`),
+        types: kindsOf(project.types, project.slug),
         status:
           project.status === null
             ? null

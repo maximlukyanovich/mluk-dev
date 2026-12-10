@@ -127,7 +127,7 @@ How the work went, with its numbers, is in the post:
   published project only: a hidden one would leave a hole in the sentence
   (its words alone stay, unlinked), and the tests fail on it.
 - **`ProjectCard`** — the same project as the kit's Mini, as How I work's
-  project ribbon draws it — cover, name, type and status — on a line of its
+  project ribbon draws it — cover, name, types and status — on a line of its
   own under a sentence that ends with a colon (owner, 2026-12-05). Name a
   published project only, as with `Project`: a hidden one draws nothing.
 - **`Post`** — another post of the site named inside a sentence, by its

@@ -171,6 +171,24 @@ dialog.mk-lightbox[open][data-zoomed] {
   max-height: none;
   cursor: zoom-out;
 }
+/* While the picture glides to its new size (zoomable-figure.tsx, glide).
+   On the way in, the shrunk transform would cut the dialog's scroll area
+   and the browser would pull the scroll back: an empty box keeps the area
+   the zoomed picture lays out. On the way out, the picture is still larger
+   than the screen for a moment: the dialog clips it rather than scroll —
+   the zoomed dialog's own `overflow: auto` wins on the way in. */
+.mk-lightbox[data-zooming] {
+  overflow: hidden;
+}
+.mk-lightbox[data-zoomed][data-zooming]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--zoom-extent-width, 0);
+  height: var(--zoom-extent-height, 0);
+  pointer-events: none;
+}
 .mk-lightbox[data-dragging] .mk-lightbox-picture {
   cursor: grabbing;
 }

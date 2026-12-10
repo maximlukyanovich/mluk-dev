@@ -71,7 +71,7 @@ describe("the content", () => {
         slug: project.slug,
         featured: project.featured,
         own: project.own,
-        type: project.type,
+        types: project.types,
         status: project.status,
         cover: project.cover,
         thumb: project.thumb,
@@ -173,7 +173,7 @@ describe("loadProjects", () => {
     name: "A",
     featured: false,
     own: "personal",
-    type: "oss",
+    types: ["oss"],
     status: null,
     stack: [],
     description: "About A.",
@@ -258,6 +258,24 @@ describe("loadProjects", () => {
     ).toThrow(/Unknown companies id "nowhere"/);
   });
 
+  it("keeps the types in the content's order", () => {
+    const [project] = loadProjects(
+      [{ ...source, types: ["site", "oss"] }],
+      "en",
+      noCase,
+    );
+    expect(project.types).toEqual(["site", "oss"]);
+  });
+
+  it.each([
+    [[], /Project a has no type/],
+    [["site", "site"], /Project a names a type twice/],
+  ])("refuses the types %o", (types, error) => {
+    expect(() => loadProjects([{ ...source, types }], "en", noCase)).toThrow(
+      error,
+    );
+  });
+
   it("accepts a closed project", () => {
     const [project] = loadProjects(
       [{ ...source, status: "closed" }],
@@ -269,7 +287,7 @@ describe("loadProjects", () => {
 
   it.each([
     [{ own: "freelance" }, /own of a "freelance"/],
-    [{ type: "app" }, /type of a "app"/],
+    [{ types: ["oss", "app"] }, /type of a "app"/],
     [{ status: "archived" }, /status of a "archived"/],
   ])("refuses an unknown value: %o", (patch, message) => {
     expect(() => loadProjects([{ ...source, ...patch }], "en", noCase)).toThrow(

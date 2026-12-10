@@ -4,7 +4,10 @@ import type { Credit } from "@/shared/lib/credits";
 export const owns = ["commercial", "personal"] as const;
 export type Own = (typeof owns)[number];
 
-/** What kind of work it is — labelled from `projects.type.*`. */
+/**
+ * What kind of work it is — labelled from `projects.type.*`. A project may be
+ * several at once: a site whose code is open is both `site` and `oss`.
+ */
 export const types = ["product", "site", "oss"] as const;
 export type ProjectType = (typeof types)[number];
 
@@ -25,7 +28,12 @@ export type Project = {
   /** Starred and listed first, and numbered first, wherever it is shown. */
   featured: boolean;
   own: Own;
-  type: ProjectType;
+  /**
+   * Every kind it is, at least one, none twice, in the content's order: the
+   * first is the main one — the cover scheme draws it — and the meta line
+   * names them all; the filter finds it under each (owner, 2026-12-10).
+   */
+  types: readonly ProjectType[];
   /** null shows no status (the home page's card meta stays empty). */
   status: Status | null;
   stack: string[];
@@ -79,10 +87,10 @@ export type Project = {
  */
 export type ProjectSource = Omit<
   Project,
-  "number" | "own" | "type" | "status" | "hasCase" | "feat" | "company"
+  "number" | "own" | "types" | "status" | "hasCase" | "feat" | "company"
 > & {
   own: string;
-  type: string;
+  types: string[];
   status: string | null;
   feat: string | null;
   company: string | null;

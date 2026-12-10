@@ -49,3 +49,11 @@ export function zoomScroll(
     ),
   };
 }
+
+/** A CSS time (`.2s`, `200ms`) in ms; 200 when it is not one. The build's
+ * CSS minifier rewrites a token's time: `200ms` ships as `.2s`. */
+export function milliseconds(time: string): number {
+  const value = parseFloat(time);
+  if (Number.isNaN(value)) return 200;
+  return time.trim().endsWith("ms") ? value : value * 1000;
+}

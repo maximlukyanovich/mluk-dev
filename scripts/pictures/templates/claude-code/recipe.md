@@ -1,0 +1,232 @@
+# Recipe: Claude Code in VS Code, the new look
+
+The extension's interface as it looks since December 2026, dark theme, built
+in HTML: the panel with a chat, the cards that wait for an answer, the menus,
+a plan in its own tab. Every new picture uses it. `../chat-panel/` and
+`../question-card/` show the old look and stay for the pictures already made
+with them; one post or case does not mix the two looks.
+
+The sizes and colours are measured from screenshots of the extension 2.1.348
+and checked against them: the blocks match to 1–2 px. Only the content
+changes: texts, times, which states are on.
+
+## Start from an example
+
+Copy the nearest one and change its text. The paths to `claude-code.css` and
+`claude-code.js` change with the file's place.
+
+| Example                    | What it shows                                                                                                                 |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `example-thread-ru.html`   | A short chat from the top: a message, a reply, a code block with a prompt                                                     |
+| `example-pinned-en.html`   | A long message pinned at the top and cut by "…", the reply running under it                                                   |
+| `example-open-en.html`     | The same message opened: its end fades behind "Show less"; the chat is scrolled away from the end                             |
+| `example-work-en.html`     | The running turn: steps, a command and its output, an MCP call, a queued message                                              |
+| `example-next-en.html`     | The end of a turn: a code block without a language, its copy button under the cursor, the next command suggested in the field |
+| `example-run-en.html`      | A command that is still running: its output scrolls, "Run in background"                                                      |
+| `example-question-en.html` | A question card over the input field                                                                                          |
+| `example-plan-en.html`     | Answered questions in the chat, "Accept this plan?", plan mode                                                                |
+| `example-doc-en.html`      | The plan in its own tab, with comments                                                                                        |
+| `example-cards-en.html`    | A sheet of cards: several choices, options with a preview, a plan's comments                                                  |
+| `example-slash-en.html`    | Slash commands over the input field                                                                                           |
+| `example-menus-en.html`    | A sheet of parts: menus, the MCP dialog, an error, a notice, an attached image, a queued message, a diff                      |
+| `example-stage-en.html`    | A question card on a post's stage                                                                                             |
+
+The sheets only show the parts; a picture takes one of them.
+
+## The scale
+
+The CSS is written in the extension's own pixels, and `zoom` enlarges it: the
+default `--z` of 1.43716 makes a 732 px panel 1052 px wide, the width the
+stages expect. So every size inside `.cc` is in the extension's pixels, and
+the picture's height, `<body style="height:…px">`, is in the enlarged ones.
+
+## The panel
+
+```html
+<div class="cc panel">
+  <div class="head"><b>Title</b> …icons</div>
+  <div class="view">
+    <div class="pin">…</div>
+    <div class="thread">…</div>
+  </div>
+  <div class="dock">…a card, the input field</div>
+</div>
+<script src="claude-code.js"></script>
+```
+
+- `.thread` stands on its last line, like a chat scrolled to the end: what
+  does not fit goes up, under the header or the pinned message.
+- `.thread.start` — a short chat from the top. The script warns when it does
+  not fit.
+- `.view.more` with `<i class="todown">` before its end — a chat scrolled away
+  from the end.
+- `<i class="bar" style="bottom:…;height:…">`, last in the panel — the
+  scrollbar. It runs along the panel's whole height, past the input field too.
+
+## What fades and what is cut
+
+This is the interface's normal state; do not tidy it.
+
+| Where                                     | How it looks                                                                                                            | Markup                                                                                |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| The reply under the pinned message        | The background is solid to 4 px below the message, then the text comes out of a 14 px gradient                          | `.pin` does it; pick the `body` height so that a line is half visible in the gradient |
+| A long pinned message, closed             | Two lines, the second ends with "…", an arrow in the corner. No fade                                                    | `.pin > .msg > p` + `.more2`; `.more2.hover` under the cursor                         |
+| The same message, opened                  | A fixed height with a scrollbar; the last line fades over 31 px into the message's own colour, with "Show less" over it | `.msg.open` with `--open` (its height) + `.less` + `.bar`                             |
+| The end of the chat, when it is not shown | The last 24 px above the input field fade, the round button lies over the text                                          | `.view.more` + `.todown`                                                              |
+| A long line of a code block               | It does not wrap: the last 24 px at the right edge fade, a scrollbar below                                              | Nothing by hand: `claude-code.js` adds both when the line is wider than the block     |
+| A long command in a step                  | It wraps, each continued line starts with a small arrow                                                                 | `<i class="i wrap">`, the lines broken by hand, each in a `<p>`                       |
+| A long tool output                        | A line "37 more lines" in the middle or "Show more" at the end. No fade                                                 | `.fold.mid`, `.fold`                                                                  |
+| The output of a running command           | It stands on its last line; the top line fades over 10 px under the border, a scrollbar on the right                    | `.tail` on the output's `<div>` (`--tail` is its height) + `.bar`                     |
+| A menu longer than its window             | The last line fades over 22 px                                                                                          | `.menu.cut` + `.bar`                                                                  |
+
+The opened message opens to 40 % of the window's height. On hover it also
+shows the time under the frame (`.stamp`) and the "rewind" arrow on its left
+(`.undo`). A short message is pinned whole, without an arrow: `.msg.one`.
+
+## The user's message
+
+- `.msg` — in the thread, on the right; `.chips > .chip > .pic` — attached
+  images above the text.
+- `.msg.queued` — sent while the agent works: a dashed frame, `.state` with
+  "Queued", or the bin, pencil and arrow icons on hover. It stands last, under
+  the running line.
+
+## The agent's reply
+
+`.say.md` holds `<p>`, `<h2>`, `<h3>`, lists of two levels, `<b>`, `<a>` (blue,
+no underline), `<code>` (grey, no colour of its own), `<blockquote>`, `<hr>`
+and `<table>` with a `<th>` row first. Then:
+
+- `.code` — a code block: `.lang` with the language, the copy icon (`check`
+  in place of `copy` right after a click), `<pre>`. A block without a language
+  has no `.lang`; its `<pre>` comes first, then the icon in
+  `<span class="hit">`, which covers a long first line. `.hit.hover` with
+  `<span class="tip">Copy code</span>` after it — the button under the
+  cursor, `.hit.focus` — focused from the keyboard, `check` in it — right
+  after a click. `.code.wrap` wraps the
+  lines;
+- `.code.diff` — `<ins>`, `<del>` and `<span>` lines;
+- `.acts` — the copy and bookmark icons and the time under a finished reply;
+- `.idle` — the notice of a long pause.
+
+## The agent's steps
+
+A `.step` is a dot on a vertical line; the dot's state is a class: `ok` done,
+`bad` failed, `run` running, `draft` being written, `ask` waiting for the user,
+none — a thought or a note. Inside:
+
+- `.row` — the tool's name in grey, then `<b>` or `<a>`; `<a class="u">` with
+  the dotted underline opens the plan; `.path` — the folder; `.end` — the text
+  at the right edge, `.end.add` — "+95" in green, an `<a>` in it —
+  "Run in background" of a running command;
+- `.box` — a command and its output in two `<div>`, the first with `.in`;
+  `<em>` is the prompt sign, `.err` a red line, `.kv` a name and a value of an
+  MCP call;
+- `.answers` — answered questions: `.qq` the question, `.aa` the answer;
+- `.busy` after the steps — the running line with the time and "Esc to stop";
+  `.busy.plan` in plan mode.
+
+## The cards
+
+A `.card` stands in `.dock` above the input field. `.focus` gives it the coral
+frame and numbers the options; `<i class="clawd">` puts the mascot on its top
+edge.
+
+- **A question:** `.tabs` (`on` open, `done` answered; `<span class="only">`
+  for a single question), `.q`, `.opts` with `.opt` (`on` chosen, `cur` under
+  the keyboard, `hover` under the mouse), `.opts.multi` for several choices,
+  `.go.main` or `.go.off` as the button, `.hint`. An option's `<small>` is its
+  consequence. The last option is "Other". Chosen, it
+  opens a field, `<span class="own">` inside the `.opt`; `.own.cur` — the cursor
+  is in it, and the options lose their numbers. "Other" with an empty field is
+  not an answer: alone it leaves the tab without `done` and the button
+  `.go.off`, without "1 of 3 answered".
+- **Options with a preview:** the options and `.preview` side by side in
+  `.split`.
+- **A plan:** `.ttl`, `.sub`, the `.go` buttons, `.go.write` for an answer in
+  words. With comments on the plan: `.cmt` with the number in `.n`, the quote
+  in `<q>`. `.go.num` with `data-n` shows the button's number in a focused
+  card.
+
+## The input field
+
+`.input`, `.input.focus` (coral), `.input.plan` (blue: plan mode, also turns
+the button blue).
+
+- The text: `.ph` for the placeholder — "Ask Claude" or, during a turn,
+  "Queue another message…" — `.ph.next` for the next command the agent suggests,
+  in italics, with `.send.off`; and `.caret` for the cursor; `.token` for a
+  recognised command; `.files` above the text for attached images.
+- The bottom row: "+", "/", `.ring` for the context used (`--used:60%`),
+  "Remote Control", the model with its effort, `.cache` with the time left,
+  `.mode` (Auto, Plan), the button: `.send`, `.send.off` with an empty field,
+  `.send.stop` during a turn.
+- `.notice` — a strip with a button above the text.
+
+## Other parts
+
+- **The plan's tab:** `.doc` inside `.cc.panel`, without the header and the
+  input field. `<mark>` — commented text, `<mark class="sel">` — selected text,
+  `.addc` — the "Add comment" button next to it, `.pop` — the comment's form.
+- **Menus:** `.menu` with `h6`, `.item` (`cur` under the cursor, `cur tall`
+  with the whole description), `.src` the command's source, `.sw` a switch,
+  `.st` a server's state (`off`, `wait`).
+- **A dialog:** `.cc.dialog`; over a panel — inside `.scrim`.
+- **An error:** `.alert`, first in the thread.
+- **Icons:** `<i class="i NAME">`, the names are in `claude-code.css`. `s` is
+  the small arrow, `right` and `up2` turn it.
+
+## Content rules
+
+The rules of `../../README.md` hold, and besides:
+
+- Task keys, paths, names and branches are fictional (`APP-214`); a plan is
+  `~/.claude/plans/…`, never `/home/<user>/…`.
+- The interface is English in both locales; the messages, the reply and the
+  questions are in the picture's language.
+- States agree with each other: during a turn the field says "Queue another
+  message…" and the button is a stop; with an empty field after it the button
+  is `.send.off`; plan mode colours the field and shows "Plan".
+- Times are plausible, in the form "1:22 AM"; the reply comes after the
+  message.
+
+## On a stage
+
+- **A case picture:** one panel, `<body style="height:…px">`, in
+  `scripts/pictures/cases/<library>/`; `pnpm pictures` puts it on the stage.
+  The rest is "The case pictures of mluk.dev" in `../chat-panel/recipe.md`,
+  with this stylesheet and script in place of `chat.css`.
+- **A post's picture:** a whole stage, as `example-stage-en.html`, in
+  `scripts/pictures/posts/<slug>/`: `stage.css`, `post.css`, then
+  `claude-code.css`. A card is `.cc.card` with `--z:1.6;width:680px` inside a
+  positioned `<div>` — `zoom` would scale the card's own `left` and `top`.
+  Leave 50 px above the card for the mascot.
+- **A cover:** the panel through an `<iframe>`, the card in a positioned
+  `<div>`, by `../cover/recipe.md`.
+
+## Render
+
+`node scripts/pictures/templates/claude-code/render.mjs <file.html> [out.png]`
+from the repository root → a PNG 2104 px wide. It renders a panel or a sheet,
+1052 px wide; a post's stage is built by `pnpm pictures`. Then look at the
+picture: where the text is cut, what is half visible under the pinned message,
+the scrollbars.
+
+## Fonts
+
+Open Sans for Segoe UI and JetBrains Mono for Consolas, as in the whole series
+(owner, 2026-12-01), sized so that the lines are as long as the original's.
+The regular weights come from `../chat-panel/fonts/`, the bold JetBrains Mono
+from `fonts/` (OFL). Ligatures are off: VS Code shows `=>` as two characters.
+
+## Not measured from a screenshot
+
+No screenshot showed these; they follow the extension's own styles and texts.
+Check them against a real one when a picture needs them:
+
+- removed lines in a diff;
+- "Submit answer" and "Enter to submit" on the last question;
+- a long message of the user before it is pinned: there is no markup for it.
+
+Left out: the start screen with the recent sessions, the one-off banner about
+the new look, VS Code's own tabs and side bar.

@@ -9,9 +9,13 @@ one "hero" in the centre:
 - **the Claude Code chat panel** — the template `../chat-panel/` (an example:
   `example-chat.html` here).
 
+Both show the old look of the extension. A new cover takes its centre from
+`../claude-code/`, the same window or panel in the new look: its recipe,
+"On a stage".
+
 The stage is shared (`stage.css`); the centre comes from its own template with
-its own recipe. The folders `cover/`, `question-card/` and `chat-panel/` sit
-side by side: the stage takes the fonts and the panel by relative paths.
+its own recipe. The template folders sit side by side: the stage takes
+the fonts and the panel by relative paths.
 
 ## Steps
 

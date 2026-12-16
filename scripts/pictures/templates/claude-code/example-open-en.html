@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="claude-code.css"></head>
+<body style="height:760px">
+<div class="cc panel">
+<div class="head"><b>APP-214: slice 1, CSV and the download</b><i class="i mark"></i><i class="i history"></i><i class="i plus"></i></div>
+<div class="view more">
+<div class="pin"><i class="undo"><i class="i back"></i></i><div class="msg open" style="--open:262px"><p>Implement slice 1 of the plan in ~/.claude/plans/scalable-questing-garden-of-b2fc601d-969c-4739-8604-0787bc58a737.md.
+Work on branch feature/APP-214, in a new worktree at ~/work/app-214 created from the local develop.
+Stop after the slice's checks pass and propose its commit.
+
+What the slice holds:
+1. shared/lib/csv.ts: rows to a CSV string, quoting, the BOM, the formula guard.
+2. shared/lib/download-file.ts: downloadFile(name, blob), the temporary link and its clean-up.
+3. Tests for both, next to the files.
+
+What it does not:
+- the walk over the pages of the messages list, which is slice 2
+- the button and its texts, which are slice 3
+- a new dependency: the plan decided to write the CSV by hand
+- any change to the messages table itself</p><span class="less"><span>Show less<i class="i chev s up2"></i></span></span><i class="bar" style="top:9px;height:180px"></i></div><span class="stamp">1:22 AM</span></div>
+<div class="thread"><div class="say md">
+<ul>
+<li>The file starts with a UTF-8 BOM, so spreadsheet apps show non-ASCII text correctly.</li>
+<li>A text cell that starts with <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, a tab or CR gets a leading <code>'</code>, so a spreadsheet app won't run it as a formula. Numbers are written as they are, so a negative number stays a number.</li>
+<li><a>download-file.ts</a>: <code>downloadFile(name, blob)</code> saves the file through a temporary hidden download link, which it removes right after the click.</li>
+<li><b>Tests</b> in <a>csv.test.ts</a> and <a>download-file.test.ts</a> cover quoting, the BOM, an empty table, non-ASCII text, each formula-start character, and clean-up when the click throws.</li></ul>
+<p>The next prompt runs in a <b>fresh session</b>:</p>
+<div class="code"><span class="lang">Text</span><i class="i copy"></i><pre>Implement slice 2 of the plan in ~/.claude/plans/scalable-questing-garden-of-b2fc601d-969c-4739-8604-0787bc58a737.md.
+Work on branch feature/APP-214, in the existing worktree at ~/work/app-214.
+Stop after the slice's checks pass and propose its commit.</pre></div>
+</div></div><i class="todown"><i class="i down"></i></i></div>
+<div class="dock"><div class="input "><div class="text"><span class="ph">Ask Claude<small>Alt+Y to focus</small></span></div>
+<div class="foot"><i class="i plus"></i><i class="i slash"></i><span class="rc">Remote Control</span><span class="model">Opus 5.5<small>High</small></span><span class="gap"></span><span class="cache"><i class="i clock"></i>58m</span><span class="mode"><i class="i auto"></i>Auto</span><span class="send off"><i class="i up"></i></span></div></div></div>
+</div>
+<script src="claude-code.js"></script>
+</body></html>

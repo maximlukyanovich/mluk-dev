@@ -28,7 +28,7 @@ Copy the nearest one and change its text. The paths to `claude-code.css` and
 | `example-doc-en.html`      | The plan in its own tab, with comments                                                                                        |
 | `example-cards-en.html`    | A sheet of cards: several choices, options with a preview, a plan's comments                                                  |
 | `example-slash-en.html`    | Slash commands over the input field                                                                                           |
-| `example-menus-en.html`    | A sheet of parts: menus, the MCP dialog, an error, a notice, an attached image, a queued message, a diff                      |
+| `example-menus-en.html`    | A sheet of parts: menus, the MCP dialog, an error, a notice, an attached image, a queued message, a diff, a lost connection   |
 | `example-stage-en.html`    | A question card on a post's stage                                                                                             |
 
 The sheets only show the parts; a picture takes one of them.
@@ -62,6 +62,77 @@ the picture's height, `<body style="height:…px">`, is in the enlarged ones.
   from the end.
 - `<i class="bar" style="bottom:…;height:…">`, last in the panel — the
   scrollbar. It runs along the panel's whole height, past the input field too.
+
+## When a state appears
+
+The classes say how a state looks; this is when the extension shows it. A
+picture that breaks one of these reads as a fake.
+
+**Focus.** One place has it, and only that place is coloured:
+
+- The input field in focus has the coral frame and the cursor. Out of focus it
+  is grey; an empty one then adds "Alt+Y to focus" after "Ask Claude".
+- A card in focus has the coral frame instead, the field under it is grey. A
+  question's options are numbered only while the focus is on them, not in the
+  field of "Other".
+- The blue frame inside a card or a menu is the keyboard's, the grey fill the
+  mouse's. Both can be there at once, on different lines.
+- In plan mode the input field is blue in and out of focus, brighter in focus.
+  The card above it keeps its coral frame.
+
+**The turn.**
+
+- While the agent works, the last line of the chat is the running one: a
+  made-up verb, the time, sometimes "thinking" with a count of tokens. The field
+  says "Queue another message…", the button is a stop.
+- Text typed during a turn turns the stop into the send button, and the running
+  line shows "Esc to stop". A message sent then waits under that line, dashed,
+  until the agent takes it.
+- When the connection is lost, the running line says "No answer from the
+  server" in place of the verb and the time, and its dots turn yellow; the
+  attempts are counted under it. The rest stays as in any turn: the field still
+  queues messages, the button is still a stop.
+- A question or a plan waits inside the turn: its step has the blue ring, the
+  card stands above the field, and there is no running line. After the answer
+  the step is green with "Answered" and shows the chosen options.
+- After the turn the reply gets its icons and time, and the field the next
+  command in italics, if the agent suggests one. Typing replaces it.
+
+**The message at the top.** Scrolling past the user's message pins it. The
+arrow in its corner opens it, "Show less" closes it. The round button is there
+only while the end of the chat is out of view.
+
+**Folded content.** The extension counts what it hides when it can: "37 more
+lines", "7 more fields". Text cut within a long line has no count: "Show more".
+The hidden part is in the middle of an output, with a line after the words,
+or at its end. A long command folds the same way.
+
+**A command's step.**
+
+- The name after "Bash" is the agent's description; without one "Bash" stands
+  alone.
+- The folder stands before the first `$` only; each further command on a line
+  of its own starts with a bare `$`. A command that begins with `cd` shows no
+  folder at all.
+- The dot is dashed while the command is being written ("18 lines so far"),
+  coral while it runs, then green, or red with the exit code at the right
+  edge.
+
+**Cards and menus.**
+
+- A tab gets its tick when the question has an answer, and the button counts
+  them. The button is grey until the open question has one. "Enter to
+  continue" is written before "Esc to cancel" only when the button works and
+  the focus is on the options.
+- A plan without comments asks "Accept this plan?". With one it asks "Send 1
+  comment?", has no accept buttons until the comment is removed, and ends with
+  "Esc to send comments".
+- An answer to a plan typed in words takes the blue from the main button: the
+  field gets the frame and "Enter to send", and the line with "Esc" goes.
+- The menu over the field filters as the command is typed, the match in bold.
+  A description that does not fit is cut with "…"; the line under the keyboard
+  may open to the whole of it.
+- A command the extension knows turns blue in the field once it is complete.
 
 ## What fades and what is cut
 
@@ -125,7 +196,8 @@ none — a thought or a note. Inside:
   MCP call;
 - `.answers` — answered questions: `.qq` the question, `.aa` the answer;
 - `.busy` after the steps — the running line with the time and "Esc to stop";
-  `.busy.plan` in plan mode.
+  `.busy.plan` in plan mode, `.busy.lost` with a `<small>` for the second line
+  when the connection is lost.
 
 ## The cards
 

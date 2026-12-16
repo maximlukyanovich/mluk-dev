@@ -197,6 +197,11 @@ body:has(>.cc.panel){margin:0;width:1052px;position:relative;overflow:hidden;bac
 .cc .busy b{font-size:var(--fs);color:var(--text)}
 .cc .busy:before{content:"";width:12px;height:12px;margin-right:1px;background:radial-gradient(circle at 2px 6px,currentColor 1.9px,transparent 2.3px),radial-gradient(circle at 6.6px 6px,currentColor 1.1px,transparent 1.5px),radial-gradient(circle at 10.8px 6px,currentColor 1.1px,transparent 1.5px);color:var(--brand)}
 .cc .busy.plan:before{color:var(--accent)}
+/* The connection is lost: yellow dots, the attempts on a second line */
+.cc .busy.lost{flex-wrap:wrap;row-gap:0}
+.cc .busy.lost:before{color:#e1c08d}
+.cc .busy.lost b{color:var(--strong)}
+.cc .busy.lost small{flex-basis:100%;margin-left:20px;line-height:19px}
 .cc .busy .end{margin-left:auto;display:flex;align-items:center;gap:4px}
 .cc kbd{font:400 var(--fs3)/15px OS,sans-serif;border:1px solid var(--control);border-radius:4px;padding:0 4px;color:var(--text)}
 /* Answered questions, in the thread */

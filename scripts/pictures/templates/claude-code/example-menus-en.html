@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="claude-code.css"><style>
 body{margin:0;width:1052px;background:#1e1e1e;padding:24px 20px;box-sizing:border-box;display:grid;gap:36px;justify-items:start;align-content:start;grid-auto-rows:max-content}</style></head>
-<body style="height:2290px">
+<body style="height:2470px">
 <!-- The command menu, opened by the slash button -->
 <div class="cc menu cut" style="height:300px"><div class="find">Filter commands…</div>
 <div class="item"><span>Memory</span><small>What Claude remembers</small></div><div class="item"><span>Permissions</span></div><hr>
@@ -23,6 +23,11 @@ body{margin:0;width:1052px;background:#1e1e1e;padding:24px 20px;box-sizing:borde
 <div class="cc" style="width:700px"><div class="msg queued"><div class="chips"><span class="chip"><i class="pic"></i>Image</span><span class="state"><i class="i trash"></i><i class="i pencil"></i><i class="i up"></i></span></div>The empty table, for the test</div></div>
 <!-- A diff -->
 <div class="cc" style="width:700px"><div class="code"><span class="lang">Diff</span><i class="i check"></i><div class="diff"><span>export function toCsv(rows: Cell[][]) {</span><del>return rows.map((row) =&gt; row.join(",")).join("\n");</del><ins>return BOM + rows.map((row) =&gt; row.map(quote).join(",")).join("\r\n");</ins><span>}</span></div></div></div>
+<!-- A long message in its place in the chat -->
+<div class="cc" style="width:700px"><div class="msg long"><p>Implement slice 1 of the plan in ~/.claude/plans/scalable-questing-garden-of-b2fc601d.md.
+Work on branch feature/APP-214, in a new worktree at ~/work/app-214 created from the local develop.
+Stop after the slice's checks pass and propose its commit.
+The walk over the pages of the messages list is slice 2.</p><span class="more">Show more<i class="i chev s"></i></span></div></div>
 <!-- The running line when the connection is lost -->
 <div class="cc" style="width:700px"><div class="busy lost"><b>No answer from the server</b><small>Retrying · attempt 6 of 10</small></div></div>
 <!-- The copy button: focused from the keyboard; right after a click -->

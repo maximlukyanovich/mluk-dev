@@ -15,22 +15,22 @@ changes: texts, times, which states are on.
 Copy the nearest one and change its text. The paths to `claude-code.css` and
 `claude-code.js` change with the file's place.
 
-| Example                    | What it shows                                                                                                                 |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `example-thread-ru.html`   | A short chat from the top: a message, a reply, a code block with a prompt                                                     |
-| `example-clear-en.html`    | A session after `/clear`: the mark of a cleared context, then the first message                                               |
-| `example-pinned-en.html`   | A long message pinned at the top and cut by "…", the reply running under it                                                   |
-| `example-open-en.html`     | The same message opened: its end fades behind "Show less"; the chat is scrolled away from the end                             |
-| `example-work-en.html`     | The running turn: steps, a command and its output, an MCP call, a queued message                                              |
-| `example-next-en.html`     | The end of a turn: a code block without a language, its copy button under the cursor, the next command suggested in the field |
-| `example-run-en.html`      | A command that is still running: its output scrolls, "Run in background"                                                      |
-| `example-question-en.html` | A question card over the input field                                                                                          |
-| `example-plan-en.html`     | Answered questions in the chat, "Accept this plan?", plan mode                                                                |
-| `example-doc-en.html`      | The plan in its own tab, with comments                                                                                        |
-| `example-cards-en.html`    | A sheet of cards: several choices, options with a preview, a plan's comments                                                  |
-| `example-slash-en.html`    | Slash commands over the input field                                                                                           |
-| `example-menus-en.html`    | A sheet of parts: menus, the MCP dialog, an error, a notice, an attached image, a queued message, a diff, a lost connection   |
-| `example-stage-en.html`    | A question card on a post's stage                                                                                             |
+| Example                    | What it shows                                                                                                                                |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `example-thread-ru.html`   | A short chat from the top: a message, a reply, a code block with a prompt                                                                    |
+| `example-clear-en.html`    | A session after `/clear`: the mark of a cleared context, then the first message                                                              |
+| `example-pinned-en.html`   | A long message pinned at the top and cut by "…", the reply running under it                                                                  |
+| `example-open-en.html`     | The same message opened: its end fades behind "Show less"; the chat is scrolled away from the end                                            |
+| `example-work-en.html`     | The running turn: steps, a command and its output, an MCP call, a queued message                                                             |
+| `example-next-en.html`     | The end of a turn: a small table, a code block without a language, its copy button under the cursor, the next command suggested in the field |
+| `example-run-en.html`      | A command that is still running: its output scrolls, "Run in background"                                                                     |
+| `example-question-en.html` | A question card over the input field                                                                                                         |
+| `example-plan-en.html`     | Answered questions in the chat, "Accept this plan?", plan mode                                                                               |
+| `example-doc-en.html`      | The plan in its own tab, with comments                                                                                                       |
+| `example-cards-en.html`    | A sheet of cards: several choices, options with a preview, a plan's comments, a request for permission                                       |
+| `example-slash-en.html`    | Slash commands over the input field                                                                                                          |
+| `example-menus-en.html`    | A sheet of parts: menus, the MCP dialog, an error, a notice, an attached image, a queued message, a diff, a lost connection                  |
+| `example-stage-en.html`    | A question card on a post's stage                                                                                                            |
 
 The sheets only show the parts; a picture takes one of them.
 
@@ -103,10 +103,17 @@ picture that breaks one of these reads as a fake.
 "Context cleared · Earlier messages are in Session history" stands in the middle
 on top, nothing of the old chat is above it, and the next message follows.
 
-**The message at the top.** In its place in the chat a message is shown whole,
-seen with three lines. Scrolling past the user's message pins it. The
-arrow in its corner opens it, "Show less" closes it. The round button is there
-only while the end of the chat is out of view.
+**A long message.** The extension folds it in two ways:
+
+- In its place in the chat a message of up to four lines is whole. A longer one
+  shows three lines: the last one fades, without "…", and "Show more" stands
+  under it.
+- Once the chat is scrolled past it, the message is pinned at the top: two
+  lines, "…" and the arrow in the corner, whose tooltip is "Show more". A short
+  message is pinned whole.
+
+Opened, both look the same: the fade at the bottom and "Show less". The round
+button is there only while the end of the chat is out of view.
 
 **Folded content.** The extension counts what it hides when it can: "37 more
 lines", "7 more fields". Text cut within a long line has no count: "Show more".
@@ -133,6 +140,11 @@ or at its end. A long command folds the same way.
 - A plan without comments asks "Accept this plan?". With one it asks "Send 1
   comment?", has no accept buttons until the comment is removed, and ends with
   "Esc to send comments".
+- A request for permission asks about one action and shows its arguments. The
+  yellow strip stands above them when the extension gives a reason to look
+  closer.
+- A card that comes while the user is in the input field does not take the
+  focus: the field keeps the coral frame, the card is grey and has no numbers.
 - An answer to a plan typed in words takes the blue from the main button: the
   field gets the frame and "Enter to send", and the line with "Esc" goes.
 - The menu over the field filters as the command is typed, the match in bold.
@@ -144,17 +156,18 @@ or at its end. A long command folds the same way.
 
 This is the interface's normal state; do not tidy it.
 
-| Where                                     | How it looks                                                                                                            | Markup                                                                                |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| The reply under the pinned message        | The background is solid to 4 px below the message, then the text comes out of a 14 px gradient                          | `.pin` does it; pick the `body` height so that a line is half visible in the gradient |
-| A long pinned message, closed             | Two lines, the second ends with "…", an arrow in the corner. No fade                                                    | `.pin > .msg > p` + `.more2`; `.more2.hover` under the cursor                         |
-| The same message, opened                  | A fixed height with a scrollbar; the last line fades over 31 px into the message's own colour, with "Show less" over it | `.msg.open` with `--open` (its height) + `.less` + `.bar`                             |
-| The end of the chat, when it is not shown | The last 24 px above the input field fade, the round button lies over the text                                          | `.view.more` + `.todown`                                                              |
-| A long line of a code block               | It does not wrap: the last 24 px at the right edge fade, a scrollbar below                                              | Nothing by hand: `claude-code.js` adds both when the line is wider than the block     |
-| A long command in a step                  | It wraps, each continued line starts with a small arrow                                                                 | `<i class="i wrap">`, the lines broken by hand, each in a `<p>`                       |
-| A long tool output                        | A line "37 more lines" in the middle or "Show more" at the end. No fade                                                 | `.fold.mid`, `.fold`                                                                  |
-| The output of a running command           | It stands on its last line; the top line fades over 10 px under the border, a scrollbar on the right                    | `.tail` on the output's `<div>` (`--tail` is its height) + `.bar`                     |
-| A menu longer than its window             | The last line fades over 22 px                                                                                          | `.menu.cut` + `.bar`                                                                  |
+| Where                                     | How it looks                                                                                                            | Markup                                                                                                            |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| The reply under the pinned message        | The background is solid to 4 px below the message, then the text comes out of a 14 px gradient                          | `.pin` does it; pick the `body` height so that a line is half visible in the gradient                             |
+| A long pinned message, closed             | Two lines, the second ends with "…", an arrow in the corner. No fade                                                    | `.pin > .msg > p` + `.more2`; `.more2.hover` under the cursor, with `<span class="tip">Show more</span>` after it |
+| A long message in its place in the chat   | Three lines, the last one fades over 16 px, no "…"; "Show more" under it                                                | `.msg.long > p` + `.more`                                                                                         |
+| The same message, opened                  | A fixed height with a scrollbar; the last line fades over 31 px into the message's own colour, with "Show less" over it | `.msg.open` with `--open` (its height) + `.less` + `.bar`                                                         |
+| The end of the chat, when it is not shown | The last 24 px above the input field fade, the round button lies over the text                                          | `.view.more` + `.todown`                                                                                          |
+| A long line of a code block               | It does not wrap: the last 24 px at the right edge fade, a scrollbar below                                              | Nothing by hand: `claude-code.js` adds both when the line is wider than the block                                 |
+| A long command in a step                  | It wraps, each continued line starts with a small arrow                                                                 | `<i class="i wrap">`, the lines broken by hand, each in a `<p>`                                                   |
+| A long tool output                        | A line "37 more lines" in the middle or "Show more" at the end. No fade                                                 | `.fold.mid`, `.fold`                                                                                              |
+| The output of a running command           | It stands on its last line; the top line fades over 10 px under the border, a scrollbar on the right                    | `.tail` on the output's `<div>` (`--tail` is its height) + `.bar`                                                 |
+| A menu longer than its window             | The last line fades over 22 px                                                                                          | `.menu.cut` + `.bar`                                                                                              |
 
 The opened message opens to 40 % of the window's height. On hover it also
 shows the time under the frame (`.stamp`) and the "rewind" arrow on its left
@@ -173,7 +186,10 @@ shows the time under the frame (`.stamp`) and the "rewind" arrow on its left
 
 `.say.md` holds `<p>`, `<h2>`, `<h3>`, lists of two levels, `<b>`, `<a>` (blue,
 no underline), `<code>` (grey, no colour of its own), `<blockquote>`, `<hr>`
-and `<table>` with a `<th>` row first. Then:
+and `<table>` with a `<th>` row first. A table here is as wide as its content
+and reaches the edge of the column only with long texts; its header has no
+background of its own, only a line under it. In a plan's tab (`.doc`) the table
+has a visible frame and a raised header. Then:
 
 - `.code` — a code block: `.lang` with the language, the copy icon (`check`
   in place of `copy` right after a click), `<pre>`. A block without a language
@@ -223,6 +239,9 @@ edge.
   `.go.off`, without "1 of 3 answered".
 - **Options with a preview:** the options and `.preview` side by side in
   `.split`.
+- **A request for permission:** `.ttl` with the action as a question, `.why`
+  with the warning and its reason, `.args` with the names and values of what is
+  asked, then "Yes", "No" and `.go.write`.
 - **A plan:** `.ttl`, `.sub`, the `.go` buttons, `.go.write` for an answer in
   words. With comments on the plan: `.cmt` with the number in `.n`, the quote
   in `<q>`. `.go.num` with `data-n` shows the button's number in a focused
@@ -307,8 +326,8 @@ Check them against a real one when a picture needs them:
 
 - removed lines in a diff;
 - "Submit answer" and "Enter to submit" on the last question;
-- a message of the user longer than three lines before it is pinned: shown
-  whole here, the extension may cut it.
+- a long message of the user folded in its place in the chat, `.msg.long`: the
+  screenshots show it pinned, and whole with three lines.
 
 Left out: the start screen with the recent sessions, the one-off banner about
 the new look, VS Code's own tabs and side bar.

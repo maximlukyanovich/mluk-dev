@@ -46,6 +46,7 @@
 .i.history{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.4 2.6v3.2h3.2M2.6 5.8A6 6 0 1 1 2 8M8 4.8v3.6l2.4 1.2'/%3E%3C/svg%3E")}
 .i.back{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3L2.8 6.4 6 9.8M3 6.4h5.4a4.4 4.4 0 0 1 4.4 4.4v2.4'/%3E%3C/svg%3E")}
 .i.info{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6.3'/%3E%3Cpath d='M8 7.4v3.6M8 5v.2' stroke-width='1.4'/%3E%3C/svg%3E")}
+.i.warn{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.2 2.9L1.7 12.3a.9.9 0 0 0 .8 1.4h11a.9.9 0 0 0 .8-1.4L8.8 2.9a.9.9 0 0 0-1.6 0z'/%3E%3Cpath d='M8 6.4v3.2M8 11.4v.2' stroke-width='1.4'/%3E%3C/svg%3E")}
 .i.error{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6.3'/%3E%3Cpath d='M5.8 5.8l4.4 4.4M10.2 5.8l-4.4 4.4'/%3E%3C/svg%3E")}
 .i.search{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='4.6'/%3E%3Cpath d='M10.4 10.4l3.4 3.4'/%3E%3C/svg%3E")}
 .i.trash{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.6 4.4h10.8M6 4.2V2.6h4v1.6M4 4.6l.5 8a1.2 1.2 0 0 0 1.2 1h4.6a1.2 1.2 0 0 0 1.2-1l.5-8'/%3E%3C/svg%3E")}
@@ -75,6 +76,11 @@ body:has(>.cc.panel){margin:0;width:1052px;position:relative;overflow:hidden;bac
 .cc .chip{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 7px 0 2px;border-radius:6px;background:#3d3d3d;font-size:var(--fs2);color:var(--text)}
 .cc .chip .pic{width:24px;height:20px;border-radius:3px;background:#282828;box-shadow:inset 0 0 0 1px #474747;overflow:hidden}
 .cc .chip .i{width:14px;height:14px;-webkit-mask-size:14px 14px;mask-size:14px 14px;margin:0 -1px 0 1px;color:var(--quiet)}
+/* Longer than four lines, in its place in the chat: three of them, the last one going out, and "Show more" */
+.cc .msg.long{width:85%}
+.cc .msg.long>p{position:relative;max-height:58.5px;overflow:hidden}
+.cc .msg.long>p:after{content:"";position:absolute;inset:auto 0 0;height:15.6px;background:linear-gradient(transparent,var(--bubble))}
+.cc .msg.long>.more{display:flex;justify-content:flex-end;align-items:center;gap:4px;height:24px;margin:-1px 2px -3px 0;font-size:var(--fs3);color:var(--text)}
 /* Waiting in the queue, between the running line and the input field; on hover "Queued" gives way to the icons */
 .cc .msg.queued{margin-top:8px;border:1px dashed #666;background:var(--bg);color:var(--text);padding:7px 11px}
 .cc .msg.queued .chips{align-items:center;margin-right:0}
@@ -123,6 +129,14 @@ body:has(>.cc.panel){margin:0;width:1052px;position:relative;overflow:hidden;bac
 .cc td{vertical-align:top;padding:6px 6px 6px 12px}
 .cc th:first-child{border-radius:7px 0 0}.cc th:last-child{border-radius:0 7px 0 0}
 .cc tr+tr+tr td{border-top:1px solid var(--line2)}
+/* In a reply a table is as wide as its content, and its header and frame are of one tone with it */
+.cc .md table{width:fit-content;max-width:100%;border-color:var(--well);font-size:inherit;line-height:19px;margin-top:11px}
+.cc .md p+table{margin-top:8px}
+.cc .md table+*{margin-top:11px}
+.cc .md th{padding:4px 7px;background:none;line-height:18px;color:var(--strong)}
+.cc .md td{box-sizing:content-box;padding:4px 7px;min-width:2em}
+.cc .md :is(th,td):first-child{padding-left:10px}
+.cc .md :is(th,td):last-child{padding-right:10px}
 /* Under the reply: copy, bookmark and the time; the notice of a cold cache */
 .cc .acts{display:flex;align-items:center;gap:8px;height:16px;margin-top:8px;color:var(--quiet)}
 .cc .acts .i{width:14px;height:14px;-webkit-mask-size:14px 14px;mask-size:14px 14px}
@@ -297,6 +311,12 @@ body:has(>.cc.panel){margin:0;width:1052px;position:relative;overflow:hidden;bac
 .cc .ttl{padding-top:5px;font-size:13.2px;line-height:19px;font-weight:600;color:var(--strong)}
 .cc .sub{margin-top:4px;color:var(--quiet)}
 .cc .sub+.go{margin-top:12px}
+/* A request for permission: why it is asked, what exactly is asked */
+.cc .why{display:flex;align-items:flex-start;gap:6px;margin-top:7px;padding:5px 8px 5.5px 7px;border:1px solid #8c795c;border-radius:6px;background:#3d372e;color:var(--read);line-height:18px}
+.cc .why .i{width:15px;height:15px;-webkit-mask-size:15px 15px;mask-size:15px 15px;margin-top:1px;color:#e1c08d}
+.cc .args{display:grid;grid-template-columns:auto 1fr;gap:0 13px;margin-top:6px;padding:6px 10px;border-radius:8px;background:var(--deep);font:400 var(--code)/19px JBM,monospace;color:var(--read);overflow-wrap:anywhere}
+.cc .args span{font:400 var(--fs2)/19px OS,sans-serif;color:#b1b1b1}
+.cc .why+.go,.cc .args+.go{margin-top:14px}
 .cc .split{display:grid;grid-template-columns:40% 1fr;gap:20px}
 .cc .preview{margin:2px 0 12px;padding:7px 10px 8px;border-radius:8px;background:var(--deep);font:400 11.6px/18.8px JBM,monospace;color:var(--strong);white-space:pre;overflow:hidden}
 .cc .preview h6{margin-bottom:3px;font:600 var(--fs2)/20px OS,sans-serif;color:var(--quiet)}

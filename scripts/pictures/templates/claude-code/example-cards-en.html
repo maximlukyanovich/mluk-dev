@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="claude-code.css"><style>
 body{margin:0;width:1052px;background:#1e1e1e;padding:24px 20px;box-sizing:border-box;display:grid;gap:36px;justify-items:start;align-content:start;grid-auto-rows:max-content}</style></head>
-<body style="height:2090px">
+<body style="height:2530px">
 <!-- Several choices. "Other" alone and empty is not an answer yet -->
 <div class="cc card focus" style="width:700px;margin-top:24px"><i class="clawd"></i><span class="corner"><i class="i chev"></i><i class="i x"></i></span>
 <div class="tabs"><span class="on">Start</span><span>Loading</span><span>Errors</span></div>
@@ -41,5 +41,13 @@ body{margin:0;width:1052px;background:#1e1e1e;padding:24px 20px;box-sizing:borde
 <div class="cmt"><span class="n">1</span><q>The history is never empty</q>It can be: a new chat has no greeting yet<i class="i x"></i></div>
 <div class="go num" data-n="1">Send feedback and keep planning</div><div class="go write cur">Then ask about the greeting<i class="caret"></i><span>Enter to send</span></div>
 <div class="hint"><span></span><u>Report unwanted prompt</u></div></div>
+<!-- A request for permission, the focus still in the input field -->
+<div class="cc card" style="width:700px;margin-top:24px"><i class="clawd"></i><span class="corner"><i class="i chev"></i></span>
+<p class="ttl">Enter this worktree?</p>
+<div class="why"><i class="i warn"></i><span>permission-root relocation to "~/work/app-231" — a model-supplied worktree outside .claude/worktrees/</span></div>
+<div class="args"><span>path</span>~/work/app-231</div>
+<div class="go main">Yes</div><div class="go">No</div>
+<div class="go write">Tell Claude what to do instead</div>
+<div class="hint">Esc to cancel<u>Report unwanted prompt</u></div></div>
 <script src="claude-code.js"></script>
 </body></html>

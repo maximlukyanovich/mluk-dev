@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="claude-code.css"></head>
-<body style="height:1000px">
+<body style="height:1080px">
 <div class="cc panel">
 <div class="head"><b>APP-214: slice 1, CSV and the download</b><i class="i mark"></i><i class="i history"></i><i class="i plus"></i></div>
 <div class="view">
@@ -8,7 +8,7 @@ Work on branch feature/APP-214, in a new worktree at ~/work/app-214 created from
 Stop after the slice's checks pass and propose its commit.</p><i class="more2"><i class="i chev"></i></i></div></div>
 <div class="thread">
 <div class="step ok"><div class="row">Read <a>csv.test.ts</a><span class="path">src/shared/lib</span></div></div>
-<div class="step ok"><div class="row">Bash</div><div class="box"><div class="in">
+<div class="step bad"><div class="row">Bash<span class="end"><span class="fail">Exit code 128</span></span></div><div class="box"><div class="in">
 <p><em>app-214 $</em> <b>git</b> status --short; <b>git</b> switch -c feature/APP-214 develop &amp;&amp; <b>git</b> status -sb | <b>head</b> -3; <b>grep</b> -rn</p>
 <p><i class="i wrap"></i>"downloadFile" src | <b>cut</b> -c1-200</p></div><div>
 <p>Switched to a new branch 'feature/APP-214'</p>

@@ -169,6 +169,7 @@ body:has(>.cc.panel){margin:0;width:1052px;position:relative;overflow:hidden;bac
 .cc .row .end{margin-left:auto;padding-left:10px;display:flex;align-items:center;gap:4px;font-size:var(--fs2)}
 .cc .row .end a{font-weight:400}
 .cc .row .add{color:#92bd9d}
+.cc .row .fail{padding:0 7px;border-radius:8px;background:#522d2f;color:#ffb1b0;font-weight:600;line-height:16px}
 .cc .step .note{font-size:var(--fs2);color:var(--quiet)}
 .cc .box{margin:6px 0 4px;border-radius:8px;background:var(--well);font:400 var(--mono)/16.5px JBM,monospace;color:var(--text);overflow:hidden}
 .cc .box>div{padding:6px 11px 7px;position:relative}
@@ -216,6 +217,7 @@ body:has(>.cc.panel){margin:0;width:1052px;position:relative;overflow:hidden;bac
 .cc .input .text{min-height:41.5px;padding:12px 11px 10px;color:var(--strong);white-space:pre-line}
 .cc .input .ph{color:var(--quiet)}
 .cc .input .ph.next{font-style:italic}
+.cc .input .ph kbd{margin-left:9px;font-style:normal;color:var(--quiet)}
 .cc .input .ph small{margin-left:12px}
 .cc .caret{display:inline-block;width:1px;height:16px;margin:0 -1px 0 0;vertical-align:-3px;background:var(--strong)}
 .cc .input .files{display:flex;gap:4px;padding:11px 11px 0}

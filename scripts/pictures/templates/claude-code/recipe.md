@@ -118,7 +118,8 @@ none — a thought or a note. Inside:
 - `.row` — the tool's name in grey, then `<b>` or `<a>`; `<a class="u">` with
   the dotted underline opens the plan; `.path` — the folder; `.end` — the text
   at the right edge, `.end.add` — "+95" in green, an `<a>` in it —
-  "Run in background" of a running command;
+  "Run in background" of a running command; `<span class="fail">Exit code 1</span>` in
+  it — a failed command, with `.step.bad`;
 - `.box` — a command and its output in two `<div>`, the first with `.in`;
   `<em>` is the prompt sign, `.err` a red line, `.kv` a name and a value of an
   MCP call;
@@ -155,7 +156,8 @@ the button blue).
 
 - The text: `.ph` for the placeholder — "Ask Claude" or, during a turn,
   "Queue another message…" — `.ph.next` for the next command the agent suggests,
-  in italics, with `.send.off`; and `.caret` for the cursor; `.token` for a
+  in italics, with `.send.off`, and in a focused field with `<kbd>Tab</kbd>`
+  after it; and `.caret` for the cursor; `.token` for a
   recognised command; `.files` above the text for attached images.
 - The bottom row: "+", "/", `.ring` for the context used (`--used:60%`),
   "Remote Control", the model with its effort, `.cache` with the time left,

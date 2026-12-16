@@ -18,6 +18,7 @@ Copy the nearest one and change its text. The paths to `claude-code.css` and
 | Example                    | What it shows                                                                                                                 |
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | `example-thread-ru.html`   | A short chat from the top: a message, a reply, a code block with a prompt                                                     |
+| `example-clear-en.html`    | A session after `/clear`: the mark of a cleared context, then the first message                                               |
 | `example-pinned-en.html`   | A long message pinned at the top and cut by "…", the reply running under it                                                   |
 | `example-open-en.html`     | The same message opened: its end fades behind "Show less"; the chat is scrolled away from the end                             |
 | `example-work-en.html`     | The running turn: steps, a command and its output, an MCP call, a queued message                                              |
@@ -98,7 +99,12 @@ picture that breaks one of these reads as a fake.
 - After the turn the reply gets its icons and time, and the field the next
   command in italics, if the agent suggests one. Typing replaces it.
 
-**The message at the top.** Scrolling past the user's message pins it. The
+**A cleared context.** After `/clear` the chat starts again in the same panel:
+"Context cleared · Earlier messages are in Session history" stands in the middle
+on top, nothing of the old chat is above it, and the next message follows.
+
+**The message at the top.** In its place in the chat a message is shown whole,
+seen with three lines. Scrolling past the user's message pins it. The
 arrow in its corner opens it, "Show less" closes it. The round button is there
 only while the end of the chat is out of view.
 
@@ -158,6 +164,7 @@ shows the time under the frame (`.stamp`) and the "rewind" arrow on its left
 
 - `.msg` — in the thread, on the right; `.chips > .chip > .pic` — attached
   images above the text.
+- `.cleared` — the mark of a cleared context, first in `.thread.start`.
 - `.msg.queued` — sent while the agent works: a dashed frame, `.state` with
   "Queued", or the bin, pencil and arrow icons on hover. It stands last, under
   the running line.
@@ -300,7 +307,8 @@ Check them against a real one when a picture needs them:
 
 - removed lines in a diff;
 - "Submit answer" and "Enter to submit" on the last question;
-- a long message of the user before it is pinned: there is no markup for it.
+- a message of the user longer than three lines before it is pinned: shown
+  whole here, the extension may cut it.
 
 Left out: the start screen with the recent sessions, the one-off banner about
 the new look, VS Code's own tabs and side bar.

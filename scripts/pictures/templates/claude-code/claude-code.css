@@ -98,6 +98,11 @@ body:has(>.cc.panel){margin:0;width:1052px;position:relative;overflow:hidden;bac
 .cc .less span{display:flex;align-items:center;gap:4px;height:24px;background:var(--bubble);box-shadow:-8px 0 6px var(--bubble),-20px 0 12px var(--bubble)}
 .cc .msg .bar{right:3px;width:4px;background:var(--control)}
 
+/* The mark of a cleared context, first in the thread */
+.cc .cleared{display:flex;justify-content:center;align-items:center;gap:5px;height:20px;margin:30px 0;font-size:var(--fs2);color:var(--quiet);white-space:pre}
+.cc .cleared .i{width:14px;height:14px;-webkit-mask-size:14px 14px;mask-size:14px 14px}
+.cc .cleared b{font-weight:400;color:var(--text)}
+
 /* Claude's text: .say — a reply of its own; inside .step — a note between the steps */
 .cc .say{padding:6px 0 0}
 .cc .md>*+*{margin-top:8.5px}

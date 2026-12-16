@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="claude-code.css"><style>
+body{margin:0;width:1052px;background:#1e1e1e;padding:24px 20px;box-sizing:border-box;display:grid;gap:36px;justify-items:start;align-content:start;grid-auto-rows:max-content}</style></head>
+<body style="height:2470px">
+<!-- The command menu, opened by the slash button -->
+<div class="cc menu cut" style="height:300px"><div class="find">Filter commands…</div>
+<div class="item"><span>Memory</span><small>What Claude remembers</small></div><div class="item"><span>Permissions</span></div><hr>
+<h6>Settings</h6><div class="item"><span>Extension settings</span></div><div class="item"><span>Focus view</span><small>Hide tool calls</small><i class="sw"></i></div><div class="item"><span>Enable Remote Control for all sessions</span><i class="sw on"></i></div><div class="item cur"><span>Turn off new look</span><small>In editor settings</small></div><hr>
+<h6>Account</h6><div class="item"><span>Account and usage</span></div><i class="bar" style="top:165px;height:122px"></i></div>
+<!-- Found servers in the slash menu -->
+<div class="cc menu"><h6>Slash commands</h6><div class="item cur"><span>/<b>mcp</b></span><small>Manage MCP servers</small></div><hr>
+<h6>MCP servers</h6><div class="item"><span>context7</span><span class="st">Connected</span></div><div class="item"><span>figma</span><span class="st off">Disabled</span></div><div class="item"><span>playwright</span><span class="st wait">Connecting…</span></div></div>
+<!-- A dialog -->
+<div class="cc dialog"><div class="top"><b>MCP servers</b><span><i class="i plus"></i>Add server</span><i class="i x"></i></div>
+<div class="filter"><i class="i search"></i>Filter servers…</div>
+<h6>Project (2)</h6><div class="srv">context7<span class="st">Connected</span><i class="i chev right"></i></div><div class="srv">playwright<span class="st wait">Connecting…</span><i class="i chev right"></i></div>
+<h6>Plugin (1)</h6><div class="srv off">plugin:figma:figma<span class="st off">Disabled</span><i class="i chev right"></i></div>
+<p class="last">Learn more about MCP</p></div>
+<!-- An error on top of the thread, and a notice in the input field with an attached picture -->
+<div class="cc" style="width:700px"><div class="alert"><i class="i error"></i><i class="i x"></i><p><b>Claude Code didn’t finish starting in time.</b></p><p>The logs show how far it got. Slow plugins, MCP servers, hooks, disks, or network can cause this.</p><div class="do"><span class="btn">Try again</span><u>Show logs</u><u>Troubleshooting</u></div></div></div>
+<div class="cc" style="width:700px"><div class="input focus"><div class="notice"><i class="i info"></i>This is the new look.<span class="btn">Switch back in Settings</span><i class="i x"></i></div><div class="files"><span class="chip"><i class="pic"></i>Image<i class="i x"></i></span></div><div class="text"><span class="token">/my-task</span> APP-214<i class="caret"></i></div>
+<div class="foot"><i class="i plus"></i><i class="i slash"></i><i class="ring" style="--used:24%"></i><span class="rc">Remote Control</span><span class="model">Opus 5.5<small>High</small></span><span class="gap"></span><span class="cache"><i class="i clock"></i>60m</span><span class="mode"><i class="i auto"></i>Auto</span><span class="send"><i class="i up"></i></span></div></div></div>
+<!-- The queue on hover -->
+<div class="cc" style="width:700px"><div class="msg queued"><div class="chips"><span class="chip"><i class="pic"></i>Image</span><span class="state"><i class="i trash"></i><i class="i pencil"></i><i class="i up"></i></span></div>The empty table, for the test</div></div>
+<!-- A diff -->
+<div class="cc" style="width:700px"><div class="code"><span class="lang">Diff</span><i class="i check"></i><div class="diff"><span>export function toCsv(rows: Cell[][]) {</span><del>return rows.map((row) =&gt; row.join(",")).join("\n");</del><ins>return BOM + rows.map((row) =&gt; row.map(quote).join(",")).join("\r\n");</ins><span>}</span></div></div></div>
+<!-- A long message in its place in the chat -->
+<div class="cc" style="width:700px"><div class="msg long"><p>Implement slice 1 of the plan in ~/.claude/plans/scalable-questing-garden-of-b2fc601d.md.
+Work on branch feature/APP-214, in a new worktree at ~/work/app-214 created from the local develop.
+Stop after the slice's checks pass and propose its commit.
+The walk over the pages of the messages list is slice 2.</p><span class="more">Show more<i class="i chev s"></i></span></div></div>
+<!-- The running line when the connection is lost -->
+<div class="cc" style="width:700px"><div class="busy lost"><b>No answer from the server</b><small>Retrying · attempt 6 of 10</small></div></div>
+<!-- The copy button: focused from the keyboard; right after a click -->
+<div class="cc" style="width:700px"><div class="code"><pre>/my-commit</pre><span class="hit focus"><i class="i copy"></i></span></div></div>
+<div class="cc" style="width:700px"><div class="code"><pre>/my-commit</pre><span class="hit"><i class="i check"></i></span></div></div>
+<script src="claude-code.js"></script>
+</body></html>

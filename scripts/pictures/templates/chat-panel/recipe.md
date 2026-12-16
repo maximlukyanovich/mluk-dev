@@ -1,5 +1,8 @@
 # Recipe: the Claude Code panel (an agent's reply with a ready prompt)
 
+> The old look of the extension, up to December 2026. It stays for the pictures
+> already made with it; a new picture is built from `../claude-code/`.
+
 A screenshot of the Claude Code chat in VS Code, dark theme, built in HTML. The
 markup is measured to the pixel from real screenshots (1052 px wide, 125 %
 zoom). Only the content changes: the texts and the times; the input field stays

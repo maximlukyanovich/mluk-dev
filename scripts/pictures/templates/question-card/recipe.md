@@ -1,5 +1,8 @@
 # Recipe: the agent's question window, for posts
 
+> The old look of the extension, up to December 2026. It stays for the pictures
+> already made with it; a new picture is built from `../claude-code/`.
+
 The cover template of the post series (C15, C4): a dark background, blurred
 windows on the edges about the post's topic, and in the centre the Claude Code
 question dialog in VS Code, with a short caption and an arrow above it. The

@@ -38,11 +38,13 @@
 .i.chev{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.8 6l4.2 4.2L12.2 6'/%3E%3C/svg%3E")}
 .i.chev.up2{transform:scaleY(-1)}
 .i.chev.right{transform:rotate(-90deg)}
+.i.chev.left{transform:rotate(90deg)}
 .i.chev.s{width:12px;height:12px;-webkit-mask-size:12px 12px;mask-size:12px 12px}
 .i.x{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M3.2 3.2l9.6 9.6M12.8 3.2l-9.6 9.6'/%3E%3C/svg%3E")}
 .i.check{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.2 9l3.6 3.6 8-9.2'/%3E%3C/svg%3E")}
 .i.copy{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.2' stroke-linejoin='round'%3E%3Crect x='2.6' y='2.6' width='8' height='8' rx='1.4'/%3E%3Cpath d='M5.4 10.6v1.4a1.4 1.4 0 0 0 1.4 1.4H12a1.4 1.4 0 0 0 1.4-1.4V6.8A1.4 1.4 0 0 0 12 5.4h-1.4'/%3E%3C/svg%3E")}
 .i.mark{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.2' stroke-linejoin='round'%3E%3Cpath d='M3.6 3.6a1.2 1.2 0 0 1 1.2-1.2h6.4a1.2 1.2 0 0 1 1.2 1.2v10L8 10.6l-4.4 3z'/%3E%3C/svg%3E")}
+.i.file{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 2.6H5.4A1.4 1.4 0 0 0 4 4v8a1.4 1.4 0 0 0 1.4 1.4h5.2A1.4 1.4 0 0 0 12 12V5.6zM9 2.6v3h3'/%3E%3C/svg%3E")}
 .i.history{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.4 2.6v3.2h3.2M2.6 5.8A6 6 0 1 1 2 8M8 4.8v3.6l2.4 1.2'/%3E%3C/svg%3E")}
 .i.back{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3L2.8 6.4 6 9.8M3 6.4h5.4a4.4 4.4 0 0 1 4.4 4.4v2.4'/%3E%3C/svg%3E")}
 .i.info{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6.3'/%3E%3Cpath d='M8 7.4v3.6M8 5v.2' stroke-width='1.4'/%3E%3C/svg%3E")}
@@ -58,6 +60,12 @@ body:has(>.cc.panel){margin:0;width:1052px;position:relative;overflow:hidden;bac
 .cc.panel{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
 .cc .head{flex:none;display:flex;align-items:center;gap:14px;height:35px;padding:0 16px;border-bottom:1px solid var(--line);color:#c5c5c5}
 .cc .head b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* The blue dot on the history icon */
+.cc .head .news{position:relative;display:grid}
+.cc .head .news:after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-9.5px 0 0 6px;border-radius:50%;background:#609dff;box-shadow:0 0 0 2px rgba(96,157,255,.35)}
+/* Lines added and removed */
+.cc .head .delta{display:flex;gap:4px;height:24px;margin-right:-3px;padding:0 6px;border:1px solid var(--line);border-radius:6px;font-size:var(--fs2);line-height:22px;color:#92bd9d}
+.cc .head .delta i{font-style:normal;color:#e6999b}
 .cc .view{position:relative;flex:1;min-height:0;overflow:hidden}
 /* The thread stands on its last line, as a scrolled one; .start — a short one from the top */
 .cc .thread{position:absolute;inset:0;padding:0 16px 14px;display:flex;flex-direction:column;justify-content:flex-end}
@@ -67,6 +75,7 @@ body:has(>.cc.panel){margin:0;width:1052px;position:relative;overflow:hidden;bac
 .cc .view.more:after{content:"";position:absolute;z-index:3;inset:auto 0 0;height:26px;background:linear-gradient(transparent,var(--bg) 24px)}
 .cc .view.more .thread{padding-bottom:0}
 .cc .todown{position:absolute;z-index:4;left:50%;bottom:8px;width:28px;height:28px;margin-left:-14px;border-radius:50%;border:1px solid var(--control);background:var(--raised);color:var(--read);display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.cc .todown.new:after{content:"";position:absolute;top:-1px;right:-1px;width:7px;height:7px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 2px #1e1e1e}
 .cc .bar{position:absolute;z-index:6;right:3px;width:6px;border-radius:3px;background:#7e7e7e}
 
 /* The user's message */
@@ -81,6 +90,9 @@ body:has(>.cc.panel){margin:0;width:1052px;position:relative;overflow:hidden;bac
 .cc .msg.long>p{position:relative;max-height:58.5px;overflow:hidden}
 .cc .msg.long>p:after{content:"";position:absolute;inset:auto 0 0;height:15.6px;background:linear-gradient(transparent,var(--bubble))}
 .cc .msg.long>.more{display:flex;justify-content:flex-end;align-items:center;gap:4px;height:24px;margin:-1px 2px -3px 0;font-size:var(--fs3);color:var(--text)}
+/* The same one opened: whole, "Show less" under it */
+.cc .msg.long.open>p{max-height:none}
+.cc .msg.long.open>p:after{display:none}
 /* Waiting in the queue, between the running line and the input field; on hover "Queued" gives way to the icons */
 .cc .msg.queued{margin-top:8px;border:1px dashed #666;background:var(--bg);color:var(--text);padding:7px 11px}
 .cc .msg.queued .chips{align-items:center;margin-right:0}
@@ -100,6 +112,8 @@ body:has(>.cc.panel){margin:0;width:1052px;position:relative;overflow:hidden;bac
 /* Opened by the arrow: a scroller of 40 % of the window, its last line goes out behind "Show less" */
 .cc .pin .msg.open{height:var(--open,320px);overflow:hidden;padding-right:14px;white-space:pre-line}
 .cc .pin .msg.open>p{display:block;-webkit-line-clamp:none;overflow:visible}
+/* Opened, but of four lines or fewer: whole, with nothing under it */
+.cc .pin .msg.open:not(:has(.less)){height:auto;padding-right:12px}
 .cc .less{position:absolute;inset:auto 0 0;height:31px;border-radius:0 0 12px 12px;background:linear-gradient(transparent,var(--bubble) 75%);display:flex;justify-content:flex-end;align-items:flex-start;padding-right:14px;font-size:var(--fs3);line-height:24px;color:var(--text)}
 .cc .less span{display:flex;align-items:center;gap:4px;height:24px;background:var(--bubble);box-shadow:-8px 0 6px var(--bubble),-20px 0 12px var(--bubble)}
 .cc .msg .bar{right:3px;width:4px;background:var(--control)}
@@ -120,8 +134,14 @@ body:has(>.cc.panel){margin:0;width:1052px;position:relative;overflow:hidden;bac
 .cc .md li::marker{color:var(--read)}
 .cc .md li li{list-style:circle}
 .cc .md a{color:var(--link);text-decoration:none}
+/* A link out of the editor */
+.cc .md a.ext:after{content:"";display:inline-block;width:12.5px;height:12.5px;margin:0 -1px 0 2.5px;vertical-align:-1.4px;background:currentColor;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.8 4.4H5A2.3 2.3 0 0 0 2.7 6.7v4.4A2.3 2.3 0 0 0 5 13.4h4.4a2.3 2.3 0 0 0 2.3-2.3V9.4M9.7 2.6h3.8v3.8M13.3 2.8L7.6 8.5'/%3E%3C/svg%3E");-webkit-mask:var(--m) 0 0/100% 100%;mask:var(--m) 0 0/100% 100%}
 .cc .md code,.cc .doc code{font:400 var(--code)/1.2 JBM,monospace;padding:1px 4px;border-radius:4px;background:#2c2c2c;color:var(--read)}
 .cc .md b code{font-weight:700;color:var(--strong)}
+/* Selected text of a reply, the two actions over it */
+.cc .md mark{position:relative;padding:1px 0;background:#205179;color:inherit}
+.cc .md mark .ask{position:absolute;z-index:6;left:-4px;bottom:calc(100% + 5px);display:flex;gap:1px;padding:2px;border:1px solid #444;border-radius:8px;background:var(--raised);box-shadow:0 1px 3px rgba(0,0,0,.2),0 8px 24px rgba(0,0,0,.32);font-size:var(--fs2);font-weight:600;line-height:24px;color:var(--read);white-space:nowrap}
+.cc .md mark .ask span{padding:0 8px;border-radius:6px}
 .cc .md blockquote{border-left:2px solid var(--control);padding-left:10px;color:var(--text)}
 .cc .md hr{border:0;border-top:1px solid var(--line2);margin:16px 0}
 .cc table{border-collapse:separate;border-spacing:0;border:1px solid var(--line2);border-radius:8px;background:var(--well);width:100%;font-size:11.8px;line-height:20px}
@@ -132,6 +152,7 @@ body:has(>.cc.panel){margin:0;width:1052px;position:relative;overflow:hidden;bac
 /* In a reply a table is as wide as its content, and its header and frame are of one tone with it */
 .cc .md table{width:fit-content;max-width:100%;border-color:var(--well);font-size:inherit;line-height:19px;margin-top:11px}
 .cc .md p+table{margin-top:8px}
+.cc .md :is(h2,h3)+table{margin-top:6px}
 .cc .md table+*{margin-top:11px}
 .cc .md th{padding:4px 7px;background:none;line-height:18px;color:var(--strong)}
 .cc .md td{box-sizing:content-box;padding:4px 7px;min-width:2em}
@@ -163,6 +184,33 @@ body:has(>.cc.panel){margin:0;width:1052px;position:relative;overflow:hidden;bac
 .cc .code.wrap pre{white-space:pre-wrap}
 .cc .code.wide pre{padding-bottom:19px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 26px),transparent calc(100% - 2px));mask:linear-gradient(90deg,#000 calc(100% - 26px),transparent calc(100% - 2px))}
 .cc .code .thumb{position:absolute;left:9px;bottom:3px;height:4px;border-radius:2px;background:#818181}
+/* A file the agent wrote: its path under the name when it does not fit beside it, the code numbered and coloured */
+.cc .row.sub{margin-top:1px;font-size:var(--fs2);line-height:18px}
+.cc .row.sub .path{white-space:normal;overflow-wrap:anywhere}
+.cc .row.sub .end{align-self:flex-start}
+.cc .box>.written{padding:5px 11px 7px 0;font:400 11.67px/21px JBM,monospace;color:#d4d4d4}
+.cc .box>.written p{position:relative;padding-left:calc(38px + var(--in,2)*1ch);text-indent:calc(var(--in,2)*-1ch);white-space:pre-wrap;overflow-wrap:anywhere}
+.cc .box>.written p>i{position:absolute;left:0;width:26px;text-align:right;text-indent:0;font-style:normal;color:var(--quiet)}
+.cc .box>.written .fold{margin:9px 0 4px 11px}
+.cc :is(pre,.written,.sides) .c{color:#6a9955}.cc :is(pre,.written,.sides) .t{color:#4ec9b0}
+/* An edit in a panel wider than 900 px: the file before and after side by side, a hatch where one side has no lines */
+.cc .box>.sides{display:grid;grid-template-columns:1fr 1fr;padding:0 0 7px;font:400 11.84px/21px JBM,monospace;color:#d4d4d4}
+.cc .sides>div{display:flex;flex-direction:column;min-width:0}
+.cc .sides>.r{border-left:1px solid #3a3a3a}
+.cc .sides>:is(:first-child,:nth-child(2)){padding-top:6px}
+.cc .sides>.del{background:#3b2424}.cc .sides>.add{background:#2a3d32}
+.cc .box .sides p{position:relative;min-height:21px;padding:0 8px 0 calc(50px + var(--in,2)*1ch);text-indent:calc(var(--in,2)*-1ch);white-space:pre-wrap;overflow:visible;overflow-wrap:anywhere}
+.cc .sides p>i{position:absolute;left:0;width:26px;text-align:right;text-indent:0;font-style:normal;color:var(--quiet)}
+.cc .sides :is(.del,.add) p>i:after{position:absolute;left:33px;color:#ed9fa1;content:"\2013"}
+.cc .sides .add p>i:after{content:"+";color:#92bd9d}
+.cc .box .sides .hatch{flex:none;min-height:0;margin-top:auto;height:calc(var(--rows,1)*21px);padding:0;background:var(--well) repeating-linear-gradient(-45deg,#3e3e3e 0 2.5px,transparent 2.5px 7.4px)}
+.cc .sides>.gap{grid-column:1/-1;display:block;position:relative;height:16px;font:400 var(--fs3)/16px OS,sans-serif;color:var(--quiet)}
+.cc .sides>.gap:before{content:"";position:absolute;inset:7px 0 auto;border-top:1px solid #3a3a3a}
+.cc .sides>.gap span{position:relative;margin-left:31px;padding-right:4px;background:var(--well)}
+.cc .box>.sides+.fold{margin:9px 0 4px;padding:0 11px;border-top:0}
+.cc .row .rem{color:#e6999b}
+/* The colours of code: .k control, .d declarations, .v names, .f functions, .s strings, .num numbers */
+.cc :is(pre,.written,.sides) .k{color:#c586c0}.cc :is(pre,.written,.sides) .d{color:#569cd6}.cc :is(pre,.written,.sides) .v{color:#9cdcfe}.cc :is(pre,.written,.sides) .f{color:#dcdcaa}.cc :is(pre,.written,.sides) .s{color:#ce9178}.cc :is(pre,.written,.sides) .num{color:#b5cea8}
 .cc .diff{padding-bottom:0}
 .cc .diff>*{display:block;min-height:17.6px;padding:0 11px;white-space:pre;text-decoration:none;color:var(--read)}
 .cc .diff ins,.cc .diff .pad{background:#2a3d32}
@@ -182,6 +230,9 @@ body:has(>.cc.panel){margin:0;width:1052px;position:relative;overflow:hidden;bac
 .cc .step.draft:before{background:none;border:1.2px dashed var(--text);}
 .cc .row{display:flex;gap:7px;color:var(--quiet);white-space:nowrap}
 .cc .row b{color:var(--read);overflow:hidden;text-overflow:ellipsis}
+/* A long description of a running command wraps, "Run in background" stays at its first line */
+.cc .row.tall b{white-space:normal}
+.cc .row.tall .end{flex:none;align-self:flex-start}
 .cc .row a{color:var(--link);font-weight:600}
 .cc .row a.u{text-decoration:underline dotted;text-decoration-skip-ink:none;text-underline-offset:3px}
 .cc .row .path{font-size:var(--fs2)}
@@ -193,11 +244,49 @@ body:has(>.cc.panel){margin:0;width:1052px;position:relative;overflow:hidden;bac
 .cc .box{margin:6px 0 4px;border-radius:8px;background:var(--well);font:400 var(--mono)/16.5px JBM,monospace;color:var(--text);overflow:hidden}
 .cc .box>div{padding:6px 11px 7px;position:relative}
 .cc .box>div+div{border-top:1px solid var(--line2)}
+/* What a tool other than the terminal answered: lighter than its arguments */
+.cc .box>.out{background:#303030;border-top-color:#474747}
+/* An MCP answer with a picture: its chip, then the text in the interface's font */
+.cc .box>.pics{padding:9px 11px 7px;font:400 var(--fs)/19.5px OS,sans-serif}
+.cc .box>.pics .chip{display:flex;width:fit-content;gap:4px;margin-bottom:3px;padding:0 8px 0 3px;background:#2e2e2e}
+.cc .box>.pics .chip small{font-size:inherit;color:#bcbcbc;margin-left:3px}
+.cc .box>.pics .chip .pic{height:18px;background:#f6f7fb;box-shadow:none}
+/* An MCP answer in Markdown: headings, links and coloured code without a frame. Folded, six lines, the last one fades */
+.cc .box>.rich{padding:7px 11px 5px;font:400 var(--fs)/19.5px OS,sans-serif}
+.cc .box .rich :is(h4,p,li){font:inherit;min-height:0}
+.cc .box .rich p{white-space:pre-wrap;overflow-wrap:anywhere}
+.cc .box .rich h4{font-weight:600}
+.cc .box .rich *+h4{margin-top:4.5px}
+.cc .box .rich pre+h4{margin-top:0}
+.cc .box .rich ul+h4{margin-top:-1px}
+.cc .box .rich .cut+.fold{margin-top:2.5px}
+.cc .box .rich a{color:var(--link)}
+.cc .box .rich ul{list-style:disc;padding-left:23px}
+.cc .box .rich pre{font:400 11px/18px JBM,monospace;white-space:pre;overflow:hidden;color:#d4d4d4}
+.cc .box .rich p+.fold{margin-top:1.25px}
+/* Under the cursor: the code can be copied; a long line of it goes on after an arrow, three characters in */
+.cc .box .rich pre{position:relative}
+.cc .box .rich pre>.copy{position:absolute;right:5px;top:4.5px;width:14px;height:14px;-webkit-mask-size:14px 14px;mask-size:14px 14px;color:var(--quiet)}
+.cc .box .rich pre>.wrap{margin:0 5.4px 0 5.2px}
+.cc .box .rich .cut{height:117px;overflow:hidden;-webkit-mask:linear-gradient(#000 97.5px,transparent);mask:linear-gradient(#000 97.5px,transparent)}
+.cc .box .rich .all{display:flex;align-items:center;gap:4px;width:fit-content;box-sizing:border-box;height:22px;margin:-1px 0 -1px -7px;padding:0 6px;border:1px solid var(--accent);border-radius:4px;font-size:var(--fs3);color:var(--quiet)}
 .cc .box p{white-space:pre;overflow:hidden;text-overflow:ellipsis;min-height:16.5px}
+/* A long line of an output that wraps: two characters in, without the arrow of a command */
+.cc .box p.long{white-space:pre-wrap;overflow-wrap:anywhere;padding-left:12.1px;text-indent:-12.1px}
 .cc .box .in{color:var(--strong)}
 .cc .box .in b{font-weight:700;color:#fff}
 .cc .box em{font-style:normal;color:var(--quiet)}
 .cc .box .err{color:#ff7c80}
+/* A diff in the output of a command that does more than show it: the text alone is coloured */
+.cc .box .about{color:var(--quiet)}
+.cc .box .del{color:#e6999b}
+.cc .box .add{color:#92bd9d}
+/* The same from a command that only shows the diff: a background across the box, the sign alone is coloured */
+.cc .box p:is(.del,.add).on{margin:0 -11px;padding:0 11px;color:var(--text)}
+.cc .box .del.on{background:#3b2424}
+.cc .box .add.on{background:#2a3d32}
+.cc .box .on>i{font-style:normal;color:#92bd9d}
+.cc .box .del.on>i{color:#ed9fa1}
 .cc .box .i.wrap{width:9px;height:9px;-webkit-mask-size:9px 9px;mask-size:9px 9px;margin:0 3.2px 0 -1px;vertical-align:-1.5px;color:var(--control)}
 .cc .box .bar{right:3px;width:4px;background:#818181}
 /* The output of a running command: it stands on its last line, the top one goes out under the border */
@@ -205,12 +294,30 @@ body:has(>.cc.panel){margin:0;width:1052px;position:relative;overflow:hidden;bac
 .cc .box>.tail p{flex:none}
 .cc .box>.tail:before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:10px;background:linear-gradient(var(--well),transparent)}
 .cc .box .fold{display:flex;align-items:center;gap:4px;height:18px;font:400 var(--fs3)/18px OS,sans-serif;color:var(--quiet)}
+.cc .box .fold.mid{margin-bottom:1.5px}
+.cc .box :is(.del,.add)+.fold{margin-top:1.5px}
 .cc .box .fold .i{width:10px;height:10px;-webkit-mask-size:10px 10px;mask-size:10px 10px}
-.cc .box .fold.mid:after{content:"";flex:1;height:1px;margin:1px 75px 0 6px;background:#3a3a3a}
+.cc .box .fold.mid:after{content:"";flex:1;margin:1px 75px 0 6px;border-top:1px solid #3a3a3a}
+/* The last fold keeps the room for "Open in editor"; the line of an earlier one runs to the edge */
+.cc .box .fold.mid:has(~.fold):after{margin-right:0}
+/* What became of the command, in its output: "Moved to the background" */
+.cc .box .fold.said{color:var(--read)}
+.cc .box .fold.said .open{color:var(--quiet)}
 .cc .box .fold.cmd{margin-left:12.1px}
+.cc .box .fold .less2{display:flex;align-items:center;gap:4px;margin-left:13px}
+/* Under the cursor: the folded lines open in the editor; the command, when it is there, can be copied */
+.cc .box .open{position:absolute;right:11px;text-decoration:underline #858585;text-underline-offset:2px;text-decoration-skip-ink:none}
+.cc .box .in>.i.copy{position:absolute;right:11px;top:8px;width:14px;height:14px;-webkit-mask-size:14px 14px;mask-size:14px 14px;color:var(--quiet)}
 .cc .box .kv{display:grid;grid-template-columns:auto 1fr;gap:0 10px;line-height:18px}
 .cc .box .kv>span{font:400 var(--fs3)/18px OS,sans-serif;color:var(--quiet)}
 .cc .box .kv .fold{grid-column:1/-1}
+/* Several fields: a wider column of names, the count a little lower */
+.cc .box .kv:has(>span~span){column-gap:17px}
+.cc .box .kv>span~span~.fold{margin-top:2px}
+/* A command moved to the background: a ring while it runs, grey once stopped; its word in a pill at the right */
+.cc .step.bg:before{box-sizing:border-box;border:1.5px solid var(--brand);background:none}
+.cc .step.bg.stopped:before{border-color:var(--quiet)}
+.cc .row .ended{align-self:center;padding:0 6px;border-radius:1em;outline:1px solid #474747;outline-offset:-1px;background:#3e3e3e;color:var(--read);font-size:var(--fs2);font-weight:600;line-height:16px}
 /* The line of the running turn; blue in plan mode */
 .cc .busy{display:flex;align-items:center;gap:7px;padding:5.25px 0;color:var(--quiet);font-size:var(--fs2)}
 .cc .busy b{font-size:var(--fs);color:var(--text)}
@@ -230,7 +337,13 @@ body:has(>.cc.panel){margin:0;width:1052px;position:relative;overflow:hidden;bac
 .cc .answers .aa{position:relative;padding-left:20px;margin-top:5px;font-weight:600;color:var(--strong);line-height:19px}
 .cc .answers .aa:before{content:"";position:absolute;left:0;top:3px;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle,#fff 2.1px,var(--button) 2.6px)}
 .cc .answers .aa span{display:block;font-weight:400;font-size:11.4px;line-height:18px;color:var(--quiet)}
+.cc .answers .aa+.aa{margin-top:4px}
+/* Several choices; what was not chosen, after "Show all options" */
+.cc .answers .aa.multi:before{border-radius:3px;background:var(--button) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.6 8.6l3 3 5.8-6.8'/%3E%3C/svg%3E") center/12px no-repeat}
+.cc .answers .aa.no{font-weight:400;color:var(--quiet)}
+.cc .answers .aa.no:before{box-sizing:border-box;border:1px solid var(--control);background:none}
 .cc .answers .all{display:flex;align-items:center;gap:4px;margin-top:6px;font-size:var(--fs2);color:var(--read)}
+.cc .answers .all.focus{width:fit-content;margin:4px 0 -6px -7px;padding:0 6px;height:22px;box-sizing:border-box;border:1px solid var(--accent);border-radius:4px}
 
 /* The input field. .focus — the coral frame; .plan — plan mode, blue */
 .cc .dock{flex:none;position:relative;padding:0 16px 16px}
@@ -253,6 +366,11 @@ body:has(>.cc.panel){margin:0;width:1052px;position:relative;overflow:hidden;bac
 .cc .rc{margin:0 8px;height:19.5px;padding:0 7px;border:1px solid #8097d7;border-radius:10px;background:#414758;color:#9cbaff;font-size:10.5px;line-height:18.5px;white-space:nowrap}
 .cc .model{font-size:10.5px;white-space:nowrap}.cc .model small{font-size:10.5px;margin-left:4px}
 .cc .foot .gap{flex:1}
+/* The file open in the editor, sent along with the message */
+.cc .foot .chip{height:20px;margin-left:12px;padding:0 5px 0 3px;background:#3a3a3a;white-space:nowrap}
+/* Commands running in the background */
+.cc .foot .tasks{display:flex;align-items:center;gap:4px;margin:0 15px 0 3px}
+.cc .foot .tasks:before{content:"";width:11.5px;height:6px;background:radial-gradient(circle at 5.7px 3px,var(--brand) 2.3px,transparent 2.8px),radial-gradient(circle at 1.3px 3px,var(--brand) .9px,transparent 1.4px),radial-gradient(circle at 10.2px 3px,var(--brand) .9px,transparent 1.4px)}
 .cc .cache,.cc .mode{display:flex;align-items:center;gap:4px;margin-right:12px;font-size:10.5px}
 .cc .cache{color:var(--quiet);gap:2px;margin-right:11px}
 .cc .mode{margin-right:13px;gap:5px}
@@ -260,6 +378,8 @@ body:has(>.cc.panel){margin:0;width:1052px;position:relative;overflow:hidden;bac
 .cc .send.off{background:var(--tint);color:#a5593f}
 .cc .input.plan .send.off{background:#293c4c;color:#2773a6}
 .cc .send.stop:before{content:"";width:10px;height:10px;border-radius:2px;background:currentColor}
+/* The stop beside the send button: a card waits for an answer and the field holds a text */
+.cc .send.stop.aside{box-sizing:border-box;margin-right:4px;border:1px solid var(--accent);background:#293c4c;color:#eee}
 /* A strip above the text: a notice with a button */
 .cc .notice{display:flex;align-items:center;gap:7px;height:37px;padding:0 10px;border-bottom:1px solid var(--edge);font-size:var(--fs2)}
 .cc .notice>.i.info{color:#8097d7}
@@ -270,10 +390,17 @@ body:has(>.cc.panel){margin:0;width:1052px;position:relative;overflow:hidden;bac
 .cc.card,.cc .card{position:relative;border:1px solid var(--edge);border-radius:12px;background:var(--raised);padding:7px 12px 9px;box-shadow:0 1px 2px rgba(0,0,0,.16),0 6px 20px rgba(0,0,0,.2)}
 .cc .dock .card{margin-bottom:6px}
 .cc.card.focus,.cc .card.focus{border-color:var(--brand)}
+/* Folded to one line by its arrow, or while the user types */
+.cc.card.folded,.cc .card.folded{display:flex;align-items:center;box-sizing:border-box;height:39px;padding:5px 12px 4px}
+.cc.card.folded:before,.cc .card.folded:before{content:"";flex:none;width:6px;height:6px;margin:-1px 11px 0 0;border-radius:50%;background:#609dff}
+.cc.card.folded>.ttl,.cc .card.folded>.ttl{padding-top:0}
+/* The arrow of a folded card under the cursor */
+.cc .wait>.hover{width:24px;height:24px;margin:0 -6px;border-radius:6px;background:#414141;display:grid;place-items:center;color:var(--read)}
+.cc .wait,.cc.card .wait{display:flex;align-items:center;gap:11px;margin-left:auto;font-size:var(--fs2);color:var(--quiet)}
 .cc .corner{position:absolute;right:12px;top:13px;display:flex;gap:16px;color:var(--quiet)}
 .cc .tabs{display:flex;gap:11px;height:28px;font-size:11.25px;font-weight:600;line-height:27px;color:var(--text);white-space:nowrap}
 .cc .tabs span{display:flex;align-items:center}
-.cc .tabs span:before{content:"";width:6.6px;height:6.6px;margin:-2px 5.5px 0 2.5px;border:1px solid var(--control);border-radius:50%}
+.cc .tabs span:before{content:"";box-sizing:border-box;width:6.6px;height:7px;margin:-1px 6px 0 2.8px;border:1px solid var(--control);border-radius:50%}
 .cc .tabs .done{color:var(--quiet)}
 .cc .tabs .done:before{width:11px;height:11px;margin:0 2px 0 1px;border:0;border-radius:0;background:currentColor;-webkit-mask:var(--ck) center/11px no-repeat;mask:var(--ck) center/11px no-repeat;--ck:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.6 9l4 4 8.8-10.4'/%3E%3C/svg%3E")}
 .cc .tabs .on{color:var(--strong);box-shadow:inset 0 -2px var(--strong)}
@@ -301,6 +428,7 @@ body:has(>.cc.panel){margin:0;width:1052px;position:relative;overflow:hidden;bac
 .cc .go.main{background:var(--button);box-shadow:inset 0 0 0 1px var(--accent);color:#fff}
 .cc .go.off{background:#333;color:#8c8c8c}
 .cc .go span{margin-left:auto;font-weight:400;font-size:var(--fs2)}
+.cc .go.off span{color:var(--quiet)}
 .cc .go+.go{margin-top:4px}
 .cc .go.write{margin-top:8px;background:var(--deep);font-weight:400;color:var(--quiet)}
 .cc .go.write.cur{background:#3c3c3c;box-shadow:inset 0 0 0 1px var(--accent);color:var(--strong)}
@@ -312,11 +440,19 @@ body:has(>.cc.panel){margin:0;width:1052px;position:relative;overflow:hidden;bac
 .cc .sub{margin-top:4px;color:var(--quiet)}
 .cc .sub+.go{margin-top:12px}
 /* A request for permission: why it is asked, what exactly is asked */
+.cc .ttl:has(code){padding-bottom:1px}
+.cc .ttl code{padding:0;background:none;font:700 1em/1 JBM,monospace;color:inherit}
 .cc .why{display:flex;align-items:flex-start;gap:6px;margin-top:7px;padding:5px 8px 5.5px 7px;border:1px solid #8c795c;border-radius:6px;background:#3d372e;color:var(--read);line-height:18px}
 .cc .why .i{width:15px;height:15px;-webkit-mask-size:15px 15px;mask-size:15px 15px;margin-top:1px;color:#e1c08d}
 .cc .args{display:grid;grid-template-columns:auto 1fr;gap:0 13px;margin-top:6px;padding:6px 10px;border-radius:8px;background:var(--deep);font:400 var(--code)/19px JBM,monospace;color:var(--read);overflow-wrap:anywhere}
 .cc .args span{font:400 var(--fs2)/19px OS,sans-serif;color:#b1b1b1}
 .cc .why+.go,.cc .args+.go{margin-top:14px}
+/* A request to run a command: the command in the editor's font, each line of it marked, then its description */
+.cc .bash{margin-top:6px;padding:6px 9px 7px;border-radius:8px;background:var(--deep);font:400 11.84px/19px JBM,monospace;color:var(--read);white-space:pre}
+.cc .bash em{font-style:normal;color:#6a6a6a}
+.cc .desc{margin-top:4px;color:var(--quiet)}
+.cc .desc+.why{margin-top:9px}
+
 .cc .split{display:grid;grid-template-columns:40% 1fr;gap:20px}
 .cc .preview{margin:2px 0 12px;padding:7px 10px 8px;border-radius:8px;background:var(--deep);font:400 11.6px/18.8px JBM,monospace;color:var(--strong);white-space:pre;overflow:hidden}
 .cc .preview h6{margin-bottom:3px;font:600 var(--fs2)/20px OS,sans-serif;color:var(--quiet)}
@@ -331,11 +467,15 @@ body:has(>.cc.panel){margin:0;width:1052px;position:relative;overflow:hidden;bac
 .cc .cmt+.go{margin-top:17px}
 
 /* The plan in its own tab */
-.cc .doc{flex:1;min-height:0;overflow:hidden;padding:8px 16px 0;font-size:13.2px;line-height:22px;color:var(--read)}
+.cc .doc{flex:1;min-height:0;overflow:hidden;padding:8px 16px 0;font-size:13.2px;line-height:22.4px;color:var(--read)}
 .cc .doc .state{display:flex;gap:8px;padding-bottom:8px;margin-bottom:26px;border-bottom:1px solid var(--line);font-size:var(--fs2)}
 .cc .doc h1{font-size:20.6px;line-height:30px;font-weight:600;color:var(--strong)}
-.cc .doc h2{margin:26px 0 8px;font-size:16.5px;line-height:24px;font-weight:600;color:var(--strong)}
-.cc .doc>p+p{margin-top:11px}
+.cc .doc h2{margin:29px 0 6.5px;font-size:16.5px;line-height:24px;font-weight:600;color:var(--strong)}
+.cc .doc h3{margin:21px 0 6px;font-size:14.8px;line-height:21px;font-weight:600;color:var(--strong)}
+.cc .doc h2+h3{margin-top:2px}
+.cc .doc>p+:is(p,ul,ol){margin-top:9.3px}
+.cc .doc h2+table{margin-top:12.5px}
+.cc .doc td{line-height:21px}
 .cc .doc h1+p{margin-top:8px}
 .cc .doc ul,.cc .doc ol{padding-left:24px}
 .cc .doc li+li{margin-top:4px}
@@ -367,6 +507,9 @@ body:has(>.cc.panel){margin:0;width:1052px;position:relative;overflow:hidden;bac
 .cc .item .src{flex:none;margin-left:6px;font-size:10.5px;color:#aeaeae}
 .cc .item .st{margin-left:auto;font-size:var(--fs2);color:#aeaeae}
 .cc .item.cur{box-shadow:inset 0 0 0 1px var(--accent);background:#373737}
+.cc .item.hover{background:#363636}
+/* The whole description of the command under the mouse, beside the menu */
+.cc .tip.wide{position:static;flex:none;box-sizing:border-box;width:314px;height:auto;padding:7px 10px 6px;line-height:16.8px;white-space:normal}
 .cc .item.cur.tall{display:grid;grid-template-columns:1fr auto;height:auto;padding:4px 7px 5px;align-items:center}
 .cc .item.cur.tall span:first-child{grid-column:1/-1;line-height:18px}
 .cc .item.cur.tall small{white-space:normal;line-height:15px;padding-right:60px}
@@ -396,6 +539,34 @@ body:has(>.cc.panel){margin:0;width:1052px;position:relative;overflow:hidden;bac
 .cc.dialog .srv.off{color:#aeaeae}
 .cc.dialog .srv .i{width:14px;height:14px;-webkit-mask-size:14px 14px;mask-size:14px 14px;color:var(--text)}
 .cc.dialog .last{margin-top:11px;padding-top:14px;border-top:1px solid #3b3b3b;color:#4fa6ec}
+
+/* The agent map: what runs, then one task with its command and output */
+.cc.dialog.map{box-sizing:border-box;width:520px}
+.cc.dialog.map .left{width:14px;height:14px;-webkit-mask-size:14px 14px;mask-size:14px 14px;margin:0 6px 0 -3px;vertical-align:-2px;color:#b1b1b1}
+.cc.dialog.map .top .live{display:inline}
+.cc.dialog.map .top b:has(>.live.wrap){display:flex;align-items:flex-start}
+.cc.dialog.map .top .live.wrap{display:flex;align-items:flex-start;white-space:normal}
+.cc.dialog.map .top b:has(>.live.wrap)>.left{margin-top:3px}
+.cc.dialog.map .top .live.wrap:before{margin:7px 6px 0 0}
+.cc.dialog.map .top:has(.live.wrap){align-items:flex-start}
+.cc.dialog.map .top:has(.live.wrap)>.i.x{margin-top:2px}
+.cc.dialog.map .run b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cc.dialog.map .now+.btn{margin-top:10px}
+.cc.dialog .live:before{content:"";flex:none;display:inline-block;width:11.5px;height:6px;margin:0 5px 2px -1px;background:radial-gradient(circle at 5.7px 3px,var(--brand) 2.3px,transparent 2.8px),radial-gradient(circle at 1.3px 3px,var(--brand) .9px,transparent 1.4px),radial-gradient(circle at 10.2px 3px,var(--brand) .9px,transparent 1.4px)}
+.cc.dialog.map .run{display:grid;grid-template-columns:1fr auto 14px;gap:0 4px;align-items:start;line-height:18px;margin-top:10px;padding-right:9px}
+.cc.dialog.map .top+.run{margin-top:18px}
+.cc.dialog.map .run:last-child{margin-bottom:5px}
+.cc.dialog.map .run small{grid-column:1;padding-left:16px;font-size:var(--fs2);line-height:17px;color:#b1b1b1}
+.cc.dialog.map .run time{font-size:var(--fs2);color:#b1b1b1}
+.cc.dialog.map .run .i{grid-column:3;grid-row:1/3;align-self:center;width:14px;height:14px;-webkit-mask-size:14px 14px;mask-size:14px 14px;color:#b1b1b1}
+.cc.dialog.map hr{border:0;border-top:1px solid #3b3b3b;margin:17px 0 13px}
+.cc.dialog.map .cnt{font-size:var(--fs2);line-height:20px;color:#b1b1b1}
+.cc.dialog.map .now{margin:-1px 0 9px;font-size:var(--fs2);line-height:17px;color:#b1b1b1}
+.cc.dialog.map pre{border-radius:6px;background:#222;padding:7px 11px;font:400 11px/18px JBM,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--read)}
+.cc.dialog.map pre.cmd{padding-left:37.4px;text-indent:-26.4px}
+.cc.dialog.map pre.none{font:400 var(--fs2)/18px OS,sans-serif;color:#b1b1b1;padding-top:10px}
+.cc.dialog.map .sec{display:flex;align-items:center;gap:5px;margin:13px 0 2px;line-height:20px;color:var(--text)}
+.cc.dialog.map .btn{height:26px;margin-top:40px;padding:0 10px;border-color:#494c4c;background:#2a2d2e;color:var(--text);font-weight:400;font-size:var(--fs)}
 
 /* An error on top of the thread */
 .cc .alert{position:relative;border:1px solid #c24c54;border-radius:12px;background:#392526;padding:8px 36px 12px 35px;color:var(--read)}

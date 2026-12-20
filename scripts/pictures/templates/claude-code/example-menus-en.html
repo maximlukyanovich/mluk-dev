@@ -1,11 +1,13 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="claude-code.css"><style>
 body{margin:0;width:1052px;background:#1e1e1e;padding:24px 20px;box-sizing:border-box;display:grid;gap:36px;justify-items:start;align-content:start;grid-auto-rows:max-content}</style></head>
-<body style="height:2470px">
+<body style="height:11000px">
 <!-- The command menu, opened by the slash button -->
 <div class="cc menu cut" style="height:300px"><div class="find">Filter commands…</div>
 <div class="item"><span>Memory</span><small>What Claude remembers</small></div><div class="item"><span>Permissions</span></div><hr>
 <h6>Settings</h6><div class="item"><span>Extension settings</span></div><div class="item"><span>Focus view</span><small>Hide tool calls</small><i class="sw"></i></div><div class="item"><span>Enable Remote Control for all sessions</span><i class="sw on"></i></div><div class="item cur"><span>Turn off new look</span><small>In editor settings</small></div><hr>
 <h6>Account</h6><div class="item"><span>Account and usage</span></div><i class="bar" style="top:165px;height:122px"></i></div>
+<!-- A command under the mouse: no frame, the whole description in a tooltip beside the menu -->
+<div class="cc" style="--z:1.1;display:flex;align-items:center;gap:7px"><div class="menu" style="flex:none"><h6>Slash commands</h6><div class="item"><span>/<b>my</b>-code-review</span><small>Severity-ranked review of a merge request or the current branch, with a pass over the tests</small><span class="src">(project)</span></div><div class="item hover"><span>/<b>my</b>-commit</span><small>Review the working tree, stage an explicit list of paths, run the targeted checks, compose a conventional message</small><span class="src">(project)</span></div><div class="item"><span>/<b>my</b>-task</span><small>Start work on a task — collect the requirements, prepare the branch, return a plan</small><span class="src">(project)</span></div></div><span class="tip wide">Review the working tree, stage an explicit list of paths, run the targeted checks, compose a conventional message, and commit only on an explicit yes.</span></div>
 <!-- Found servers in the slash menu -->
 <div class="cc menu"><h6>Slash commands</h6><div class="item cur"><span>/<b>mcp</b></span><small>Manage MCP servers</small></div><hr>
 <h6>MCP servers</h6><div class="item"><span>context7</span><span class="st">Connected</span></div><div class="item"><span>figma</span><span class="st off">Disabled</span></div><div class="item"><span>playwright</span><span class="st wait">Connecting…</span></div></div>
@@ -15,6 +17,25 @@ body{margin:0;width:1052px;background:#1e1e1e;padding:24px 20px;box-sizing:borde
 <h6>Project (2)</h6><div class="srv">context7<span class="st">Connected</span><i class="i chev right"></i></div><div class="srv">playwright<span class="st wait">Connecting…</span><i class="i chev right"></i></div>
 <h6>Plugin (1)</h6><div class="srv off">plugin:figma:figma<span class="st off">Disabled</span><i class="i chev right"></i></div>
 <p class="last">Learn more about MCP</p></div>
+<!-- Selected text of a reply -->
+<div class="cc" style="width:700px"><div class="say md"><p>The table keeps its sort order when the filter changes.</p>
+<h3>Next</h3><p>The round of <mark>fixes<span class="ask"><span>Quote</span><span>Side question</span></span></mark> goes in a <b>fresh session</b>; after its commit comes a short review of the delta.</p></div></div>
+<!-- The agent map: the list, then one task -->
+<div class="cc dialog map"><div class="top"><b>Agent map</b><i class="i x"></i></div>
+<div class="run"><b class="live">APP-231: the skeleton of the feed</b><i class="i chev right"></i><small>Main agent · Opus 5.5 · 140.1k tokens in context</small></div><hr>
+<p class="cnt">3 background tasks</p>
+<div class="run"><b class="live">new comments on the board https://design.example.com/b/7Qk2fWv9xLc3 (armed on publish)</b><time>13m 9s</time><i class="i chev right"></i><small>monitor</small></div>
+<div class="run"><b class="live">Start this worktree's dev server on port 3002</b><time>8m 59s</time><i class="i chev right"></i><small>shell</small></div>
+<div class="run"><b class="live">Wait for the checks of the pull request</b><time>2m 31s</time><i class="i chev right"></i><small>shell</small></div></div>
+<!-- One task of the map, a monitor: no command and no output -->
+<div class="cc dialog map"><div class="top"><b><i class="i chev left"></i><span class="live wrap">new comments on the board https://design.example.com/b/7Qk2fWv9xLc3 (armed on publish)</span></b><i class="i x"></i></div>
+<p class="now"><b>Running</b> · monitor · 13m 37s</p><span class="btn">Stop</span></div>
+<div class="cc dialog map"><div class="top"><b><i class="i chev left"></i><span class="live">Start this worktree's dev server on port 3002</span></b><i class="i x"></i></div>
+<p class="now"><b>Running</b> · shell · 9m 9s</p>
+<pre class="cmd">$ cd ~/work/app-231 &amp;&amp; source ~/.nvm/nvm.sh &gt;/dev/null &amp;&amp; nvm use &gt;/dev/null; exec ./node_modules/.bin/next dev -p 3002 &gt; /tmp/scratchpad/dev.log 2&gt;&amp;1</pre>
+<p class="sec">Output<i class="i chev s"></i></p><pre class="none" style="height:316px">No output yet</pre><span class="btn">Stop</span></div>
+<!-- A running command with a long description -->
+<div class="cc" style="width:520px"><div class="step run"><div class="row tall">Bash <b>Recheck how the dialogs close, delete the test orders and read the patterns of the stories</b><span class="end"><a>Run in background</a></span></div></div></div>
 <!-- An error on top of the thread, and a notice in the input field with an attached picture -->
 <div class="cc" style="width:700px"><div class="alert"><i class="i error"></i><i class="i x"></i><p><b>Claude Code didn’t finish starting in time.</b></p><p>The logs show how far it got. Slow plugins, MCP servers, hooks, disks, or network can cause this.</p><div class="do"><span class="btn">Try again</span><u>Show logs</u><u>Troubleshooting</u></div></div></div>
 <div class="cc" style="width:700px"><div class="input focus"><div class="notice"><i class="i info"></i>This is the new look.<span class="btn">Switch back in Settings</span><i class="i x"></i></div><div class="files"><span class="chip"><i class="pic"></i>Image<i class="i x"></i></span></div><div class="text"><span class="token">/my-task</span> APP-214<i class="caret"></i></div>
@@ -23,15 +44,136 @@ body{margin:0;width:1052px;background:#1e1e1e;padding:24px 20px;box-sizing:borde
 <div class="cc" style="width:700px"><div class="msg queued"><div class="chips"><span class="chip"><i class="pic"></i>Image</span><span class="state"><i class="i trash"></i><i class="i pencil"></i><i class="i up"></i></span></div>The empty table, for the test</div></div>
 <!-- A diff -->
 <div class="cc" style="width:700px"><div class="code"><span class="lang">Diff</span><i class="i check"></i><div class="diff"><span>export function toCsv(rows: Cell[][]) {</span><del>return rows.map((row) =&gt; row.join(",")).join("\n");</del><ins>return BOM + rows.map((row) =&gt; row.map(quote).join(",")).join("\r\n");</ins><span>}</span></div></div></div>
-<!-- A long message in its place in the chat -->
-<div class="cc" style="width:700px"><div class="msg long"><p>Implement slice 1 of the plan in ~/.claude/plans/scalable-questing-garden-of-b2fc601d.md.
-Work on branch feature/APP-214, in a new worktree at ~/work/app-214 created from the local develop.
+<!-- A long message in its place in the chat: folded, without its empty lines, then opened -->
+<div class="cc" style="width:700px"><div class="msg long"><p>Implement slice 1 of the plan in ~/.claude/plans/scalable-questing-garden-of-b2fc601d.md. Work on branch feature/APP-214.
 Stop after the slice's checks pass and propose its commit.
-The walk over the pages of the messages list is slice 2.</p><span class="more">Show more<i class="i chev s"></i></span></div></div>
+The walk over the pages of the messages list is slice 2, do not start it here.</p><span class="more">Show more<i class="i chev s"></i></span></div></div>
+<div class="cc" style="width:700px"><div class="msg long open"><p>Implement slice 1 of the plan in ~/.claude/plans/scalable-questing-garden-of-b2fc601d.md. Work on branch feature/APP-214.
+
+Stop after the slice's checks pass and propose its commit.
+
+The walk over the pages of the messages list is slice 2, do not start it here.</p><span class="more">Show less<i class="i chev s up2"></i></span></div></div>
 <!-- The running line when the connection is lost -->
 <div class="cc" style="width:700px"><div class="busy lost"><b>No answer from the server</b><small>Retrying · attempt 6 of 10</small></div></div>
 <!-- The copy button: focused from the keyboard; right after a click -->
 <div class="cc" style="width:700px"><div class="code"><pre>/my-commit</pre><span class="hit focus"><i class="i copy"></i></span></div></div>
 <div class="cc" style="width:700px"><div class="code"><pre>/my-commit</pre><span class="hit"><i class="i check"></i></span></div></div>
+<!-- A command of several, under the cursor -->
+<div class="cc" style="width:700px"><div class="step ok"><div class="row">Bash</div><div class="box"><div class="in"><i class="i copy"></i>
+<p><em>app $</em> OUT=tmp/orders.csv; SRC=src/shared/lib</p>
+<p><em>$</em> <b>node</b> - &lt;&lt;'E'</p>
+<p>  import { toCsv } from "./src/shared/lib/csv.ts";</p>
+<div class="fold mid cmd">14 more lines<i class="i chev"></i><span class="open">Open in editor</span></div>
+<p>  console.log(rows.length);</p>
+<p><em>$</em> <b>pnpm</b> test csv 2&gt;&amp;1 | <b>tail</b> -5; <b>git</b> status --short</p></div><div>
+<p>rows: 240</p>
+<p class="long">docs/orders.md:81: The status | always | `archived` is set by the nightly job ninety days after the delivery, the list hides such orders until the filter asks for them</p>
+<div class="fold mid">38 more lines<i class="i chev"></i><span class="open">Open in editor</span></div>
+<p>      Tests  12 passed (12)</p>
+<p> M src/shared/lib/csv.ts</p></div></div></div></div>
+<!-- A diff in the output of a command that also does something else -->
+<div class="cc" style="width:700px"><div class="step ok"><div class="row">Bash</div><div class="box"><div class="in">
+<p><em>app $</em> <b>git</b> diff develop..HEAD -- src/shared/lib/csv.ts; <b>grep</b> -rn "toCsv" src | <b>head</b> -20</p></div><div>
+<p class="about">diff --git a/src/shared/lib/csv.ts b/src/shared/lib/csv.ts</p>
+<div class="fold mid">5 more lines<i class="i chev"></i></div>
+<p> import { formatDate } from "./format-date";</p>
+<p class="del">-import { Order } from "../api/orders";</p>
+<p class="add">+import { Order, OrderStatus } from "../api/orders";</p>
+<div class="fold">42 more lines<i class="i chev"></i></div></div></div></div></div>
+<!-- A command that only shows a diff -->
+<div class="cc" style="width:700px"><div class="step ok"><div class="row">Bash</div><div class="box"><div class="in">
+<p><em>app $</em> <b>git</b> diff develop..HEAD -- messages | <b>head</b> -1500</p></div><div>
+<div class="fold said">Output too large (62.2KB). Full output saved to: ~/.claude/projects/app/tool-results/k3v8q1zd5.txt</div>
+<p class="about">diff --git a/messages/en/orders.json b/messages/en/orders.json</p>
+<div class="fold mid">6 more lines<i class="i chev"></i></div>
+<p>       "empty": {</p>
+<p class="del on"><i>-</i>        "title": "Nothing here",</p>
+<p class="del on"><i>-</i>        "hint": "Try another filter.",</p>
+<p class="add on"><i>+</i>        "title": "No archived orders",</p>
+<div class="fold">Show more<i class="i chev"></i><span class="open">Open in editor</span></div></div></div></div></div>
+<!-- A command that went on in the background -->
+<div class="cc" style="width:700px"><div class="step ok"><div class="row">Bash</div><div class="box"><div class="in">
+<p><em>app $</em> <b>pnpm</b> test:e2e --project=chromium</p></div><div>
+<div class="fold">18 more lines<i class="i chev"></i></div>
+<p>  ✓ orders.spec.ts › the filter by status</p>
+<p>  ✓ orders.spec.ts › the empty table</p>
+<div class="fold said">Moved to the background · timed out after 120s<span class="open">Show output</span></div></div></div></div></div>
+<!-- Commands in the background: running, then stopped -->
+<div class="cc" style="width:700px"><div class="step bg"><div class="row"><span>Bash <b>Wait for the checks of the pull request</b></span><span class="end"><span class="ended">Running</span></span></div><div class="box"><div class="in"><p><em>$</em> <b>sleep</b> 60; <b>timeout</b> 520 <b>gh</b> pr checks 231 --watch --interval 30</p></div><div><div class="fold said">Moved to the background<span class="open">Show output</span></div></div></div></div>
+<div class="step bg stopped"><div class="row"><span>Bash <b>Start the dev server on port 3002</b></span><span class="end"><span class="ended">Stopped</span></span></div><div class="box"><div class="in"><p><em>$</em> <b>pnpm</b> dev --port 3002</p></div><div><div class="fold said">Moved to the background<span class="open">Show output</span></div></div></div></div></div>
+<!-- An output too large for the chat -->
+<div class="cc" style="width:700px"><div class="step ok"><div class="row">Bash <b>Read the notes and the plan</b></div><div class="box"><div class="in">
+<p><em>$</em> <b>cd</b> docs/tasks/APP-231 &amp;&amp; <b>ls</b> -la &amp;&amp; <b>cat</b> plan.md</p></div><div>
+<div class="fold said">Output too large (31.4KB). Full output saved to: ~/.claude/projects/app/tool-results/bx4n2w6t3.txt</div>
+<p>total 52</p>
+<p>-rw-r--r--  1 dev dev  4405 Dec 16 14:42 plan.md</p>
+<div class="fold">Show more<i class="i chev"></i></div></div></div></div></div>
+<!-- An MCP answer in Markdown: folded, under the cursor; opened -->
+<div class="cc" style="width:700px"><div class="step ok"><div class="row"><span>Playwright plugin MCP · <b>browser run code unsafe</b></span><span class="end">Request<i class="i chev s right"></i></span></div><div class="box"><div class="rich"><div class="cut"><h4>Result</h4><p>"<a>http://localhost:3000/orders</a>"</p>
+<h4>Ran Playwright code</h4><pre><span class="k">await</span> (<span class="d">async</span> (<span class="v">page</span>) <span class="d">=&gt;</span> {
+  <span class="k">await</span> <span class="v">page</span>.<span class="f">goto</span>(<span class="s">'http://localhost:3000/orders'</span>);
+  <span class="k">await</span> <span class="v">page</span>.<span class="f">getByLabel</span>(<span class="s">'Status'</span>).<span class="f">selectOption</span>(<span class="s">'archived'</span>);</pre></div><div class="fold">8 more lines<i class="i chev"></i><span class="open">Open in editor</span></div></div></div></div></div>
+<div class="cc" style="width:700px"><div class="step ok"><div class="row"><span>Playwright plugin MCP · <b>browser run code unsafe</b></span><span class="end">Request<i class="i chev s right"></i></span></div><div class="box"><div class="rich"><h4>Result</h4><p>"<a>http://localhost:3000/orders</a>"</p>
+<h4>Ran Playwright code</h4><pre><span class="k">await</span> (<span class="d">async</span> (<span class="v">page</span>) <span class="d">=&gt;</span> {
+  <span class="k">await</span> <span class="v">page</span>.<span class="f">goto</span>(<span class="s">'http://localhost:3000/orders'</span>);
+  <span class="k">await</span> <span class="v">page</span>.<span class="f">getByLabel</span>(<span class="s">'Status'</span>).<span class="f">selectOption</span>(<span class="s">'archived'</span>);
+  <span class="k">await</span> <span class="v">page</span>.<span class="f">waitForTimeout</span>(<span class="num">1000</span>);
+  <span class="k">return</span> <span class="v">page</span>.<span class="f">url</span>();
+})(<span class="v">page</span>);</pre>
+<h4>Page</h4><ul><li>Page URL: <a>http://localhost:3000/orders</a></li><li>Page Title: Orders</li></ul>
+<h4>Events</h4><ul><li>New console entries: .playwright-mcp/console.log#L29-L34</li></ul><span class="all">Show less<i class="i chev s up2"></i></span></div></div></div></div>
+<!-- The same in a narrow panel: plain text ends with "…"; the cursor over the code, whose long line wraps; a short answer -->
+<div class="cc" style="width:520px"><div class="step ok"><div class="row"><span>Playwright plugin MCP · <b>browser run code unsafe</b></span><span class="end">Request<i class="i chev s right"></i></span></div><div class="box"><div class="rich"><h4>Result</h4><p>[{"status":"archived","rows":3,"period":null,"first":"Order 1042, delivered in the spring and archived by the nightly job","second":"Order 1017, delivered in the winter","third":"Order 998"},…</p><div class="fold">31 more lines<i class="i chev"></i></div></div></div></div>
+<div class="step ok"><div class="row"><span>Playwright plugin MCP · <b>browser run code unsafe</b></span><span class="end">Request<i class="i chev s right"></i></span></div><div class="box"><div class="rich"><div class="cut"><h4>Result</h4><p>3</p>
+<h4>Ran Playwright code</h4><pre><i class="i copy"></i><span class="k">await</span> (<span class="d">async</span> (<span class="v">page</span>) <span class="d">=&gt;</span> {
+  <span class="k">await</span> <span class="v">page</span>.<span class="f">goto</span>(<span class="s">'http://localhost:3000/orders'</span>); <span class="k">await</span> <span class="v">page</span>.
+  <i class="i wrap"></i><span class="f">waitForTimeout</span>(<span class="num">2500</span>);</pre></div><div class="fold">9 more lines<i class="i chev"></i><span class="open">Open in editor</span></div></div></div></div>
+<div class="step ok"><div class="row"><span>Playwright plugin MCP · <b>browser close</b></span></div><div class="box"><div class="rich"><h4>Result</h4><p>No open tabs. Navigate to a URL to create one.</p><h4>Ran Playwright code</h4><pre><span class="k">await</span> <span class="v">browser</span>.<span class="f">close</span>();</pre></div></div></div></div>
+<!-- Answered questions after "Show all options": single and several choices -->
+<div class="cc" style="width:700px"><div class="step ok"><div class="row"><b>2 questions</b><span class="end">Answered<i class="i chev s"></i></span></div>
+<div class="answers"><p class="qq">Which tea do we make? The water and the time depend on it.</p>
+<p class="aa">Black (Recommended)<span>95–100 °C, 3–5 minutes. Forgives mistakes.</span></p>
+<p class="aa no">Green<span>75–80 °C, 2–3 minutes. Boiling water makes it bitter.</span></p>
+<p class="aa no">Herbal<span>100 °C, 5–10 minutes. Good for the evening.</span></p>
+<p class="qq">What do we add to it? Several choices are possible.</p>
+<p class="aa multi no">Nothing (Recommended)<span>The plain taste tells whether the tea came out well.</span></p>
+<p class="aa multi">Lemon<span>A slice in the cup, after brewing.</span></p>
+<p class="aa multi">Honey or sugar<span>Honey goes into tea that has cooled a little.</span></p>
+<span class="all focus">Show less<i class="i chev s up2"></i></span></div></div></div>
+<!-- The file open in the editor: in the input field, then in the sent message -->
+<div class="cc" style="width:700px"><div class="input"><div class="text"><span class="ph">Ask Claude<small>Alt+Y to mention selection</small></span></div>
+<div class="foot"><i class="i plus"></i><i class="i slash"></i><span class="rc">Remote Control</span><span class="model">Opus 5.5<small>High</small></span><span class="chip"><i class="i file"></i>orders.md<i class="i x"></i></span><span class="gap"></span><span class="cache"><i class="i clock"></i></span><span class="mode"><i class="i auto"></i>Auto</span><span class="send off"><i class="i up"></i></span></div></div></div>
+<div class="cc" style="width:700px"><div class="msg"><div class="chips"><span class="chip"><i class="i file"></i>orders.md</span></div>The texts are fine. Add the status to the second table.</div></div>
+<!-- Files the agent wrote: the path under the name, the code numbered and coloured; a thought shown as its summary -->
+<div class="cc" style="width:574px"><div class="step">Enough reading: the export module comes first, its plain model with the columns and the file's name. <span class="note">· summary</span></div>
+<div class="step ok"><div class="row">Write <a>export-columns.ts</a></div><div class="row sub"><span class="path">/home/dev/projects/shop/shop-frontend-APP-231/src/features/export/model</span><span class="end add">+236<i class="i chev s"></i></span></div><div class="box"><div class="written"><p><i>1</i><span class="c">/**</span></p><p style="--in:3"><i>2</i><span class="c"> * Which columns go to the file, as the table shows them (`visibleColumns`):</span></p><p style="--in:3"><i>3</i><span class="c"> * the header of each and how its cell is written. The server keeps none of it.</span></p><p style="--in:3"><i>4</i><span class="c"> *</span></p><p style="--in:3"><i>5</i><span class="c"> * The export dialog asks only for the format and the separator, as the</span></p><p style="--in:3"><i>6</i><span class="c"> * spreadsheet apps read them; a file of more than 10 000 rows (`LargeExport`</span></p><div class="fold">230 more lines<i class="i chev"></i></div></div></div></div>
+<div class="step">Now the step's own model: the rows of the file and the name «orders-2026-12.csv».</div>
+<div class="step ok"><div class="row">Write <a>export-file.ts</a></div><div class="row sub"><span class="path">/home/dev/projects/shop/shop-frontend-APP-231/src/features/export/model</span><span class="end add">+65<i class="i chev s"></i></span></div><div class="box"><div class="written"><p><i>1</i><span class="k">import</span> { <span class="v">toCsvRow</span>, <span class="v">escapeCell</span>, <span class="v">joinRows</span> } <span class="k">from</span> <span class="s">'@shared/lib/csv'</span>;</p><p><i>2</i></p><p><i>3</i><span class="k">import</span> { <span class="v">fileName</span> } <span class="k">from</span> <span class="s">'./file-name'</span>;</p><p><i>4</i></p><p><i>5</i><span class="k">import</span> <span class="d">type</span> { <span class="t">Row</span> } <span class="k">from</span> <span class="s">'@shared/lib/csv'</span>;</p><p><i>6</i><span class="k">import</span> <span class="d">type</span> { <span class="t">ExportColumn</span> } <span class="k">from</span> <span class="s">'./export-columns'</span>;</p><div class="fold">59 more lines<i class="i chev"></i></div></div></div></div></div>
+<!-- An edit in a wide panel: steps folded to their rows, the file before and after side by side, opened -->
+<div class="cc" style="--z:1.05;width:1000px"><div class="step ok"><div class="row"><span>Bash <b>Extend the menu with a row; find its callers</b></span><span class="end">12 lines<i class="i chev s right"></i></span></div></div>
+<div class="step">Now the menu: I reuse it for the order's row too.</div>
+<div class="step ok"><div class="row">Write <a>order-menu.tsx</a><span class="path">apps/web/src/features/orders</span><span class="end"><span class="add">+9</span><span class="rem">−4</span><i class="i chev s"></i></span></div><div class="box"><div class="sides"><div class="del"><p><i>6</i><span class="c">/** The open order's menu (the kit's `RowMenu` in `OrdersTable` and the phone's bar): «Duplicate», and</span></p><p style="--in:3"><i>7</i><span class="c"> *  «Delete» in the danger ink — it asks first. */</span></p><p class="hatch" style="--rows:2"></p></div>
+<div class="add r"><p><i>6</i><span class="c">/** An order's menu: «Duplicate», and «Delete» in the danger ink — it asks first. The open order's</span></p><p style="--in:3"><i>7</i><span class="c"> *  (the kit's `RowMenu` in `OrdersTable` and the phone's bar) sits in the card's corner; a row's (the kit</span></p><p style="--in:3"><i>8</i><span class="c"> *  `OrderRow`) — `row` — in the place of its status dot, named by the order's number. */</span></p></div>
+<div><p><i>8</i><span class="k">export</span> <span class="d">function</span> <span class="f">OrderMenu</span>({</p></div>
+<div class="r"><p><i>9</i><span class="k">export</span> <span class="d">function</span> <span class="f">OrderMenu</span>({</p></div>
+<div><p class="hatch" style="--rows:1"></p></div>
+<div class="add r"><p style="--in:4"><i>10</i>  <span class="v">row</span>,</p></div>
+<div><p style="--in:4"><i>9</i>  <span class="v">onDuplicate</span>,</p><p style="--in:4"><i>10</i>  <span class="v">onDelete</span>,</p><p><i>11</i>}: {</p></div>
+<div class="r"><p style="--in:4"><i>11</i>  <span class="v">onDuplicate</span>,</p><p style="--in:4"><i>12</i>  <span class="v">onDelete</span>,</p><p><i>13</i>}: {</p></div>
+<div><p class="hatch" style="--rows:2"></p></div>
+<div class="add r"><p style="--in:4"><i>14</i>  <span class="c">/** The number of the order whose row holds the menu. */</span></p><p style="--in:4"><i>15</i>  <span class="v">row</span>?: <span class="d">string</span></p></div>
+<div><p style="--in:4"><i>12</i>  <span class="v">onDuplicate</span>: () <span class="d">=&gt;</span> <span class="d">void</span></p></div>
+<div class="r"><p style="--in:4"><i>16</i>  <span class="v">onDuplicate</span>: () <span class="d">=&gt;</span> <span class="d">void</span></p></div>
+<div class="gap"><span>4 unchanged lines</span></div>
+<div><p style="--in:6"><i>17</i>    &lt;<span class="t">RowMenu</span></p></div>
+<div class="r"><p style="--in:6"><i>21</i>    &lt;<span class="t">RowMenu</span></p></div>
+<div class="del"><p style="--in:8"><i>18</i>      <span class="v">className</span>=<span class="s">"orders-menu"</span></p><p style="--in:8"><i>19</i>      <span class="v">label</span>={<span class="f">t</span>(<span class="s">'more'</span>)}</p><p class="hatch" style="--rows:1"></p></div>
+<div class="add r"><p style="--in:8"><i>22</i>      <span class="v">className</span>={<span class="v">row</span> === <span class="d">undefined</span> ? <span class="s">'orders-menu'</span> : <span class="s">'row-menu'</span>}</p><p style="--in:8"><i>23</i>      <span class="v">triggerClassName</span>={<span class="v">row</span> === <span class="d">undefined</span> ? <span class="d">undefined</span> : <span class="s">'row-more'</span>}</p><p style="--in:8"><i>24</i>      <span class="v">label</span>={<span class="v">row</span> === <span class="d">undefined</span> ? <span class="f">t</span>(<span class="s">'more'</span>) : <span class="f">t</span>(<span class="s">'more'</span>, { <span class="v">number</span>: <span class="v">row</span> })}</p></div>
+<div><p style="--in:8"><i>20</i>      <span class="v">items</span>={[</p></div>
+<div class="r"><p style="--in:8"><i>25</i>      <span class="v">items</span>={[</p></div></div><div class="fold">Show less<i class="i chev s up2"></i></div></div></div>
+<div class="step ok"><div class="row"><span>Bash <b>Make the menu's anchor a virtual rect</b></span><span class="end">No output<i class="i chev s right"></i></span></div></div></div>
+<!-- Several images in the input field -->
+<div class="cc" style="width:700px"><div class="input focus"><div class="files"><span class="chip"><i class="pic"></i>Image 1<i class="i x"></i></span><span class="chip"><i class="pic"></i>Image 2<i class="i x"></i></span></div><div class="text">The empty table and the full one<i class="caret"></i></div>
+<div class="foot"><i class="i plus"></i><i class="i slash"></i><span class="rc">Remote Control</span><span class="model">Opus 5.5<small>High</small></span><span class="gap"></span><span class="cache"><i class="i clock"></i></span><span class="mode"><i class="i auto"></i>Auto</span><span class="send"><i class="i up"></i></span></div></div></div>
 <script src="claude-code.js"></script>
 </body></html>

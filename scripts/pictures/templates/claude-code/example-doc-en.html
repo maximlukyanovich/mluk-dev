@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="claude-code.css"></head>
+<body style="height:1320px">
+<div class="cc panel"><div class="doc">
+<p class="state"><b>Ready for review</b><span style="color:var(--quiet)">Select text to add comments on the plan</span></p>
+<h1>APP-231: the chat shows a skeleton while its history loads</h1>
+<p><b>Level: normal.</b> The behaviour changes. Branch <code>feature/APP-231</code> from <code>develop</code>.</p>
+<h2>Context</h2>
+<p>The chat opens on an empty feed and fills when <code>useMessages()</code> answers. The mockup draws no loading state:</p>
+<blockquote>The feed of the open chat, the newest message at the bottom. The input field is always in view.</blockquote>
+<h2>Decisions</h2>
+<table><tr><th style="width:28%">Question</th><th>Decision</th><th style="width:16%">Who</th></tr>
+<tr><td>While it loads</td><td>Skeleton of the feed rows, <code>aria-busy</code> on the feed</td><td>you, 16.12</td></tr>
+<tr><td>The read fails</td><td>A line with <b>Try again</b> in the feed, the input field stays</td><td>you, 16.12</td></tr></table>
+<h2>Approach</h2>
+<h3>Slice 1: the skeleton</h3>
+<ol><li>The row of the feed gets a variant without text, next to the real one.</li>
+<li>The feed shows six of them while <code>isPending</code> holds, then the messages.</li></ol>
+<h2>Assumptions</h2>
+<ul><li><mark>The history is never empty: <code>useMessages()</code> returns the greeting<i class="n">1</i></mark>. If it can be, the empty feed needs its own state.</li>
+<li><mark class="sel">A second open of the same chat reads the cache</mark>, so it shows no skeleton.</li></ul>
+<h2>Open questions</h2>
+<p>None that block. The result names the two states the mockup lacks, so that the designer can look at them in one place.</p>
+<div class="pop" style="left:52px;top:717px"><q>A second open of the same chat reads the cache</q><div class="field"><span class="ph"><i class="caret"></i>Add your feedback.</span></div><div class="pair"><span class="btn">Cancel</span><span class="btn dim">Add comment</span></div></div>
+</div></div>
+<script src="claude-code.js"></script>
+</body></html>

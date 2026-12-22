@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="claude-code.css"></head>
+<body style="height:980px">
+<div class="cc panel">
+<div class="head"><b>APP-214: slice 1, CSV and the download</b><i class="i mark"></i><i class="i history"></i><i class="i plus"></i></div>
+<div class="view">
+<div class="pin"><div class="msg"><p>Implement slice 1 of the plan in ~/.claude/plans/scalable-questing-garden-of-b2fc601d-969c-4739-8604-0787bc58a737.md.
+Work on branch feature/APP-214, in a new worktree at ~/work/app-214 created from the local develop.
+Stop after the slice's checks pass and propose its commit.</p><i class="more2"><i class="i chev"></i></i></div></div>
+<div class="thread">
+<div class="step ok"><div class="row">Bash <b>Read the decisions about the messages table</b></div><div class="box"><div class="in">
+<p><em>app-214 $</em> <b>sed</b> -n 170,215p docs/decisions.md; <b>grep</b> -n "messages" docs/decisions.md | <b>head</b> -40; <b>cat</b></p>
+<p><i class="i wrap"></i>docs/architecture/tables.md docs/architecture/files.md | <b>head</b> -120</p></div><div>
+<p># Tables</p>
+<p> </p>
+<p>A table takes its columns from the module and its rows from the module's hook.</p>
+<p>The shared part sorts, selects and turns the pages; it knows no module.</p>
+<div class="fold">282 more lines<i class="i chev s"></i></div></div></div></div>
+<div class="step run"><div class="row">Bash <b>Find the tables and their hooks</b><span class="end"><a>Run in background</a></span></div><div class="box"><div class="in">
+<p><em>app-214 $</em> <b>find</b> src -type f -iname "*table*" -not -path "*/node_modules/*"; <b>find</b> src -maxdepth 5</p>
+<p><i class="i wrap"></i>-type f -iname "*columns*" -not -path "*/node_modules/*" 2&gt;/dev/null | <b>head</b> -60</p></div><div class="tail">
+<p>src/shared/ui/table/table.tsx</p>
+<p>src/shared/ui/table/table.test.tsx</p>
+<p>src/shared/ui/table/use-table-sort.ts</p>
+<p>src/modules/merchant/messages/messages-table.tsx</p>
+<p>src/modules/merchant/messages/messages-table.test.tsx</p>
+<p>src/modules/merchant/messages/messages-columns.ts</p>
+<p>src/modules/merchant/messages/use-messages-table.ts</p>
+<p>src/modules/merchant/orders/orders-table.tsx</p>
+<p>src/modules/merchant/orders/orders-columns.ts</p>
+<p>src/modules/merchant/orders/use-orders-table.ts</p>
+<p>src/modules/merchant/stores/stores-table.tsx</p>
+<p>src/modules/merchant/stores/stores-columns.ts</p>
+<p>src/modules/merchant/stores/use-stores-table.ts</p>
+<i class="bar" style="bottom:9px;height:39px"></i></div></div></div>
+<div class="busy"><b>Herding…</b>1m 40s</div>
+</div></div>
+<div class="dock"><div class="input"><div class="text"><span class="ph">Queue another message…</span></div>
+<div class="foot"><i class="i plus"></i><i class="i slash"></i><i class="ring" style="--used:60%"></i><span class="rc">Remote Control</span><span class="model">Opus 5.5<small>High</small></span><span class="gap"></span><span class="cache"><i class="i clock"></i>59m</span><span class="mode"><i class="i auto"></i>Auto</span><span class="send stop"></span></div></div></div>
+</div>
+<script src="claude-code.js"></script>
+</body></html>

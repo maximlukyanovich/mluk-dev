@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="claude-code.css"><style>
+body{margin:0;width:1052px;background:#1e1e1e;padding:24px 20px;box-sizing:border-box;display:grid;gap:36px;justify-items:start;align-content:start;grid-auto-rows:max-content}</style></head>
+<body style="height:5720px">
+<!-- Several choices. "Other" alone and empty is not an answer yet -->
+<div class="cc card focus" style="width:700px;margin-top:24px"><i class="clawd"></i><span class="corner"><i class="i chev"></i><i class="i x"></i></span>
+<div class="tabs"><span class="on">Start</span><span>Loading</span><span>Errors</span></div>
+<p class="q long">APP-231 is in Backlog, it is assigned to you and has no open questions. What should I do once the plan is approved?</p>
+<div class="opts multi"><div class="opt">APP-231 → In Progress (Recommended)<small>Move the task itself.</small></div>
+<div class="opt cur">Its parent story → In Progress (Recommended)<small>The work on the story starts with this task.</small></div>
+<div class="opt hover">Branch and worktree (Recommended)<small>feature/APP-231 from the local develop, in a folder of its own next to the project.</small></div>
+<div class="opt on">Other<span class="own"><span class="ph">Type your answer…</span></span></div></div>
+<div class="go off">Next question</div>
+<div class="hint">Esc to cancel</div></div>
+
+<!-- The same, the cursor in the field of "Other": no numbers -->
+<div class="cc card focus" style="width:700px"><i class="clawd"></i><span class="corner"><i class="i chev"></i><i class="i x"></i></span>
+<div class="tabs"><span class="done on">Start</span><span>Loading</span><span>Errors</span></div>
+<p class="q long">APP-231 is in Backlog, it is assigned to you and has no open questions. What should I do once the plan is approved?</p>
+<div class="opts multi"><div class="opt">APP-231 → In Progress (Recommended)<small>Move the task itself.</small></div>
+<div class="opt hover">Its parent story → In Progress (Recommended)<small>The work on the story starts with this task.</small></div>
+<div class="opt on">Branch and worktree (Recommended)<small>feature/APP-231 from the local develop, in a folder of its own next to the project.</small></div>
+<div class="opt on">Other<span class="own cur"><span class="ph"><i class="caret"></i>Type your answer…</span></span></div></div>
+<div class="go main">Next question<span>1 of 3 answered</span></div>
+<div class="hint">Esc to cancel</div></div>
+
+<!-- A preview beside the options -->
+<div class="cc card focus" style="width:700px"><span class="corner"><i class="i chev"></i><i class="i x"></i></span>
+<div class="tabs"><span class="done">Loading</span><span class="on">Errors</span><span>Anything else</span></div>
+<div class="split"><div><p class="q long">Where does a failed read say so?</p>
+<div class="opts"><div class="opt cur">In the feed (Recommended)<small>The line stands where the messages would be.</small></div><div class="opt">A toast<small>Gone in a few seconds, and the feed stays empty.</small></div><div class="opt">Other</div></div></div>
+<div class="preview"><h6>In the feed (Recommended)</h6>Support chat
+
+  Couldn't load the messages
+  [ Try again ]
+
+[ Write a message…      ]</div></div>
+<div class="go off" style="margin-top:4px">Next question<span>1 of 3 answered</span></div><div class="hint">Esc to cancel</div></div>
+<!-- The plan's card with a comment, its field in focus -->
+<div class="cc card focus" style="width:700px"><span class="corner"><i class="i chev"></i></span>
+<p class="ttl">Send 1 comment?</p><p class="sub">Remove the comment to accept the plan</p>
+<div class="cmt"><span class="n">1</span><q>The history is never empty</q>It can be: a new chat has no greeting yet<i class="i x"></i></div>
+<div class="go num" data-n="1">Send feedback and keep planning</div><div class="go write cur">Then ask about the greeting<i class="caret"></i><span>Enter to send</span></div>
+<div class="hint"><span></span><u>Report unwanted prompt</u></div></div>
+<!-- A request for permission, the focus still in the input field -->
+<div class="cc card" style="width:700px;margin-top:24px"><i class="clawd"></i><span class="corner"><i class="i chev"></i></span>
+<p class="ttl">Enter this worktree?</p>
+<div class="why"><i class="i warn"></i><span>permission-root relocation to "~/work/app-231" — a model-supplied worktree outside .claude/worktrees/</span></div>
+<div class="args"><span>path</span>~/work/app-231</div>
+<div class="go main">Yes</div><div class="go">No</div>
+<div class="go write">Tell Claude what to do instead</div>
+<div class="hint">Esc to cancel<u>Report unwanted prompt</u></div></div>
+<!-- A request for an MCP tool: its step waits, the ones called together with it have run -->
+<div class="cc" style="width:700px;margin-top:24px"><div class="step ok"><div class="row"><span>Design-notes MCP · <b>get board</b></span><span class="end">Request<i class="i chev s right"></i></span></div><div class="box"><div class="kv"><span>version</span><div><p>0.2.47</p></div><span>board_audience</span><div><p>owner</p></div><span>link_opens_for</span><div><p>everyone but the guest</p></div><span>updated</span><div><p>2026-12-16</p></div><div class="fold">7 more fields<i class="i chev"></i></div></div></div></div>
+<div class="step ask"><div class="row"><span>Design-notes MCP · <b>read all comments</b></span></div></div>
+<div class="step ok"><div class="row"><span>Read</span><a>export-dialog.png</a><span class="path">docs/design</span></div></div></div>
+<div class="cc card" style="width:700px;margin-top:38px"><i class="clawd"></i><span class="corner"><i class="i chev"></i></span>
+<p class="ttl">Allow MCP tool <code>read_all_comments</code> from <code>design-notes</code>?</p>
+<div class="args"><span>board</span>export-dialog-v2</div>
+<div class="go main">Yes</div><div class="go">No</div>
+<div class="go write">Tell Claude what to do instead</div>
+<div class="hint">Esc to cancel<u>Report unwanted prompt</u></div></div>
+<!-- A request to run a command: the folder is a link out of the allowed ones; a skill called with it runs on -->
+<div class="cc" style="width:574px;margin-top:24px"><div class="step">Recording the hash in the review notes and handing the phase over.</div>
+<div class="step ask"><div class="row"><span>Bash <b>Record the commit hash in the review notes</b></span><span class="end">Command<i class="i chev s right"></i></span></div></div>
+<div class="step run"><div class="row"><span>Skill <b>my-repo:handoff</b></span></div></div></div>
+<div class="cc card" style="width:574px;margin-top:38px"><i class="clawd"></i><span class="corner"><i class="i chev"></i></span>
+<p class="ttl">Allow this bash command?</p>
+<div class="bash"><em>$</em> sed -i 's/— fixed (round after pass 3, not committed yet)/— fixed
+<em>↳</em> (4c1d2e9)/; s/^## Fix round — 2026-12-18 — not committed yet — after pass
+<em>↳</em> 3/## Fix round — 2026-12-18 — commit 4c1d2e9 (new, on top of 8a07b13) —
+<em>↳</em> after pass 3/' docs/notes/reviews/APP-231.md
+<em>↳</em> &amp;&amp; grep -c "4c1d2e9" docs/notes/reviews/APP-231.md; git status --short</div>
+<p class="desc">Record the commit hash in the review notes</p>
+<div class="why"><i class="i warn"></i><span>/home/dev/projects/shop/shop-frontend-APP-231/docs/notes/reviews/APP-231.md resolves through a symlink to /home/dev/projects/shop/shop-frontend/docs/notes/reviews/APP-231.md, which is outside the allowed working directories</span></div>
+<div class="go main">Yes</div><div class="go">No</div>
+<div class="go write">Tell Claude what to do instead</div>
+<div class="hint">Esc to cancel<u>Report unwanted prompt</u></div></div>
+<!-- The last of several questions: not answered yet, then answered -->
+<div class="cc card focus" style="width:700px;margin-top:24px"><i class="clawd"></i><span class="corner"><i class="i chev"></i><i class="i x"></i></span>
+<div class="tabs"><span class="done">Tea</span><span class="done">Amount</span><span class="done">Sweets</span><span class="on">Anything else</span></div>
+<p class="q">Is there anything to add to the tea party that I did not ask about?</p>
+<div class="opts"><div class="opt cur">No, all covered (Recommended)<small>I write the plan from the answers above.</small></div>
+<div class="opt">There are limits<small>No caffeine, no sugar or little time: put the details in Other.</small></div>
+<div class="opt">Other</div></div>
+<div class="go off">Submit answers<span>3 of 4 answered</span></div>
+<div class="hint">Esc to cancel</div></div>
+<div class="cc card focus" style="width:700px;margin-top:24px"><i class="clawd"></i><span class="corner"><i class="i chev"></i><i class="i x"></i></span>
+<div class="tabs"><span class="done">Tea</span><span class="done">Amount</span><span class="done">Sweets</span><span class="done on">Anything else</span></div>
+<p class="q">Is there anything to add to the tea party that I did not ask about?</p>
+<div class="opts"><div class="opt on cur">No, all covered (Recommended)<small>I write the plan from the answers above.</small></div>
+<div class="opt">There are limits<small>No caffeine, no sugar or little time: put the details in Other.</small></div>
+<div class="opt">Other</div></div>
+<div class="go main">Submit answers</div>
+<div class="hint">Enter to submit · Esc to cancel</div></div>
+<!-- The same card folded -->
+<div class="cc card folded" style="width:700px;margin-top:24px"><i class="clawd"></i><div class="tabs"><span class="done">Tea</span><span class="done">Amount</span><span class="done">Sweets</span><span class="on">Anything else</span></div><span class="wait">Waiting for your answer…<i class="i chev up2"></i></span></div>
+<!-- Folded in plan mode, its arrow under the cursor; a text in the field leaves the stop beside the send button -->
+<div class="cc" style="width:700px;margin-top:24px"><div class="card folded" style="margin-bottom:6px"><i class="clawd"></i><div class="tabs"><span class="on">Tea</span><span>Amount</span><span>Sweets</span><span>Anything else</span></div><span class="wait">Waiting for your answer…<span class="hover"><i class="i chev up2"></i></span></span></div>
+<div class="input plan focus"><div class="text">One more detail<i class="caret"></i></div>
+<div class="foot"><i class="i plus"></i><i class="i slash"></i><i class="ring" style="--used:60%"></i><span class="rc">Remote Control</span><span class="model">Opus 5.5<small>High</small></span><span class="gap"></span><span class="cache"><i class="i clock"></i>59m</span><span class="mode"><i class="i plan"></i>Plan</span><span class="send stop aside"></span><span class="send"><i class="i up"></i></span></div></div></div>
+<!-- A request for permission and a plan folded -->
+<div class="cc card folded" style="width:700px;margin-top:24px"><i class="clawd"></i><span class="ttl">Enter this worktree?</span><span class="wait"><i class="i chev up2"></i></span></div>
+<div class="cc card folded" style="width:700px;margin-top:24px"><i class="clawd"></i><span class="ttl">Accept this plan?</span><span class="wait"><i class="i chev up2"></i></span></div>
+<script src="claude-code.js"></script>
+</body></html>

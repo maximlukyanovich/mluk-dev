@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="claude-code.css"></head>
+<body style="height:1290px">
+<div class="cc panel">
+<div class="head"><b>APP-219: the archived orders</b><span class="delta">+24<i>−9</i></span><i class="i mark"></i><i class="i history"></i><i class="i plus"></i></div>
+<div class="view more">
+<div class="pin"><i class="undo"><i class="i back"></i></i><div class="msg open"><p><span class="cmd">/my-task</span> APP-219
+Work in the worktree ~/work/app-219, on branch feature/APP-219. Leave it before you write to the main tree, then enter it again.
+The values are in docs/orders.md, the menu is in src/modules/orders/filters.ts.</p></div><span class="stamp">3:46 PM</span></div>
+<div class="thread">
+<div class="step ok"><div class="row">Skill <b>testing-and-verification</b></div></div>
+<div class="step ok"><div class="row"><b>Enter worktree</b></div><div class="box"><div class="kv"><span>path</span><div><p>~/work/app-219</p></div></div><div class="out"><p>Entered worktree at “~/work/app-219” on branch “feature/APP-219”.</p></div></div></div>
+<div class="step bad"><div class="row">Bash <b>Check which files overlap with develop</b><span class="end"><span class="fail">Failed</span></span></div><div class="box"><div class="in">
+<p><em>app $</em> <b>git</b> -C ../app diff --stat develop...feature/APP-219 | <b>tail</b> -25</p></div><div>
+<p>This session is isolated in the worktree ~/work/app-219, but this command runs git</p>
+<p>outside it. Refusing to run it — run the equivalent there, without that path.</p></div></div></div>
+<div class="step ok"><div class="row"><span>Jira MCP · <b>jira get issue images</b></span>APP-219<span class="end">Request<i class="i chev s right"></i></span></div><div class="box"><div class="pics"><span class="chip"><i class="pic"></i>image.png<small>1440×900</small></span><p>{</p><p>"success": true,</p><p>"issue_key": "APP-219",…</p><div class="fold">5 more lines<i class="i chev"></i></div></div></div></div>
+<div class="step"><div class="row">Thought for 11s</div></div>
+<div class="say md" style="padding-top:14px">
+<p><b>Level: small.</b> About ten lines in one file and a test for them, so the plan is here, in the chat.</p>
+<h2>How it is proved</h2>
+<table><tr><th>“Archived” is chosen</th><th>Expected</th><th>Proof</th></tr>
+<tr><td>without other filters</td><td><code>status=archived</code>, no <code>period</code></td><td>unit test</td></tr>
+<tr><td>over a search by the customer’s name</td><td>keeps the words and adds <code>status</code> to them. The list may be empty: then it shows its own text and <code>Reset</code></td><td>unit test</td></tr>
+<tr><td>on the screen</td><td>only archived orders, the right counter and pages, the menu shows “Archived”</td><td>browser, a screenshot</td></tr></table>
+<p>The return to the first page is common to all filters, its test came with <a class="ext">#58</a>.</p>
+<h2>Open questions</h2>
+<p>None that blocks the work.</p>
+</div></div><i class="todown"><i class="i down"></i></i></div>
+<div class="dock"><div class="input"><div class="text"><span class="ph">Queue another message…</span></div>
+<div class="foot"><i class="i plus"></i><i class="i slash"></i><i class="ring" style="--used:60%"></i><span class="rc">Remote Control</span><span class="model">Opus 5.5<small>High</small></span><span class="gap"></span><span class="cache"><i class="i clock"></i>54m</span><span class="mode"><i class="i auto"></i>Auto</span><span class="send stop"></span></div></div></div>
+<i class="bar" style="top:150px;height:120px"></i>
+</div>
+<script src="claude-code.js"></script>
+</body></html>

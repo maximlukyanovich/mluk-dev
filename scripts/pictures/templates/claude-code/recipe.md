@@ -496,7 +496,7 @@ Check them against a real one when a picture needs them:
 
 - the added lines in the output of a command that only shows a diff (`.add.on`):
   the removed ones are measured;
-- when the dot on the history icon is blue and when orange;
+- when the dot on the history icon is blue and when orange.
 
 Left out: the start screen with the recent sessions, the one-off banner about
 the new look, VS Code's own tabs and side bar.

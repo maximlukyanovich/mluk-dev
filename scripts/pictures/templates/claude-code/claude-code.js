@@ -1,7 +1,7 @@
 // The parts of the Claude Code panel that depend on the text's width: a code
 // block with a line wider than itself gets the fade at its right edge and the
 // scrollbar's thumb. A long reply or a card that does not fit is named in the
-// console; render.mjs prints it.
+// console; render.mjs and `pnpm pictures` (build.mjs) print it.
 document.fonts.ready.then(() => {
   for (const code of document.querySelectorAll(".cc .code")) {
     const pre = code.querySelector("pre");

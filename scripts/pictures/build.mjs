@@ -1,9 +1,10 @@
 // Build the content pictures, 1600 px wide at quality 80 (a post's stage may
 // name its own width, rendered finer when it needs: lib/cases.mjs, outWidth
 // and renderScale); they are committed.
-// - A case's `cases/<library>/<name>.html` — a chat panel
-//   (templates/chat-panel/recipe.md) — is rendered on the case stage
-//   (templates/cover/case.html) into `content/projects/<library>/<name>.webp`.
+// - A case's `cases/<library>/<name>.html` — a Claude Code panel
+//   (templates/claude-code/recipe.md; the older ones templates/chat-panel/) —
+//   is rendered on the case stage (templates/cover/case.html) into
+//   `content/projects/<library>/<name>.webp`.
 // - A post's `posts/<slug>/<name>.html` is a whole stage
 //   (templates/cover/post.css, templates/flow/) rendered at its own size into
 //   `content/posts/<slug>/<name>.webp`.
@@ -11,8 +12,10 @@
 //   pnpm pictures [source.html…]    every picture, or only the given ones
 //
 // Chromium renders the stage at twice its CSS size, scales it down and encodes
-// the WebP itself, so the build needs no image library. Chromium comes from
-// Playwright: `pnpm exec playwright install chromium` once per machine.
+// the WebP itself, so the build needs no image library. A template's console
+// warning — a panel that does not fit (templates/claude-code/claude-code.js) —
+// is printed with its source's name. Chromium comes from Playwright:
+// `pnpm exec playwright install chromium` once per machine.
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -72,21 +75,27 @@ const browser = await chromium.launch();
 try {
   // One page per device scale: 2x, finer for a picture wider than that.
   const shooters = new Map();
+  let current;
   const shooterAt = async (scale) => {
     if (!shooters.has(scale)) {
-      shooters.set(
-        scale,
-        await browser.newPage({
-          viewport: { width: STAGE_WIDTH, height: 800 },
-          deviceScaleFactor: scale,
-        }),
-      );
+      const page = await browser.newPage({
+        viewport: { width: STAGE_WIDTH, height: 800 },
+        deviceScaleFactor: scale,
+      });
+      // A frame's console reaches its page: the panel's iframe included.
+      page.on("console", (message) => {
+        if (message.type() === "warning") {
+          console.warn(`${path.relative(root, current)}: ${message.text()}`);
+        }
+      });
+      shooters.set(scale, page);
     }
     return shooters.get(scale);
   };
   const encoder = await browser.newPage();
 
   for (const { file, target, height, stage: own, width } of jobs) {
+    current = file;
     const shooter = await shooterAt(
       renderScale(width, own ? own.width : STAGE_WIDTH),
     );
